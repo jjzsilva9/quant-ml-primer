@@ -1,6 +1,6 @@
 title: Foundations
-description: The probability, statistics, machine learning and coding that both branches rely on. Do this
-  once, then choose a branch.
+description: The probability, statistics, machine learning and coding that everything else here relies
+  on. Do this first.
 level: intermediate
 goal: Solve probability and statistics problems, explain and evaluate the main learning algorithms, and
   code common patterns against the clock.

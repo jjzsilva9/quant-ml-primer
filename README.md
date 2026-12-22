@@ -8,7 +8,7 @@ Lessons open with a problem, exercises run in the browser, and each course ends 
 ## Pathways
 
 Start with **Foundations** (about 24 hours): probability, statistics, machine learning and coding patterns.
-Then pick a branch:
+Then, in either order:
 
 - **Quantitative research** (13 hours): modelling noisy market data, and decisions under uncertainty.
 - **Applied ML and computer vision** (19 hours): deep learning from the gradients up, vision systems, ranking, and models in production.
