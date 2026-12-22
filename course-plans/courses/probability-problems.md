@@ -1,6 +1,6 @@
 # Course plan: Probability for Problem Solving
 
-- **Slug:** `probability-problems` · **Pathways:** `quantitative-research`, `machine-learning-research`, `applied-ml-and-vision`
+- **Slug:** `probability-problems` · **Pathways:** `foundations`
 - **Level:** intermediate · **Time:** ~7 h · **Status:** verified
 - **Prerequisites:** none
 - **Assumes:** `python-basics`, `calculus`

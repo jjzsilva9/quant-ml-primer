@@ -1,6 +1,6 @@
 # Course plan: Coding Under Time Pressure
 
-- **Slug:** `coding-under-time-pressure` · **Pathways:** `quantitative-research`, `machine-learning-research`, `applied-ml-and-vision`
+- **Slug:** `coding-under-time-pressure` · **Pathways:** `foundations`
 - **Level:** intermediate · **Time:** ~5 h · **Status:** verified
 - **Prerequisites:** none
 - **Assumes:** `python-basics`

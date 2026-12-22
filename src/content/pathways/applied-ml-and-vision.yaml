@@ -1,59 +1,38 @@
 title: Applied ML and computer vision
-description: From statistics and deep learning to detectors, trackers, ranking systems and keeping models
-  healthy in production.
+description: Detectors, trackers and ranking systems, and keeping models healthy in production.
 level: intermediate
 goal: Build and evaluate vision and ranking systems, find out why one fails after launch, and lead an
   open-ended ML design discussion.
 depth: solid
-estimated_hours: 43
+estimated_hours: 19
 accent: '#047857'
-order: 3
+order: 4
 entry_assumes:
 - python-basics
 - calculus
 - matrix-algebra
 - ml-vocabulary
+builds_on:
+- foundations
 strands:
-- id: maths
-  name: Statistics
-  color: '#1d4ed8'
 - id: ml
   name: Machine learning
   color: '#7c3aed'
 - id: systems
   name: Systems
   color: '#047857'
-- id: code
-  name: Code
-  color: '#475569'
 steps:
-- course: probability-problems
-  strand: maths
-  why: Skim it if the mock test goes well. Bayes, expectation and variance are used throughout.
-- course: statistical-inference
-  strand: maths
-  why: Controlled experiments decide which model ships.
-- course: machine-learning-foundations
-  strand: ml
-  why: Metrics, leakage and boosted trees come up in every applied system.
 - course: deep-learning-in-depth
   strand: ml
-  why: Attention and embeddings are the parts that detectors and rankers are built from.
+  why: Attention and embeddings are the parts that detectors and rankers are built from. Also in Machine
+    learning research.
 - course: computer-vision-systems
   strand: systems
   why: 'Pixels to decisions: detection, geometry, tracking and a latency budget.'
 - course: ranking-and-production-ml
   strand: systems
   why: A second family of systems, plus the pipelines and monitoring that every one needs.
-- course: coding-under-time-pressure
-  strand: code
-  why: Independent of the rest. Do one lesson between other courses, not all at the end.
 sources:
-- title: The Elements of Statistical Learning
-  author: Trevor Hastie, Robert Tibshirani & Jerome Friedman
-  url: https://hastie.su.domains/ElemStatLearn/
-  kind: textbook
-  note: Scope and order of the regression and learning material.
 - title: Understanding Deep Learning
   author: Simon J. D. Prince
   url: https://udlbook.github.io/udlbook/

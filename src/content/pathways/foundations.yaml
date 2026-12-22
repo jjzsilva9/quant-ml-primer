@@ -1,0 +1,49 @@
+title: Foundations
+description: The probability, statistics, machine learning and coding that all three branches rely on.
+  Do this once, then choose a branch.
+level: intermediate
+goal: Solve probability and statistics problems, explain and evaluate the main learning algorithms, and
+  code common patterns against the clock.
+depth: solid
+estimated_hours: 24
+accent: '#1d4ed8'
+order: 1
+entry_assumes:
+- python-basics
+- calculus
+- matrix-algebra
+- ml-vocabulary
+strands:
+- id: maths
+  name: Probability & statistics
+  color: '#1d4ed8'
+- id: ml
+  name: Machine learning
+  color: '#7c3aed'
+- id: code
+  name: Code
+  color: '#475569'
+steps:
+- course: probability-problems
+  strand: maths
+  why: Everything later is a statement about random quantities, so start with the problems themselves.
+- course: statistical-inference
+  strand: maths
+  why: 'Turns probability around: given data, what can you claim, and how sure are you?'
+- course: machine-learning-foundations
+  strand: ml
+  why: Regression extends to flexible models once you can measure their error honestly.
+- course: coding-under-time-pressure
+  strand: code
+  why: Independent of the rest. Do one lesson between the others, not all at the end.
+sources:
+- title: Introduction to Probability
+  author: Charles M. Grinstead & J. Laurie Snell
+  url: https://math.dartmouth.edu/~prob/prob/prob.pdf
+  kind: textbook
+  note: Scope of the probability material.
+- title: The Elements of Statistical Learning
+  author: Trevor Hastie, Robert Tibshirani & Jerome Friedman
+  url: https://hastie.su.domains/ElemStatLearn/
+  kind: textbook
+  note: Scope and order of the regression and learning material.

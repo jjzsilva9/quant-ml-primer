@@ -7,11 +7,14 @@ Lessons open with a problem, exercises run in the browser, and each course ends 
 
 ## Pathways
 
-- **Quantitative research:** probability, inference, modelling noisy market data, and decisions under uncertainty.
-- **Machine learning research:** statistics, classical models, deep learning from the gradients up, and weak signals.
-- **Applied ML and computer vision:** detection, geometry, tracking, ranking, and models in production.
+Start with **Foundations** (about 24 hours): probability, statistics, machine learning and coding patterns.
+Then pick a branch:
 
-The pathways share courses. Finishing a course in one counts in the others.
+- **Quantitative research** (13 hours): modelling noisy market data, and decisions under uncertainty.
+- **Machine learning research** (14 hours): deep learning from the gradients up, and weak signals.
+- **Applied ML and computer vision** (19 hours): deep learning, vision systems, ranking, and models in production.
+
+Two courses appear in two branches and count in both. Everything together is about 56 hours.
 
 ## Run it locally
 

@@ -1,6 +1,6 @@
 # Course plan: Statistical Inference and Regression
 
-- **Slug:** `statistical-inference` · **Pathways:** `quantitative-research`, `machine-learning-research`, `applied-ml-and-vision`
+- **Slug:** `statistical-inference` · **Pathways:** `foundations`
 - **Level:** intermediate · **Time:** ~6 h · **Status:** verified
 - **Prerequisites:** `probability-problems`
 - **Assumes:** `expectation`, `variance-covariance`, `normal-and-clt`, `conditional-probability`, `matrix-algebra`, `python-basics`

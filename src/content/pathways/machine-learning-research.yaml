@@ -1,63 +1,43 @@
 title: Machine learning research
-description: The statistics behind learning algorithms, deep learning down to the gradients, and time
-  series with very little signal.
+description: Deep learning down to the gradients, then time series with very little signal.
 level: advanced
-goal: Derive and implement the main learning algorithms, explain why a model fails, and design an evaluation
-  that would survive a sceptical reviewer.
+goal: Derive and implement modern architectures, explain why a model fails, and design an evaluation that
+  would survive a sceptical reviewer.
 depth: solid
-estimated_hours: 38
+estimated_hours: 14
 accent: '#6d28d9'
-order: 2
+order: 3
 entry_assumes:
 - python-basics
 - calculus
 - matrix-algebra
 - ml-vocabulary
+builds_on:
+- foundations
 strands:
-- id: maths
-  name: Probability & statistics
-  color: '#1d4ed8'
 - id: ml
   name: Machine learning
   color: '#7c3aed'
 - id: data
   name: Noisy data
   color: '#b45309'
-- id: code
-  name: Code
-  color: '#475569'
 steps:
-- course: probability-problems
-  strand: maths
-  why: Losses, estimators and diffusion models are all expectations.
-- course: statistical-inference
-  strand: maths
-  why: Regression, regularisation and experiments are where model comparison begins.
-- course: machine-learning-foundations
-  strand: ml
-  why: Classical models are the baseline that a neural network has to beat.
 - course: deep-learning-in-depth
   strand: ml
   why: Backpropagation to transformers, diffusion and reinforcement learning, each built by hand once.
+    Also in Applied ML and computer vision.
 - course: noisy-market-data
   strand: data
-  why: 'A hard test of everything so far: weak signals, drift and overfitted backtests.'
-- course: coding-under-time-pressure
-  strand: code
-  why: Independent of the rest. Do one lesson between other courses, not all at the end.
+  why: 'A hard test of everything so far: weak signals, drift and overfitted backtests. Also in Quantitative
+    research.'
 sources:
-- title: Introduction to Probability
-  author: Charles M. Grinstead & J. Laurie Snell
-  url: https://math.dartmouth.edu/~prob/prob/prob.pdf
-  kind: textbook
-  note: Scope of the probability material.
-- title: The Elements of Statistical Learning
-  author: Trevor Hastie, Robert Tibshirani & Jerome Friedman
-  url: https://hastie.su.domains/ElemStatLearn/
-  kind: textbook
-  note: Scope and order of the regression and learning material.
 - title: Understanding Deep Learning
   author: Simon J. D. Prince
   url: https://udlbook.github.io/udlbook/
   kind: textbook
   note: Scope and order of the deep learning material.
+- title: Topics in Mathematics with Applications in Finance (18.S096)
+  author: MIT OpenCourseWare
+  url: https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/
+  kind: course
+  note: Scope of the volatility, portfolio and option material.

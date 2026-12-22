@@ -1,6 +1,6 @@
 # Course plan: Machine Learning Foundations
 
-- **Slug:** `machine-learning-foundations` · **Pathways:** `quantitative-research`, `machine-learning-research`, `applied-ml-and-vision`
+- **Slug:** `machine-learning-foundations` · **Pathways:** `foundations`
 - **Level:** intermediate · **Time:** ~6 h · **Status:** verified
 - **Prerequisites:** `statistical-inference`
 - **Assumes:** `estimators`, `ols-regression`, `regularised-regression`, `variance-covariance`, `conditional-probability`, `matrix-algebra`, `calculus`, `python-basics`, `ml-vocabulary`

@@ -1,61 +1,31 @@
 title: Quantitative research
-description: Probability, statistics and prediction on noisy data, then bets, markets and option pricing.
-  Most of the work is solving problems.
+description: Prediction where the signal is tiny, then bets, quotes and option prices.
 level: advanced
-goal: Solve unseen probability and statistics problems aloud, build a predictive signal and test it honestly,
-  and reason about bets, quotes and options.
+goal: Build a predictive signal, test it honestly, and reason about bets, quotes and options.
 depth: solid
-estimated_hours: 37
-accent: '#1d4ed8'
-order: 1
+estimated_hours: 13
+accent: '#b45309'
+order: 2
 entry_assumes:
 - python-basics
 - calculus
 - matrix-algebra
 - ml-vocabulary
+builds_on:
+- foundations
 strands:
-- id: maths
-  name: Probability & statistics
-  color: '#1d4ed8'
-- id: ml
-  name: Modelling
-  color: '#7c3aed'
 - id: markets
   name: Markets
   color: '#b45309'
-- id: code
-  name: Code
-  color: '#475569'
 steps:
-- course: probability-problems
-  strand: maths
-  why: Everything later is a statement about random quantities, so start with the problems themselves.
-- course: statistical-inference
-  strand: maths
-  why: 'Turns probability around: given data, what can you claim, and how sure are you?'
-- course: machine-learning-foundations
-  strand: ml
-  why: Regression extends to flexible models once you can measure their error honestly.
 - course: noisy-market-data
   strand: markets
-  why: Applies those models where the signal is tiny and the past keeps changing.
+  why: Applies the foundations where the signal is weak and the past keeps changing. Also in Machine learning
+    research.
 - course: decisions-under-uncertainty
   strand: markets
   why: 'From forecasts to decisions: stakes, quotes and prices.'
-- course: coding-under-time-pressure
-  strand: code
-  why: Independent of the rest. Do one lesson between other courses, not all at the end.
 sources:
-- title: Introduction to Probability
-  author: Charles M. Grinstead & J. Laurie Snell
-  url: https://math.dartmouth.edu/~prob/prob/prob.pdf
-  kind: textbook
-  note: Scope of the probability material.
-- title: The Elements of Statistical Learning
-  author: Trevor Hastie, Robert Tibshirani & Jerome Friedman
-  url: https://hastie.su.domains/ElemStatLearn/
-  kind: textbook
-  note: Scope and order of the regression and learning material.
 - title: Topics in Mathematics with Applications in Finance (18.S096)
   author: MIT OpenCourseWare
   url: https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/
