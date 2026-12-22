@@ -1,0 +1,41 @@
+title: Weights from a shrunk covariance
+difficulty: medium
+prompt: Write `weights(R, mu, delta)`. `R` is `(days, assets)`. Estimate the covariance with `np.cov`, shrink it towards its own diagonal by `delta`, solve for $\Sigma^{-1}\mu$, and scale the weights so that their absolute values add to 1.
+starter: |
+  import numpy as np
+
+  def weights(R, mu, delta):
+      return np.ones(R.shape[1]) / R.shape[1]
+
+  print(weights(np.random.default_rng(0).normal(size=(100, 3)), np.array([1.0, 0.0, 0.0]), 0.5))
+solution: |
+  import numpy as np
+
+  def weights(R, mu, delta):
+      S = np.cov(R.T)
+      S = (1 - delta) * S + delta * np.diag(np.diag(S))
+      w = np.linalg.solve(S, mu)
+      return w / np.abs(w).sum()
+tests:
+- name: full shrinkage ignores correlation
+  code: |
+    import numpy as np
+    rng = np.random.default_rng(0); f = rng.normal(size=(500, 1)); R = f + rng.normal(size=(500, 3)) * [0.5, 1, 2]
+    mu = np.array([1.0, 1.0, 1.0]); w = weights(R, mu, 1.0)
+    raw = 1 / R.var(axis=0, ddof=1)
+    assert np.allclose(w, raw / raw.sum()), f"expected inverse variances, got {w}"
+- name: no shrinkage hedges
+  code: |
+    import numpy as np
+    rng = np.random.default_rng(0); f = rng.normal(size=(500, 1)); R = f + 0.5 * rng.normal(size=(500, 2))
+    w = weights(R, np.array([1.0, 0.0]), 0.0)
+    assert w[0] > 0 and w[1] < 0, f"the second asset should be a hedge, got {w}"
+- name: works with fewer days than assets
+  hidden: true
+  code: |
+    import numpy as np
+    R = np.random.default_rng(3).normal(size=(20, 50)); w = weights(R, np.ones(50), 0.5)
+    assert np.isfinite(w).all() and abs(np.abs(w).sum() - 1) < 1e-9
+hints:
+- '"`np.diag(np.diag(S))` keeps the diagonal and zeroes the rest."'
+- Use `np.linalg.solve(S, mu)` and normalise by the sum of absolute values.

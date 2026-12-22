@@ -1,0 +1,61 @@
+---
+title: Notice before users do
+order: 2
+minutes: 15
+summary: Watch inputs, outputs and outcomes, and respond to the right cause.
+objectives:
+- Distinguish kinds of drift
+- Monitor when labels arrive late
+teaches:
+- drift-monitoring
+---
+
+A loan model predicts default. True outcomes arrive after 12 months.
+
+<Quiz
+  question={"How can you tell next week whether the model has a problem?"}
+  options={["You can't", "Watch the distributions of inputs and predictions, and early signals such as missed first payments", "Wait a year", "Retrain daily"]}
+  answer={1}
+  explanation={"Early signals give a warning, not a verdict. Combine them with labels as they arrive."}
+/>
+
+## What can change
+
+- **Covariate shift:** the inputs change, the relation to the outcome stays. A campaign brings younger customers.
+- **Label shift:** the base rate changes. Fraud doubles.
+- **Concept drift:** the relation itself changes. Fraudsters adopt a new method.
+- **Broken data:** a supplier changes units. This is the most common cause of sudden change, so check it first.
+
+## Measure the shift
+
+The **population stability index** compares a feature's binned distribution now ($a_i$) with training ($e_i$):
+
+$$
+\text{PSI}=\sum_i(a_i-e_i)\ln\frac{a_i}{e_i} .
+$$
+
+If two equal bins move to 70% and 30%, PSI is $0.2\ln1.4+(-0.2)\ln0.6=0.17$. Rules of thumb call 0.1 to 0.25 moderate and more than that large.
+
+<Recall course="statistical-inference" concept="hypothesis-tests">
+With millions of rows, a significance test flags trivial shifts. Alert on the size of the change, not on the p-value.
+</Recall>
+
+<Quiz
+  question={"PSI for an unimportant feature jumps to 0.4, while predictions and early outcomes look normal. What do you do?"}
+  options={["Roll back at once", "Investigate without paging anyone at night", "Retrain immediately", "Delete the feature"]}
+  answer={1}
+  explanation={"A shift is a clue; harm is what matters. Alerts that fire without consequences teach people to ignore them. Weight feature alerts by importance."}
+/>
+
+## Respond to the cause
+
+Broken data: fix the source, or fall back to a default. Covariate shift: retrain with recent data. Label shift: recalibrate. Concept drift: new data, possibly new features. Retraining on broken data makes things worse, so the validation gate must run every time.
+
+<Quiz
+  question={"A price field switches from pounds to pence overnight. Automatic retraining runs at 3 a.m. What is the best protection?"}
+  options={["More frequent retraining", "A range check that blocks training and raises an alert", "A larger model", "Dropout"]}
+  answer={1}
+  explanation={"Values 100 times larger fail a simple range check. Without it, the model learns from a mixture of units."}
+/>
+
+<Exercise id="rp-psi" />

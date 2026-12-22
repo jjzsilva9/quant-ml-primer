@@ -1,0 +1,33 @@
+title: Break-even quotes
+difficulty: medium
+prompt: The asset is worth `high` with probability `p`, otherwise `low`. A share `informed` of traders know the value and trade in the right direction; the others buy or sell with equal probability. Write `quotes(p, high, low, informed)` returning `(bid, ask)`, where each is the expected value given that order.
+starter: |
+  def quotes(p, high, low, informed):
+      return low, high
+
+  print(quotes(0.5, 110, 100, 0.4))
+solution: |
+  def quotes(p, high, low, informed):
+      noise = (1 - informed) / 2
+      buy_h, buy_l = informed + noise, noise
+      p_buy = p * buy_h / (p * buy_h + (1 - p) * buy_l)
+      p_sell = p * buy_l / (p * buy_l + (1 - p) * buy_h)
+      value = lambda q: q * high + (1 - q) * low
+      return value(p_sell), value(p_buy)
+tests:
+- name: lesson example
+  code: |
+    b, a = quotes(0.5, 110, 100, 0.4)
+    assert abs(b - 103) < 1e-9 and abs(a - 107) < 1e-9, f"expected (103, 107), got {(b, a)}"
+- name: no informed traders, no spread
+  code: |
+    b, a = quotes(0.3, 110, 100, 0.0)
+    assert abs(b - 103) < 1e-9 and abs(a - 103) < 1e-9
+- name: skewed prior
+  hidden: true
+  code: |
+    b, a = quotes(0.9, 10, 0, 0.5)
+    assert abs(a - 10 * 0.675 / 0.7) < 1e-9 and abs(b - 10 * 0.225 / 0.3) < 1e-9
+hints:
+- Find the probability of a buy order in each state first.
+- Apply Bayes' rule for a buy and again for a sell, then take the expected value.

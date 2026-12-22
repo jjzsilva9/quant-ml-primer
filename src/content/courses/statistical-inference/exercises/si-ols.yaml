@@ -1,0 +1,37 @@
+title: OLS from the normal equations
+difficulty: medium
+prompt: Write `ols(X, y)` returning `(beta, r2)`. Add an intercept column yourself, as the first column. Use `np.linalg.solve` or `np.linalg.lstsq`, not an explicit inverse.
+starter: |
+  import numpy as np
+
+  def ols(X, y):
+      return np.zeros(X.shape[1] + 1), 0.0
+
+  print(ols(np.array([[-1.0], [0.0], [1.0]]), np.array([-1.0, 1.0, 3.0])))
+solution: |
+  import numpy as np
+
+  def ols(X, y):
+      A = np.column_stack([np.ones(len(X)), X])
+      beta = np.linalg.solve(A.T @ A, A.T @ y)
+      resid = y - A @ beta
+      r2 = 1 - (resid @ resid) / ((y - y.mean()) @ (y - y.mean()))
+      return beta, float(r2)
+tests:
+- name: points on a line
+  code: |
+    import numpy as np
+    b, r2 = ols(np.array([[-1.0], [0.0], [1.0]]), np.array([-1.0, 1.0, 3.0]))
+    assert np.allclose(b, [1, 2]) and abs(r2 - 1) < 1e-9, f"expected [1, 2] and 1.0, got {b}, {r2}"
+- name: matches lstsq on noisy data
+  code: |
+    import numpy as np
+    rng = np.random.default_rng(0)
+    X = rng.normal(size=(200, 3)); y = X @ [1, -2, 0.5] + 3 + rng.normal(size=200)
+    b, r2 = ols(X, y)
+    want = np.linalg.lstsq(np.column_stack([np.ones(200), X]), y, rcond=None)[0]
+    assert np.allclose(b, want), f"expected {want}, got {b}"
+    assert 0.7 < r2 < 0.95
+hints:
+- Build `A` with `np.column_stack([np.ones(len(X)), X])`.
+- Solve $A^\top A\beta=A^\top y$, then compare the residual and total sums of squares.

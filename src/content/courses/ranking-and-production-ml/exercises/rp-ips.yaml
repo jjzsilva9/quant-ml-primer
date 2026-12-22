@@ -1,0 +1,32 @@
+title: Relevance from biased clicks
+difficulty: medium
+prompt: '`logs` is a list of `(item, position, clicked)`. `seen[p]` is the probability that position `p` is looked at. Write `relevance(logs, seen, cap)` returning a dictionary from item to the average of `clicked * min(1 / seen[position], cap)` over that item''s displays.'
+starter: |
+  def relevance(logs, seen, cap=10.0):
+      return {}
+
+  print(relevance([("a", 1, 1), ("a", 3, 0), ("b", 3, 1)], {1: 1.0, 3: 0.4}))
+solution: |
+  def relevance(logs, seen, cap=10.0):
+      total, count = {}, {}
+      for item, pos, clicked in logs:
+          total[item] = total.get(item, 0.0) + clicked * min(1 / seen[pos], cap)
+          count[item] = count.get(item, 0) + 1
+      return {i: total[i] / count[i] for i in total}
+tests:
+- name: small log
+  code: |
+    got = relevance([("a", 1, 1), ("a", 3, 0), ("b", 3, 1)], {1: 1.0, 3: 0.4})
+    assert got and abs(got["a"] - 0.5) < 1e-9 and abs(got["b"] - 2.5) < 1e-9, f"got {got}"
+- name: recovers true relevance
+  code: |
+    import random
+    random.seed(0); seen = {1: 1.0, 2: 0.6, 3: 0.3}; true = {"x": 0.2, "y": 0.4}; logs = []
+    for _ in range(60000):
+        i = random.choice("xy"); p = 1 if (i == "x" and random.random() < 0.8) else random.choice([2, 3])
+        logs.append((i, p, int(random.random() < seen[p] * true[i])))
+    got = relevance(logs, seen)
+    assert abs(got["x"] - 0.2) < 0.02 and abs(got["y"] - 0.4) < 0.02, f"got {got}"
+hints:
+- Divide by the number of displays, not the number of clicks.
+- Cap the weight before multiplying.

@@ -1,0 +1,60 @@
+---
+title: Bayes' rule in odds form
+order: 3
+minutes: 15
+summary: Multiply prior odds by a likelihood ratio, once per piece of evidence.
+objectives:
+- Update a probability using a likelihood ratio
+- Combine several pieces of evidence quickly
+teaches:
+- bayes-rule
+---
+
+One coin in a thousand is double-headed; the rest are fair. You pick a coin and flip it ten times. It lands heads every time.
+
+<Quiz
+  question={"Which is closest to the probability that you hold the double-headed coin?"}
+  options={["0.1%", "10%", "50%", "99.9%"]}
+  answer={2}
+  explanation={"The evidence favours the double-headed coin by $2^{10}=1024$ to 1, and the prior odds against it are 999 to 1. The two almost cancel. The answer 99.9% ignores the prior and 0.1% ignores the evidence."}
+/>
+
+## Odds turn the update into one multiplication
+
+Write $H$ for "double-headed" and $F$ for "fair". The prior odds are $1:999$. Ten heads have probability 1 under $H$ and $1/1024$ under $F$. **Bayes' rule** in odds form is
+
+$$
+\frac{P(H\mid D)}{P(F\mid D)}=\frac{P(H)}{P(F)}\times\frac{P(D\mid H)}{P(D\mid F)}=\frac{1}{999}\times1024\approx1.025 .
+$$
+
+The data $D$ is the ten heads. Odds of 1.025 convert to a probability of $1.025/2.025\approx0.506$. The second factor is the **likelihood ratio**: how many times more probable the evidence is under one hypothesis than under the other.
+
+## Each independent piece of evidence multiplies in
+
+Flip the coin once more and see another head. The likelihood ratio for that flip is 2, so the odds become 2.05 and the probability 0.672. You don't need to start again.
+
+<Quiz
+  question={"The eleventh flip is a tail instead. What is the probability that the coin is double-headed?"}
+  options={["About 0.25", "About 0.34", "About 0.5", "0"]}
+  answer={3}
+  explanation={"A double-headed coin cannot show a tail, so the likelihood ratio is $0/0.5=0$ and the odds become 0. The answer 0.34 treats a tail as weak evidence worth a factor of a half."}
+/>
+
+## Predict the next observation by averaging over hypotheses
+
+After ten heads, what is the chance that the next flip is a head? Weight each coin's prediction by its posterior probability: $0.506\times1+0.494\times0.5=0.753$. Using the most likely coin alone would give 1, which ignores that you might be holding a fair one.
+
+## A faded example
+
+A signal fires on 60% of days before a price rise and on 45% of days before a fall. Rises and falls are equally likely. The signal fires on three independent days in the same state, so the likelihood ratio is $(0.60/0.45)^3$.
+
+<Quiz
+  question={"What is the probability of a rise after the three firings?"}
+  options={["0.57", "0.60", "0.70", "0.80"]}
+  answer={2}
+  explanation={"$(4/3)^3=2.37$ and $2.37/3.37=0.703$. The answer 0.57 uses one firing. Averaging the three signals would leave you there too; independent evidence multiplies."}
+/>
+
+<Exercise id="pp-posterior" />
+
+In the next module the same conditioning step produces averages as well as probabilities.

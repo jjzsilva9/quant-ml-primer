@@ -1,0 +1,38 @@
+---
+title: Build an honest backtest
+order: 1
+summary: Turn a noisy signal into positions, returns and a net Sharpe ratio, with no look-ahead.
+difficulty: medium
+minutes: 60
+skills:
+- numpy
+- backtesting
+- evaluation
+---
+
+You will build the pieces of a daily long-short backtest: positions from a signal, profits after costs, and a verdict. Each step is a function that you could defend line by line.
+
+<Step title="Turn a signal into neutral positions">
+Each day, rank the stocks, centre the ranks so that longs and shorts balance, and scale to a gross exposure of 1.
+
+<Exercise id="nm-p1-positions" />
+</Step>
+
+<Step title="Charge for trading and avoid look-ahead">
+Positions decided at the end of day $t$ earn the return of day $t+1$. Changing them costs money.
+
+<Exercise id="nm-p2-pnl" />
+</Step>
+
+<Step title="Judge the result">
+Compute the net Sharpe ratio and compare it with what the best of your trials would score by luck.
+
+<Exercise id="nm-p3-verdict" />
+
+<Quiz
+  question={"Your net Sharpe is 1.0 over 4 years, after 200 trials. What is the honest summary?"}
+  options={["A proven strategy", "Below what luck alone would give the best of 200 trials", "Proof of no skill", "Good, because costs were included"]}
+  answer={1}
+  explanation={"The hurdle is about $\\sqrt{2\\ln200}/2=1.63$ (or 1.37 using the exact mean of the maximum). The result fails to show skill; it does not prove its absence."}
+/>
+</Step>

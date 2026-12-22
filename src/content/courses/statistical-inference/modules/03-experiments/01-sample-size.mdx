@@ -1,0 +1,52 @@
+---
+title: How many users do you need?
+order: 1
+minutes: 15
+summary: Tie sample size to the smallest effect worth finding.
+objectives:
+- Compute a sample size for a two-group test
+- Explain what randomisation provides
+teaches:
+- experiment-design
+---
+
+A button has a 10% click rate. You want to detect a rise to 11% with a standard test: 5% significance and 80% power.
+
+<Quiz
+  question={"Roughly how many users does each group need?"}
+  options={["150", "1,500", "15,000", "150,000"]}
+  answer={2}
+  explanation={"$16\\,p(1-p)/\\delta^2=16\\times0.09/0.0001=14{,}400$. A one-point change sounds large, but each user is a noisy yes or no with standard deviation 0.3."}
+/>
+
+## Where the 16 comes from
+
+The difference between two group means has standard error $\sqrt{2\sigma^2/n}$. To reach significance 5% with power 80%, the true effect $\delta$ must be $1.96+0.84=2.8$ standard errors from zero. Solve for $n$:
+
+$$
+n=\frac{2\,(1.96+0.84)^2\sigma^2}{\delta^2}\approx\frac{16\,\sigma^2}{\delta^2}\text{ per group.}
+$$
+
+For a rate, $\sigma^2=p(1-p)$. Halving the effect you want to detect takes four times as many users.
+
+<Quiz
+  question={"You have 3,600 users per group and a baseline of 10%. What is the smallest rise you can detect reliably?"}
+  options={["0.5 points", "1 point", "2 points", "4 points"]}
+  answer={2}
+  explanation={"Invert the formula: $\\delta=\\sqrt{16\\times0.09/3600}=0.02$. This is the **minimum detectable effect**."}
+/>
+
+## What randomisation buys
+
+If users choose their own group, groups differ in ways that also affect the outcome. Random assignment makes the groups alike on average in everything, measured or not, so a systematic difference afterwards comes from the treatment. It is the experimental answer to the omitted-variable problem.
+
+Assign by the unit that experiences the change. If one person sees both versions on different visits, their reactions mix. If you randomise by user, analyse by user: page views from the same person are correlated and treating them as independent gives standard errors that are too small.
+
+<Quiz
+  question={"A test is planned for a 50/50 split. You get 50,600 users in one group and 49,400 in the other. What should you do?"}
+  options={["Analyse as normal", "Reweight and continue", "Stop and look for a bug in assignment or logging", "Discard 1,200 users at random"]}
+  answer={2}
+  explanation={"The standard deviation of a group's count is $\\sqrt{100000/4}=158$, so 600 away from 50,000 is 3.8 standard deviations. Something is dropping users unevenly, and whoever is missing may differ from the rest."}
+/>
+
+<Exercise id="si-sample-size" />

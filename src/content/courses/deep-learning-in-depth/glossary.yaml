@@ -1,0 +1,23 @@
+terms:
+- term: Jacobian
+  definition: The matrix of partial derivatives of a vector function. Backpropagation multiplies by its transpose.
+- term: Gradient checkpointing
+  definition: Saving memory by recomputing some activations in the backward pass.
+- term: AdamW
+  definition: Adam with weight decay applied directly to the parameters.
+- term: KV cache
+  definition: Stored keys and values of earlier tokens, reused while generating.
+- term: Collapse
+  definition: An encoder mapping every input to the same representation.
+- term: Score
+  definition: The gradient of a log-density with respect to the data.
+- term: Advantage
+  definition: How much better an action's return is than the state's average.
+  see_also:
+  - Baseline
+- term: Baseline
+  definition: A term subtracted from the return to lower the variance of a policy gradient.
+  see_also:
+  - Advantage
+- term: Receptive field
+  definition: The part of the input that can influence an output.

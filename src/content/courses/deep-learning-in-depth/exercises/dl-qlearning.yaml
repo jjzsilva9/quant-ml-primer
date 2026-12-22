@@ -1,0 +1,41 @@
+title: Q-learning from logged steps
+difficulty: medium
+prompt: Write `q_learn(steps, n_states, n_actions, alpha, gamma)`. `steps` is a list of `(s, a, r, s_next, done)`. Start from zeros, process the steps in order, and return the table. When `done` is true, the target is `r` alone.
+starter: |
+  import numpy as np
+
+  def q_learn(steps, n_states, n_actions, alpha, gamma):
+      return np.zeros((n_states, n_actions))
+
+  print(q_learn([(0, 0, 0, 1, False), (1, 0, 10, 0, True)], 2, 1, 0.5, 0.9))
+solution: |
+  import numpy as np
+
+  def q_learn(steps, n_states, n_actions, alpha, gamma):
+      Q = np.zeros((n_states, n_actions))
+      for s, a, r, s2, done in steps:
+          target = r if done else r + gamma * Q[s2].max()
+          Q[s, a] += alpha * (target - Q[s, a])
+      return Q
+tests:
+- name: one episode
+  code: |
+    import numpy as np
+    ep = [(0, 0, 0, 1, False), (1, 0, 10, 0, True)]
+    got = q_learn(ep, 2, 1, 0.5, 0.9)
+    assert np.allclose(got[:, 0], [0, 5]), f"expected [0, 5], got {got[:, 0]}"
+- name: two episodes
+  code: |
+    import numpy as np
+    ep = [(0, 0, 0, 1, False), (1, 0, 10, 0, True)]
+    got = q_learn(ep * 2, 2, 1, 0.5, 0.9)
+    assert np.allclose(got[:, 0], [2.25, 7.5]), f"expected [2.25, 7.5], got {got[:, 0]}"
+- name: converges to the discounted value
+  hidden: true
+  code: |
+    import numpy as np
+    ep = [(0, 0, 0, 1, False), (1, 0, 10, 0, True)]
+    assert np.allclose(q_learn(ep * 200, 2, 1, 0.5, 0.9)[:, 0], [9, 10])
+hints:
+- A finished episode has no next state to look at.
+- Move the entry by `alpha` times the difference between target and current value.

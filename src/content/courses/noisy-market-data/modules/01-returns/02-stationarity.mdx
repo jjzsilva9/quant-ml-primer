@@ -1,0 +1,54 @@
+---
+title: When the past stops applying
+order: 2
+minutes: 16
+summary: Stationarity, autocorrelation and regressions between unrelated wandering series.
+objectives:
+- Recognise a non-stationary series
+- Explain spurious regression and mean reversion
+teaches:
+- stationarity
+---
+
+You simulate two *independent* random walks of 500 steps and regress one on the other.
+
+<Quiz
+  question={"How often does the usual t-test call the slope significant at 5%?"}
+  options={["About 5%", "About 20%", "Most of the time", "Never"]}
+  answer={2}
+  explanation={"Usually well over 80%. Both series drift for long stretches, and any two drifting series line up over a finite window. This is **spurious regression**."}
+/>
+
+<Recall course="statistical-inference" concept="regression-diagnostics">
+The t-test assumes independent errors. Here the residuals wander too, so the effective number of observations is tiny.
+</Recall>
+
+## Stationarity
+
+A series is (weakly) **stationary** if its mean and variance are constant and the covariance between two points depends only on the gap between them. A random walk $P_t=P_{t-1}+\epsilon_t$ fails, since its variance grows as $t\sigma^2$. Its differences pass. This is another reason to work with returns.
+
+## Between a random walk and noise
+
+Consider $x_t=\phi x_{t-1}+\epsilon_t$, an AR(1) process. At $\phi=1$ it is a random walk and at $\phi=0$ pure noise. In between, a deviation decays by a factor $\phi$ each step. Its half-life is $\ln0.5/\ln\phi$. With $\phi=0.9$ it is 6.6 steps. The stationary variance is $\sigma^2/(1-\phi^2)$.
+
+<Quiz
+  question={"A price spread follows an AR(1) with $\\phi=0.98$ per day. What is the half-life of a deviation?"}
+  options={["2 days", "14 days", "34 days", "98 days"]}
+  answer={2}
+  explanation={"$\\ln0.5/\\ln0.98=34.3$. A quick version: $0.69/(1-\\phi)=35$."}
+/>
+
+If two prices each wander but some combination of them is stationary, they are **cointegrated**. The combination pulls back to its mean, which is the basis of pairs trading. High correlation of returns does not imply it: two stocks can move together daily and still drift apart for years.
+
+## Relationships change too
+
+A model trained on a calm period meets a crisis. Statisticians separate a change in the inputs' distribution from a change in the relation between inputs and target. The second is worse, since old data is then misleading. Practical responses are shorter or weighted training windows, regular refitting, features scaled by recent volatility, and simple models with less to unlearn.
+
+<Quiz
+  question={"You train on the last $T$ days. What is the trade-off in choosing $T$?"}
+  options={["Only speed", "Long windows lower variance and add bias from old regimes", "Short windows are always better", "Long windows raise variance"]}
+  answer={1}
+  explanation={"This is the bias-variance trade-off, with time as the source of bias. A half-life for the sample weights gives a smooth version of it."}
+/>
+
+<Exercise id="nm-half-life" />

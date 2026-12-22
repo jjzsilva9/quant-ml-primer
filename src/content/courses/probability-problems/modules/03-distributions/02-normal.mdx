@@ -1,0 +1,56 @@
+---
+title: Standardise and approximate
+order: 2
+minutes: 15
+summary: Use the central limit theorem to estimate sums by hand.
+objectives:
+- Turn a sum into a z-score
+- Say when the normal approximation fails
+teaches:
+- normal-and-clt
+---
+
+Roll 100 fair dice and add them up. The mean is 350.
+
+<Quiz
+  question={"Roughly how likely is a total above 400?"}
+  options={["0.2%", "5%", "16%", "30%"]}
+  answer={0}
+  explanation={"One die has variance $35/12\\approx2.92$, so the total has standard deviation $\\sqrt{292}\\approx17.1$. A total of 400 is 2.93 standard deviations above the mean, with probability about 0.0017."}
+/>
+
+## Sums forget where they came from
+
+The **central limit theorem** says that a sum of $n$ independent variables with mean $\mu$ and finite variance $\sigma^2$ is approximately normal with mean $n\mu$ and variance $n\sigma^2$. Standardise it with
+
+$$
+Z=\frac{S_n-n\mu}{\sigma\sqrt n}.
+$$
+
+Means add in proportion to $n$ but spreads only to $\sqrt n$. The dice total has a spread of 17 around 350, about 5%. One die has a spread of 1.7 around 3.5, about 49%.
+
+## Numbers worth memorising
+
+| $z$ | 1 | 1.28 | 1.645 | 1.96 | 2.33 | 3 |
+| --- | --- | --- | --- | --- | --- | --- |
+| $P(Z>z)$ | 0.159 | 0.10 | 0.05 | 0.025 | 0.01 | 0.00135 |
+
+Also useful: $\mathbb{E}|Z|=\sqrt{2/\pi}\approx0.80$, and the density at zero is $1/\sqrt{2\pi}\approx0.40$.
+
+<Quiz
+  question={"You flip a fair coin 10,000 times. Which count of heads would first make you suspicious at about the 5% two-sided level?"}
+  options={["5,010", "5,050", "5,100", "5,500"]}
+  answer={2}
+  explanation={"The standard deviation is $\\sqrt{10000/4}=50$, so 5,100 is two standard deviations out. At 5,050 you are one away, which happens a third of the time."}
+/>
+
+## Where the approximation breaks
+
+The theorem needs finite variance and many comparable terms. The tails converge last: a sum of 100 skewed daily returns can look normal in the middle and still produce losses beyond four standard deviations many times more often than a normal would. If one term can dominate the sum, the normal is a poor guide.
+
+<Quiz
+  question={"Which sum is worst approximated by a normal?"}
+  options={["200 fair coin flips", "50 uniform variables", "1,000 trials with success probability 0.001", "100 dice"]}
+  answer={2}
+  explanation={"The count averages 1 and cannot be negative, so it is strongly skewed: this is Poisson territory. A large number of trials is not enough; $np$ must be large as well."}
+/>

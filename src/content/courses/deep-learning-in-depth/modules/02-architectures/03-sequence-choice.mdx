@@ -1,0 +1,51 @@
+---
+title: Which sequence model, and when
+order: 3
+minutes: 14
+summary: Compare recurrence, convolution, state spaces and attention on a real constraint.
+objectives:
+- Compare sequence models on cost, memory and data needs
+- Defend a simple baseline
+teaches:
+- sequence-models
+---
+
+You have 300,000 noisy sensor sequences of length 60, with 12 features per step, and need a prediction within 100 microseconds.
+
+<Quiz
+  question={"What would you build first?"}
+  options={["A 24-layer transformer", "A linear or boosted-tree model on lagged and rolling features", "A diffusion model", "A large pretrained language model"]}
+  answer={1}
+  explanation={"It is quick to train, easy to inspect, and sets the score that a sequence model must beat to justify its cost."}
+/>
+
+## What each family assumes
+
+| Model | Cost over length $n$ | State at inference | Built-in assumption |
+| --- | --- | --- | --- |
+| LSTM / GRU | $O(n)$, sequential | fixed size | recent past fits in a small state |
+| Causal convolution | $O(n)$, parallel | receptive field | patterns are local and repeat |
+| State-space model | $O(n)$, parallel in training | fixed size | mostly linear dynamics, gated |
+| Transformer | $O(n^2)$, parallel | grows with $n$ | almost none beyond position |
+
+Weak assumptions need more data. When signal is scarce, an assumption that is roughly right beats flexibility.
+
+An LSTM carries a cell state updated as $c_t=f_t\odot c_{t-1}+i_t\odot\tilde c_t$. With the forget gate $f_t$ near 1, the state and its gradient pass through nearly unchanged, much like a residual connection through time.
+
+<Quiz
+  question={"A causal convolution stack uses kernel size 2 with dilations 1, 2, 4 and 8. How many steps can the output see?"}
+  options={["8", "15", "16", "30"]}
+  answer={2}
+  explanation={"The receptive field is $1+(1+2+4+8)=16$. It doubles with each layer, while the cost grows linearly."}
+/>
+
+## Show that the sequence matters
+
+Before claiming that a sequence model has learned dynamics, compare it with the last value, a moving average and a linear model on lags. Then shuffle the time steps in the input. If performance holds, the model is using the set of values and ignoring their order.
+
+<Quiz
+  question={"Your transformer beats a linear model by 0.5% on one random seed. What should you do next?"}
+  options={["Publish", "Repeat over several seeds and time periods, comparing paired differences", "Add layers", "Drop the linear model"]}
+  answer={1}
+  explanation={"Differences between seeds are often of that size. Pairing by seed and period removes shared variation and shows whether the gain is consistent."}
+/>

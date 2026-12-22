@@ -1,0 +1,54 @@
+---
+title: Make your own labels
+order: 1
+minutes: 15
+summary: Contrastive, masked and predictive objectives, and how they collapse.
+objectives:
+- Write the contrastive loss
+- Explain collapse and how methods avoid it
+teaches:
+- self-supervised-learning
+---
+
+You train an encoder so that two crops of the same image have identical embeddings. That is the entire objective.
+
+<Quiz
+  question={"What is the easiest perfect solution?"}
+  options={["Learn object identity", "Map every image to the same vector", "Copy the pixels", "There is none"]}
+  answer={1}
+  explanation={"A constant output makes all pairs match with zero loss. This is **collapse**."}
+/>
+
+## Contrastive learning pushes others away
+
+Take a batch of $N$ images with two views each. For an anchor $z_i$ with matching view $z_i^+$,
+
+$$
+\ell_i=-\log\frac{\exp(z_i\cdot z_i^+/\tau)}{\sum_{j}\exp(z_i\cdot z_j/\tau)} .
+$$
+
+This is cross-entropy for the question "which of these is my partner?". A constant encoder scores $\log N$, no better than guessing, so collapse no longer wins. The temperature $\tau$ controls the focus: a low value concentrates on the most similar wrong candidates.
+
+<Quiz
+  question={"With 256 candidates per anchor, what is the loss of an encoder that has learned nothing?"}
+  options={["0", "1", "5.5", "256"]}
+  answer={2}
+  explanation={"$\\ln256=5.55$. Knowing this value tells you at a glance whether training has started to work."}
+/>
+
+## Other ways to avoid collapse
+
+**Masked modelling** hides part of the input and predicts it, as in BERT or masked autoencoders. A constant output cannot reconstruct different inputs. **Next-step prediction** does the same along time. **Self-distillation** methods have no negatives and rely on asymmetry: one branch is a slow moving average of the other and receives no gradient.
+
+## The augmentation defines what is ignored
+
+Training views to match teaches the encoder to discard whatever differs between them. Colour changes teach it to ignore colour, which hurts if you later classify birds by plumage. For time series, scaling a window's amplitude tells the model that size is irrelevant; for volatility, that is the main signal.
+
+<Quiz
+  question={"How should you check that a representation is useful?"}
+  options={["Low contrastive loss", "A linear model on frozen features, on a task and split that match the real use", "Nice-looking 2-D plots", "Large embedding norms"]}
+  answer={1}
+  explanation={"The pretraining loss depends on batch size, temperature and augmentation, so it does not compare across settings. A linear probe measures what is accessible in the features."}
+/>
+
+<Exercise id="dl-infonce" />

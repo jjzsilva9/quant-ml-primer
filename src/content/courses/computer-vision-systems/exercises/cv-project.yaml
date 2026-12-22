@@ -1,0 +1,42 @@
+title: Project points into an image
+difficulty: medium
+prompt: Write `project(K, R, t, P)`. `P` has shape `(n, 3)` in world coordinates. Move the points into the camera frame with $X_c=RX_w+t$, apply `K` and divide by depth. Return an `(n, 2)` array of pixels, with `nan` for points at or behind the camera ($Z\le0$).
+starter: |
+  import numpy as np
+
+  def project(K, R, t, P):
+      return np.zeros((len(P), 2))
+
+  K = np.array([[1000.0, 0, 640], [0, 1000, 360], [0, 0, 1]])
+  print(project(K, np.eye(3), np.zeros(3), np.array([[0.3, 0.0, 2.0]])))
+solution: |
+  import numpy as np
+
+  def project(K, R, t, P):
+      C = P @ R.T + t
+      h = C @ K.T
+      out = np.full((len(P), 2), np.nan)
+      ok = C[:, 2] > 0
+      out[ok] = h[ok, :2] / h[ok, 2:3]
+      return out
+tests:
+- name: simple point
+  code: |
+    import numpy as np
+    K = np.array([[1000.0, 0, 640], [0, 1000, 360], [0, 0, 1]])
+    got = project(K, np.eye(3), np.zeros(3), np.array([[0.3, 0.0, 2.0]]))
+    assert np.allclose(got, [[790, 360]]), f"expected [[790, 360]], got {got}"
+- name: rotation and translation
+  code: |
+    import numpy as np
+    K = np.diag([100.0, 100.0, 1.0]); R = np.array([[0.0, -1, 0], [1, 0, 0], [0, 0, 1]])
+    got = project(K, R, np.array([0, 0, 5.0]), np.array([[1.0, 0, 0]]))
+    assert np.allclose(got, [[0, 20]]), f"expected [[0, 20]], got {got}"
+- name: behind the camera
+  hidden: true
+  code: |
+    import numpy as np
+    assert np.isnan(project(np.eye(3), np.eye(3), np.zeros(3), np.array([[0.0, 0, -1]]))).all()
+hints:
+- With points in rows, $RX_w$ becomes `P @ R.T`.
+- After multiplying by `K`, divide the first two columns by the third.

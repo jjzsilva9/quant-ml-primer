@@ -1,0 +1,61 @@
+---
+title: Who wants to trade, and why?
+order: 3
+minutes: 16
+summary: Condition on your trade happening, then set prices so that you don't regret it.
+objectives:
+- Compute quotes that allow for informed traders
+- Recognise the winner's curse
+teaches:
+- adverse-selection
+---
+
+A company is worth an unknown amount, uniform on £0 to £100. Its owner knows the value. You would run it better: it is worth 1.5 times as much to you. You make one offer, and the owner accepts if it is at least the true value.
+
+<Quiz
+  question={"What should you offer?"}
+  options={["£50", "£75", "£60", "£0"]}
+  answer={3}
+  explanation={"If an offer of $b$ is accepted, the value is uniform on $[0,b]$ and averages $b/2$. To you that is $0.75b$, less than the $b$ you pay. Every positive offer loses 25% on average."}
+/>
+
+## Condition on being accepted
+
+The unconditional average, £50, or £75 to you, makes offers near 60 look good. But your trade happens only in the cases where the seller is happy with the price. This effect is **adverse selection**. In an auction it is the **winner's curse**: the winner is the bidder with the highest estimate, and the highest of several noisy estimates is usually too high.
+
+<Recall course="probability-problems" concept="order-statistics">
+The expected maximum of several draws exceeds the mean, and by more as the number of draws grows. More rival bidders means that you should shade your bid further.
+</Recall>
+
+<Quiz
+  question={"Ten people bid on a jar of coins with unbiased but noisy estimates. Everyone bids their own estimate. What does the winner earn on average?"}
+  options={["Zero", "A profit", "A loss", "It depends only on the jar"]}
+  answer={2}
+  explanation={"The winning bid is the maximum of ten noisy estimates, so it exceeds the true value on average."}
+/>
+
+## Quotes that survive informed traders
+
+A stock is worth 110 or 100 with equal probability. Of your counterparties, 40% know which and the rest buy or sell at random. If the value is high, a buy order arrives with probability $0.4+0.6\times\frac12=0.7$; if low, $0.3$. After a buy order, the chance of a high value is 0.7, by Bayes' rule with even prior odds. So
+
+$$
+\text{ask}=0.7(110)+0.3(100)=107,\qquad\text{bid}=103 .
+$$
+
+At these prices you break even on average: losses to informed traders are covered by the spread paid by the others. The spread exists even with no costs or risk aversion.
+
+<Quiz
+  question={"The informed share rises to 80%. What happens to the spread?"}
+  options={["Narrows", "Widens to 8", "Stays at 4", "Goes to zero"]}
+  answer={1}
+  explanation={"A buy now arrives with probability 0.9 if the value is high. The ask is 109 and the bid 101."}
+/>
+
+<Quiz
+  question={"After one buy at 107, a second buy order arrives (40% informed). What is the updated expected value?"}
+  options={["107", "108.4", "109", "110"]}
+  answer={1}
+  explanation={"The odds are $(7/3)^2=5.44$, so the probability is $0.845$ and the value is 108.4. A run of buys moves the price even with no news."}
+/>
+
+<Exercise id="du-quotes" />

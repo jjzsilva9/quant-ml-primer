@@ -1,0 +1,54 @@
+title: 'Check: options'
+description: Seven questions.
+order: 3
+duration_minutes: 14
+pass_mark: 70
+shuffle: true
+questions:
+- type: numeric
+  prompt: $S=50$, $K=50$, zero interest and a put costs 4. What does the call cost?
+  answer: 4
+  display_answer: '4'
+  explanation: Parity at zero interest.
+- type: numeric
+  prompt: A share at 100 goes to 110 or 95, with zero interest. What is the risk-neutral probability of a rise?
+  answer: 0.3333333
+  tolerance: 0.003
+  display_answer: 1/3
+  explanation: $(100-95)/15$.
+- type: numeric
+  prompt: In that tree, what is a put with strike 100 worth?
+  answer: 3.3333333
+  tolerance: 0.02
+  display_answer: '3.33'
+  explanation: $\frac23\times5$.
+- type: numeric
+  prompt: 'Estimate an at-the-money call: share 200, volatility 25%, one year, zero interest.'
+  answer: 20
+  tolerance_pct: 3.0
+  display_answer: '20'
+  explanation: $0.4\times50$.
+- type: mcq
+  prompt: Volatility rises. What happens to calls and puts at the same strike?
+  options:
+  - Calls up, puts down
+  - Both up
+  - Both down
+  - No change
+  answer: 1
+  explanation: Both have losses cut off, so both gain from wider outcomes.
+- type: mcq
+  prompt: You own a hedged at-the-money option and the share does not move all day. What happens?
+  options:
+  - You gain
+  - You lose a little
+  - Nothing
+  - You lose a lot
+  answer: 1
+  explanation: Theta is charged and gamma earns nothing.
+- type: numeric
+  prompt: A £1-if-above-100 contract trades at 0.30 and zero interest applies. What is the price of £1-if-not-above-100?
+  answer: 0.7
+  tolerance: 0.001
+  display_answer: '0.70'
+  explanation: Together they always pay £1.

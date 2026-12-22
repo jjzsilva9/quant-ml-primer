@@ -1,0 +1,59 @@
+---
+title: Diagnose a model from two numbers
+order: 1
+minutes: 15
+summary: Read training and validation error, then pick the fix that can work.
+objectives:
+- Separate underfitting from overfitting
+- Predict which changes will help
+teaches:
+- bias-variance
+---
+
+Humans make 2% errors on a task. Your model has 12% training error and 13% validation error.
+
+<Quiz
+  question={"What should you try first?"}
+  options={["More data", "Stronger regularisation", "A larger model or better features", "Early stopping"]}
+  answer={2}
+  explanation={"The gap between training and human error is 10 points; the gap from training to validation is 1. The model cannot fit even the data it has. More data and more regularisation address the smaller gap."}
+/>
+
+## Three parts of the error
+
+Fit the same model class to many training sets drawn from the same source. At a point $x$, the expected squared error splits into
+
+$$
+\underbrace{(\mathbb{E}[\hat f(x)]-f(x))^2}_{\text{bias}^2}+\underbrace{\operatorname{Var}(\hat f(x))}_{\text{variance}}+\underbrace{\sigma^2}_{\text{noise}} .
+$$
+
+<Recall course="statistical-inference" concept="estimators">
+This is the bias-variance split of an estimator, applied to a prediction, with the noise in the target added.
+</Recall>
+
+Bias is what remains after averaging over training sets. Variance is how much the prediction depends on the particular set you drew. The noise is the floor for any model.
+
+| Change | Bias | Variance |
+| --- | --- | --- |
+| More data | same | down |
+| Larger model | down | up |
+| Stronger regularisation | up | down |
+| Averaging many models | same | down |
+
+<Quiz
+  question={"You plot error against training set size. Training and validation error have met at a high value. What does more data do?"}
+  options={["Helps a lot", "Very little", "Makes it worse", "Lowers training error"]}
+  answer={1}
+  explanation={"When the two curves meet, the variance is already small. The remaining error is bias plus noise."}
+/>
+
+## Very large models complicate the picture
+
+As a model grows past the point where it can fit the training data exactly, test error can rise to a peak and then fall again, known as **double descent**. Near the peak there is only one way to fit the data, and it is a contorted one. Beyond it there are many, and gradient descent tends to find ones with small norm. The decomposition above still holds: past the peak, variance falls as the model grows.
+
+<Quiz
+  question={"Two models have the same validation error. Model A has training error 1% below validation; B has 15% below. Which claim is safe?"}
+  options={["A will do better on new data from the same source", "B will do better", "Both should do about equally well on it", "B is broken"]}
+  answer={2}
+  explanation={"Validation error is the estimate of performance on new data. The gap shows how to improve each model: B has more to gain from extra data or regularisation."}
+/>

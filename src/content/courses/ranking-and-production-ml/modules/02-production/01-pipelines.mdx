@@ -1,0 +1,59 @@
+---
+title: Same code, same features
+order: 1
+minutes: 16
+summary: Avoid training-serving skew and make every model reproducible.
+objectives:
+- Find and prevent training-serving skew
+- List what must be versioned
+teaches:
+- ml-pipelines
+---
+
+A model scores AUC 0.85 offline and 0.74 in its first live week. Nothing in the world has changed.
+
+<Quiz
+  question={"Which cause is the most likely?"}
+  options={["Bad luck", "Features are computed differently in training and serving", "Too few layers", "Users dislike it"]}
+  answer={1}
+  explanation={"Same model, same world, worse result: the inputs differ. This is **training-serving skew**."}
+/>
+
+## How skew gets in
+
+- Training uses a SQL job and serving uses separate code, and they disagree on missing values or time zones.
+- Training data was joined with *today's* value of a feature, when the prediction would have used an older one.
+- A default differs: 0 in one place, null in the other.
+
+Three defences. Share one implementation of each feature. Log the features *at serving time* and train on the logs. And compare the two: replay a sample of live requests through the training path and count mismatches.
+
+<Quiz
+  question={"You join \"purchases in the last 30 days\" to a click from March, using the value stored today. What is the problem?"}
+  options={["None", "The value includes events after the click", "The window is too long", "Purchases are not features"]}
+  answer={1}
+  explanation={"The feature must be as it was at the moment of the click: a **point-in-time** join. Otherwise it leaks the future, and looks superb offline."}
+/>
+
+## Reproducible training
+
+To rebuild a model you need the code version, the data snapshot, the configuration, the package versions and the random seed. Record them automatically with every run, in a registry that links each deployed model to them.
+
+A pipeline is a set of steps, each with declared inputs and outputs: extract, validate, build features, train, evaluate, register. Failed steps can be rerun alone, and steps that are safe to repeat with the same result are called **idempotent**. Validate the data before training: row counts, missing rates, ranges and category lists.
+
+<Quiz
+  question={"A nightly job appends its day's rows to a table. It fails halfway and is rerun. What is the risk?"}
+  options={["Slow training", "Duplicate rows", "Missing columns", "None"]}
+  answer={1}
+  explanation={"Appending is not idempotent. Write each day to its own partition and overwrite that partition on rerun."}
+/>
+
+## Test like software
+
+Unit-test feature functions on known inputs. Check that the model can overfit ten examples, that its loss starts near the expected value, and that the same input always gives the same output. Before release, require it to beat the current model overall and on key segments.
+
+<Quiz
+  question={"Which test catches a preprocessing mismatch between training and serving?"}
+  options={["Overfitting ten examples", "Comparing predictions from both paths on the same raw inputs", "Checking code style", "Measuring training loss"]}
+  answer={1}
+  explanation={"The first and last run only the training path."}
+/>

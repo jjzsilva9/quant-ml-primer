@@ -1,0 +1,52 @@
+---
+title: Prices, returns and fat tails
+order: 1
+minutes: 14
+summary: Turn prices into something you can model.
+objectives:
+- Convert between simple and log returns
+- Describe how returns differ from a normal distribution
+teaches:
+- returns-and-tails
+---
+
+A £100 investment rises 50% one year and falls 40% the next.
+
+<Quiz
+  question={"What is it worth?"}
+  options={["£110", "£100", "£90", "£105"]}
+  answer={2}
+  explanation={"$100\\times1.5\\times0.6=90$. The average return is $+5\\%$, and the investment lost money. Returns compound by multiplication."}
+/>
+
+## Two definitions of a return
+
+With price $P_t$, the **simple return** is $R_t=P_t/P_{t-1}-1$ and the **log return** is $r_t=\ln(P_t/P_{t-1})=\ln(1+R_t)$.
+
+Log returns add over time: $\ln1.5+\ln0.6=0.405-0.511=-0.105$, and $e^{-0.105}=0.9$. Simple returns add across holdings: half in each of two assets earns the average of their simple returns. Use log returns to aggregate over time and simple returns to aggregate over a portfolio.
+
+For small moves the two nearly agree, and $r\approx R-\frac12R^2$. Averaged over time, this says that compound growth is about $\mu-\frac12\sigma^2$: volatility costs growth.
+
+<Quiz
+  question={"A strategy has average simple return 10% a year with volatility 40%. What is its approximate compound growth rate?"}
+  options={["10%", "6%", "2%", "−6%"]}
+  answer={2}
+  explanation={"$0.10-\\frac12\\cdot0.16=0.02$."}
+/>
+
+## Why model returns and not prices
+
+A price series wanders: today's price is close to yesterday's, so a model that repeats the last price looks excellent with $R^2$ near 1 and has no use. Returns strip this out. What remains is close to unpredictable, and a daily out-of-sample $R^2$ of 0.1% to 1% is considered good.
+
+## Three regular features of returns
+
+1. **Fat tails.** Under a normal distribution, a daily move beyond five standard deviations should come about once in 7,000 years. Large stock indices have had several in a few decades.
+2. **Almost no autocorrelation in returns.** Obvious patterns get traded away.
+3. **Strong autocorrelation in their size.** Large moves follow large moves, in either direction.
+
+<Quiz
+  question={"You fit a model with squared error to daily returns. What do fat tails do?"}
+  options={["Nothing", "A few extreme days dominate the fit", "They bias it upwards", "They make it linear"]}
+  answer={1}
+  explanation={"Squared error weights a 10-sigma day like a hundred 1-sigma days. Common remedies are clipping the target, scaling by volatility, a Huber loss or predicting ranks."}
+/>

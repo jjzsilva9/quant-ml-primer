@@ -1,0 +1,55 @@
+---
+title: Move two ends once
+order: 2
+minutes: 13
+summary: When extending and shrinking a range is enough.
+objectives:
+- Recognise a sliding-window problem
+- Prove that the cost is linear
+teaches:
+- windows-and-pointers
+---
+
+Find the longest stretch of a string with no repeated character. For `abcabcbb` the answer is 3.
+
+<Quiz
+  question={"You know that `s[i:j]` contains a repeat. What follows for `s[i:j+1]`?"}
+  options={["It may be valid", "It also contains a repeat", "It is shorter", "Nothing"]}
+  answer={1}
+  explanation={"Extending a bad window can't fix it. This one-way property makes a sliding window work: the only useful move is to advance the left end."}
+/>
+
+## The pattern
+
+```python
+last, left, best = {}, 0, 0
+for right, c in enumerate(s):
+    if last.get(c, -1) >= left:
+        left = last[c] + 1
+    last[c] = right
+    best = max(best, right - left + 1)
+```
+
+`left` never moves backwards, so both ends together make at most $2n$ moves, however the loops are nested.
+
+The clue is a *contiguous* range with a property that extending can only break and shrinking can only repair, or the reverse.
+
+<Quiz
+  question={"Can a sliding window find the longest stretch with sum at most $k$ when values may be negative?"}
+  options={["Yes, as usual", "No: extending may lower the sum again, so a bad window can become good", "Only for even lengths", "Yes, if you sort first"]}
+  answer={1}
+  explanation={"Negative values remove the one-way property. Sorting destroys contiguity. Prefix sums with another structure are needed."}
+/>
+
+## Two pointers on sorted data
+
+To find two numbers in a sorted list with a given sum, start at both ends. If the sum is too large, the largest number is too large even with the smallest partner, so drop it. If the sum is too small, drop the smallest. Each step removes one candidate for good.
+
+<Quiz
+  question={"What is the cost, including sorting an unsorted list first?"}
+  options={["$O(n)$", "$O(n\\log n)$", "$O(n^2)$", "$O(\\log n)$"]}
+  answer={1}
+  explanation={"Sorting dominates the linear scan."}
+/>
+
+<Exercise id="co-min-window" />

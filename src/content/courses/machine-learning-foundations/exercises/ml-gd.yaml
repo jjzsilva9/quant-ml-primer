@@ -1,0 +1,42 @@
+title: Gradient descent with momentum
+difficulty: medium
+prompt: Write `minimise(grad, x0, lr, beta, steps)`. Keep a velocity `v`, starting at zeros. On each step set `v = beta * v + grad(x)`, then `x = x - lr * v`. Return the final `x` as an array.
+starter: |
+  import numpy as np
+
+  def minimise(grad, x0, lr, beta, steps):
+      return np.array(x0, dtype=float)
+
+  print(minimise(lambda x: 10 * x, [1.0], 0.1, 0.0, 1))
+solution: |
+  import numpy as np
+
+  def minimise(grad, x0, lr, beta, steps):
+      x = np.array(x0, dtype=float)
+      v = np.zeros_like(x)
+      for _ in range(steps):
+          v = beta * v + grad(x)
+          x = x - lr * v
+      return x
+tests:
+- name: one perfect step
+  code: |
+    import numpy as np
+    got = minimise(lambda x: 10 * x, [1.0], 0.1, 0.0, 1)
+    assert np.allclose(got, [0]), f"expected 0 after one step, got {got}"
+- name: momentum helps on an ill-conditioned bowl
+  code: |
+    import numpy as np
+    h = np.array([100.0, 1.0]); g = lambda x: h * x
+    plain = np.linalg.norm(minimise(g, [1, 1], 0.01, 0.0, 100))
+    fast = np.linalg.norm(minimise(g, [1, 1], 0.01, 0.8, 100))
+    assert fast < 0.1 * plain, f"momentum should be far closer: {fast} vs {plain}"
+- name: does not change the input
+  hidden: true
+  code: |
+    import numpy as np
+    x0 = np.array([2.0]); minimise(lambda x: x, x0, 0.1, 0.9, 5)
+    assert x0[0] == 2.0
+hints:
+- Copy `x0` into a new float array before you start.
+- Update the velocity first, then use the new velocity to move `x`.

@@ -1,0 +1,53 @@
+title: 'Check: sequences'
+description: Six questions.
+order: 1
+duration_minutes: 10
+pass_mark: 70
+shuffle: true
+questions:
+- type: mcq
+  prompt: $n=10^6$ and the time limit is a few seconds. Which complexity is too slow?
+  options:
+  - $O(n)$
+  - $O(n\log n)$
+  - $O(n^2)$
+  - $O(\log n)$
+  answer: 2
+  explanation: $10^{12}$ steps.
+- type: mcq
+  prompt: Which clue suggests a sliding window?
+  options:
+  - Any subset of items
+  - A contiguous range with a one-way property
+  - A tree
+  - Pairs with equal hashes
+  answer: 1
+  explanation: Extending breaks the property and shrinking repairs it, or the reverse.
+- type: numeric
+  prompt: How many halvings bring a range of 1,000,000 candidates down to one?
+  answer: 20
+  display_answer: '20'
+  explanation: $2^{20}\approx1.05\times10^6$.
+- type: mcq
+  prompt: You need the $k$ smallest items of a stream. What do you keep?
+  options:
+  - A max-heap of size k
+  - A min-heap of size k
+  - A sorted copy
+  - A queue
+  answer: 0
+  explanation: Compare each new item with the largest that you kept.
+- type: mcq
+  prompt: What is the average cost of a dictionary lookup?
+  options:
+  - $O(n)$
+  - $O(\log n)$
+  - $O(1)$
+  - $O(n\log n)$
+  answer: 2
+  explanation: Constant on average, with a rare bad case.
+- type: numeric
+  prompt: '`values = [2, -2, 2]`. How many contiguous stretches sum to 2?'
+  answer: 3
+  display_answer: '3'
+  explanation: The first item, the last item and the whole list.

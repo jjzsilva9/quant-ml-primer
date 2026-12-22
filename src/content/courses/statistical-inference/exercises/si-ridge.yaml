@@ -1,0 +1,38 @@
+title: Ridge without penalising the intercept
+difficulty: medium
+prompt: Write `ridge(X, y, lam)` returning `(intercept, beta)`. The penalty applies to `beta` only, so centre `X` and `y`, solve for `beta`, then recover the intercept.
+starter: |
+  import numpy as np
+
+  def ridge(X, y, lam):
+      return 0.0, np.zeros(X.shape[1])
+
+  print(ridge(np.array([[0.0], [2.0]]), np.array([1.0, 5.0]), 0.0))
+solution: |
+  import numpy as np
+
+  def ridge(X, y, lam):
+      mx, my = X.mean(axis=0), y.mean()
+      A, b = X - mx, y - my
+      beta = np.linalg.solve(A.T @ A + lam * np.eye(X.shape[1]), A.T @ b)
+      return float(my - mx @ beta), beta
+tests:
+- name: no penalty is OLS
+  code: |
+    import numpy as np
+    a, b = ridge(np.array([[0.0], [2.0]]), np.array([1.0, 5.0]), 0.0)
+    assert abs(a - 1) < 1e-9 and np.allclose(b, [2]), f"expected 1 and [2], got {a}, {b}"
+- name: identical features share the weight
+  code: |
+    import numpy as np
+    x = np.array([-1.0, 0.0, 1.0]); a, b = ridge(np.column_stack([x, x]), 2 * x, 1e-6)
+    assert np.allclose(b, [1, 1], atol=1e-3), f"expected about [1, 1], got {b}"
+- name: huge penalty predicts the mean
+  hidden: true
+  code: |
+    import numpy as np
+    a, b = ridge(np.array([[0.0], [2.0]]), np.array([1.0, 5.0]), 1e12)
+    assert abs(a - 3) < 1e-6
+hints:
+- Subtract column means from `X` and the mean from `y`.
+- The intercept is `y.mean() - X.mean(axis=0) @ beta`.

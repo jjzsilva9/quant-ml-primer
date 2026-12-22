@@ -1,0 +1,24 @@
+title: Probability for Problem Solving
+subtitle: Conditioning, expectation tricks, random walks and distributions
+description: The probability behind quantitative problem solving, taught through problems. The aim is to recognise which method a question needs and reach the answer quickly by hand.
+level: intermediate
+estimated_hours: 7
+tags:
+- probability
+- problem-solving
+accent: '#0f766e'
+order: 1
+assumes:
+- python-basics
+- calculus
+sources:
+- title: Introduction to Probability
+  author: Charles M. Grinstead & J. Laurie Snell
+  url: https://math.dartmouth.edu/~prob/prob/prob.pdf
+  kind: textbook
+  note: Order of the counting, conditioning, expectation and random walk material.
+- title: Introduction to Probability (Statistics 110)
+  author: Joseph K. Blitzstein & Jessica Hwang
+  url: https://stat110.net
+  kind: textbook
+  note: Emphasis on indicators, conditioning and named distributions.

@@ -1,0 +1,39 @@
+title: Sample size for two rates
+difficulty: medium
+prompt: |-
+  Write `sample_size(p1, p2, alpha, power)` for users per group, rounded up. Use the normal formula with the average of the two variances:
+
+  $$n=\frac{(z_{1-\alpha/2}+z_{\text{power}})^2\,[p_1(1-p_1)+p_2(1-p_2)]}{(p_1-p_2)^2}$$
+
+  `scipy.stats.norm.ppf` gives the quantiles.
+starter: |
+  import math
+  from scipy.stats import norm
+
+  def sample_size(p1, p2, alpha=0.05, power=0.8):
+      return 0
+
+  print(sample_size(0.10, 0.11))
+solution: |
+  import math
+  from scipy.stats import norm
+
+  def sample_size(p1, p2, alpha=0.05, power=0.8):
+      z = norm.ppf(1 - alpha / 2) + norm.ppf(power)
+      var = p1 * (1 - p1) + p2 * (1 - p2)
+      return math.ceil(z ** 2 * var / (p1 - p2) ** 2)
+tests:
+- name: ten to eleven percent
+  code: |
+    got = sample_size(0.10, 0.11)
+    assert 14700 <= got <= 14800, f"expected about 14,749, got {got}"
+- name: smaller effect needs more users
+  code: |
+    assert sample_size(0.10, 0.105) > 3.8 * sample_size(0.10, 0.11)
+- name: more power needs more users
+  hidden: true
+  code: |
+    assert sample_size(0.1, 0.11, power=0.9) > sample_size(0.1, 0.11)
+hints:
+- Add the two quantiles, then square the sum.
+- Finish with `math.ceil`, because you cannot recruit a fraction of a user.

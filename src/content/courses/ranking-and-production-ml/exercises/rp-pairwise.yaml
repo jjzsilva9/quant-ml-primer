@@ -1,0 +1,41 @@
+title: Pairwise ranking loss
+difficulty: medium
+prompt: 'Write `pairwise_loss(scores, rels)` for one list: the mean of $\ln(1+e^{-(s_i-s_j)})$ over all pairs with `rels[i] > rels[j]`. Return `0.0` if there are no such pairs. Use `np.logaddexp` so that large differences do not overflow.'
+starter: |
+  import numpy as np
+
+  def pairwise_loss(scores, rels):
+      return 0.0
+
+  print(pairwise_loss(np.array([1.0, 1.0]), np.array([1, 0])))
+solution: |
+  import numpy as np
+
+  def pairwise_loss(scores, rels):
+      s, r = np.asarray(scores, dtype=float), np.asarray(rels)
+      mask = r[:, None] > r[None, :]
+      if not mask.any():
+          return 0.0
+      diff = s[:, None] - s[None, :]
+      return float(np.logaddexp(0, -diff)[mask].mean())
+tests:
+- name: equal scores give ln 2
+  code: |
+    import numpy as np
+    got = pairwise_loss(np.array([1.0, 1.0]), np.array([1, 0]))
+    assert abs(got - np.log(2)) < 1e-9, f"expected 0.693, got {got}"
+- name: only the order matters
+  code: |
+    import numpy as np
+    s, r = np.array([3.0, 1.0, 2.0]), np.array([2, 0, 1])
+    assert abs(pairwise_loss(s, r) - pairwise_loss(s + 100, r)) < 1e-9
+    assert pairwise_loss(s, r) < pairwise_loss(-s, r)
+- name: extremes and ties
+  hidden: true
+  code: |
+    import numpy as np
+    assert abs(pairwise_loss(np.array([-1000.0, 1000.0]), np.array([1, 0])) - 2000) < 1e-6
+    assert pairwise_loss(np.array([1.0, 2.0]), np.array([1, 1])) == 0.0
+hints:
+- '"`s[:, None] - s[None, :]` holds every difference at once."'
+- Build a mask of the pairs where the first item is more relevant.

@@ -1,0 +1,34 @@
+title: Walk-forward splits with purging
+difficulty: medium
+prompt: |-
+  Write `splits(n, first_test, test_size, horizon)`. Return a list of `(train_end, test_start, test_end)` with half-open ends: training rows are `0..train_end-1` and test rows `test_start..test_end-1`. The first test block starts at `first_test` and blocks follow one another without gaps. Include only full blocks.
+
+  Row `t` has a label using returns `t+1..t+horizon`, so a training row is allowed when `t + horizon <= test_start`.
+starter: |
+  def splits(n, first_test, test_size, horizon):
+      return []
+
+  print(splits(100, 60, 20, 5))
+solution: |
+  def splits(n, first_test, test_size, horizon):
+      out = []
+      start = first_test
+      while start + test_size <= n:
+          out.append((max(start - horizon + 1, 0), start, start + test_size))
+          start += test_size
+      return out
+tests:
+- name: example
+  code: |
+    got = splits(100, 60, 20, 5)
+    assert got == [(56, 60, 80), (76, 80, 100)], f"expected [(56, 60, 80), (76, 80, 100)], got {got}"
+- name: one-day labels need no purge
+  code: |
+    assert splits(30, 20, 10, 1) == [(20, 20, 30)]
+- name: partial block dropped
+  hidden: true
+  code: |
+    assert splits(99, 60, 20, 5) == [(56, 60, 80)]
+hints:
+- The last allowed training row is `test_start - horizon`.
+- With a half-open end, `train_end` is one more than the last row.

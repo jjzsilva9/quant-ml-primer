@@ -1,0 +1,44 @@
+title: Smallest capacity that meets the deadline
+difficulty: medium
+prompt: |-
+  Write `min_capacity(weights, days)`. Parcels ship in the given order, each day's load is at most the capacity, and parcels can't be split. Return the smallest capacity that finishes within `days`.
+
+  `min_capacity([3, 2, 2, 4, 1, 4], 3)` returns `6`.
+starter: |
+  def min_capacity(weights, days):
+      return sum(weights)
+
+  print(min_capacity([3, 2, 2, 4, 1, 4], 3))
+solution: |
+  def min_capacity(weights, days):
+      def works(cap):
+          used, load = 1, 0
+          for w in weights:
+              if load + w > cap:
+                  used, load = used + 1, 0
+              load += w
+          return used <= days
+
+      lo, hi = max(weights) - 1, sum(weights)
+      while hi - lo > 1:
+          mid = (lo + hi) // 2
+          if works(mid):
+              hi = mid
+          else:
+              lo = mid
+      return hi
+tests:
+- name: example
+  code: |
+    got = min_capacity([3, 2, 2, 4, 1, 4], 3)
+    assert got == 6, f"expected 6, got {got}"
+- name: one day needs everything
+  code: |
+    assert min_capacity([1, 2, 3], 1) == 6 and min_capacity([5, 1, 1], 10) == 5
+- name: large input
+  hidden: true
+  code: |
+    assert min_capacity([1] * 100000, 7) == 14286
+hints:
+- 'Write `works(cap)` first: load greedily and count days.'
+- The capacity is at least the heaviest parcel and at most the total.

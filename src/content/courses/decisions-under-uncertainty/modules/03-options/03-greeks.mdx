@@ -1,0 +1,75 @@
+---
+title: How an option's value moves
+order: 3
+minutes: 16
+summary: Delta, gamma, theta and vega, with approximations you can do in your head.
+objectives:
+- Approximate an at-the-money option
+- Explain the trade-off between gamma and theta
+teaches:
+- option-greeks
+---
+
+A share is at 100 with 20% annual volatility. Interest is zero. You need a price for a one-year call with strike 100, now, without a computer.
+
+<Quiz
+  question={"What is a good estimate?"}
+  options={["2", "8", "20", "50"]}
+  answer={1}
+  explanation={"$0.4\\times100\\times0.20\\times\\sqrt1=8$. The exact Black-Scholes value is 7.97."}
+/>
+
+## Where the 0.4 comes from
+
+With no interest the expected final price is 100, and the final price is roughly normal with standard deviation $S\sigma\sqrt T=20$. The call pays the positive part of the deviation. For a normal variable with standard deviation $s$, the average positive part is $s/\sqrt{2\pi}\approx0.4s$.
+
+<Recall course="probability-problems" concept="normal-and-clt">
+$\mathbb{E}|Z|=0.8$ for a standard normal, and half of it comes from the positive side.
+</Recall>
+
+<Quiz
+  question={"Volatility is 32% and expiry is in a quarter of a year. What does an at-the-money call on a £50 share cost, roughly?"}
+  options={["£1.60", "£3.20", "£6.40", "£8"]}
+  answer={1}
+  explanation={"$0.4\\times50\\times0.32\\times0.5=3.2$. Forgetting the square root would give 1.6."}
+/>
+
+## Four sensitivities
+
+- **Delta** ($\Delta$): change in value per £1 move in the share. About 0.5 at the money, near 1 for a call far in the money and near 0 far out. It is also the number of shares in the hedge.
+- **Gamma** ($\Gamma$): change in delta per £1 move. Largest at the money close to expiry.
+- **Theta** ($\Theta$): change in value as time passes. Usually negative for the owner.
+- **Vega**: change in value per unit of volatility. Larger for longer expiries.
+
+<Quiz
+  question={"A call has delta 0.5 and gamma 0.02. The share rises by £3. What is the approximate new delta?"}
+  options={["0.50", "0.52", "0.56", "0.60"]}
+  answer={2}
+  explanation={"$0.5+3\\times0.02$. To stay hedged, the owner of this call sells more shares after a rise."}
+/>
+
+## Gamma is paid for with theta
+
+Own a call and sell $\Delta$ shares against it. Small moves in the share now cancel, and curvature remains. Over a day with move $\delta S$, your profit is about
+
+$$
+\tfrac12\Gamma(\delta S)^2+\Theta\,\delta t .
+$$
+
+The first term is positive for any move, up or down. The second is a daily charge. With zero interest a fairly priced option has $\Theta=-\frac12\Gamma S^2\sigma^2$, so you gain on days when the share moves more than $\sigma$ implies and lose on quieter days. Owning a hedged option is a position on volatility and not on direction.
+
+<Quiz
+  question={"You own hedged options priced at 16% annual volatility. Which daily move is roughly break-even?"}
+  options={["0.16%", "1%", "4%", "16%"]}
+  answer={1}
+  explanation={"$16\\%/\\sqrt{252}\\approx1\\%$. Larger moves in either direction profit."}
+/>
+
+<Quiz
+  question={"A seller of options near expiry at the money worries most about..."}
+  options={["theta", "gamma", "interest rates", "vega"]}
+  answer={1}
+  explanation={"Delta swings between 0 and 1 on small moves, so the hedge is always out of date. Theta works in the seller's favour."}
+/>
+
+<Exercise id="du-black-scholes" />

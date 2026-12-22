@@ -1,0 +1,35 @@
+title: PCA with the SVD
+difficulty: medium
+prompt: Write `pca(X, k)` returning `(components, explained)`. `components` has shape `(k, d)`, one unit vector per row. `explained` is a length-`k` array with each component's fraction of total variance.
+starter: |
+  import numpy as np
+
+  def pca(X, k):
+      return np.zeros((k, X.shape[1])), np.zeros(k)
+
+  print(pca(np.array([[0.0, 0.0], [1.0, 1.0], [2.0, 2.0]]), 1))
+solution: |
+  import numpy as np
+
+  def pca(X, k):
+      Xc = X - X.mean(axis=0)
+      U, s, Vt = np.linalg.svd(Xc, full_matrices=False)
+      var = s ** 2
+      return Vt[:k], var[:k] / var.sum()
+tests:
+- name: points on a diagonal line
+  code: |
+    import numpy as np
+    c, e = pca(np.array([[0.0, 0.0], [1.0, 1.0], [2.0, 2.0]]), 1)
+    assert np.allclose(np.abs(c), [[2 ** -0.5, 2 ** -0.5]]), f"expected ±(0.707, 0.707), got {c}"
+    assert np.allclose(e, [1.0]), f"expected all the variance, got {e}"
+- name: matches the covariance eigenvalues
+  code: |
+    import numpy as np
+    X = np.random.default_rng(0).normal(size=(300, 4)) @ np.diag([3, 2, 1, 0.5]) + 10
+    c, e = pca(X, 2)
+    vals = np.sort(np.linalg.eigvalsh(np.cov(X.T)))[::-1]
+    assert np.allclose(e, vals[:2] / vals.sum()), "did you centre the columns?"
+hints:
+- Subtract the column means first.
+- '"`np.linalg.svd(Xc, full_matrices=False)` returns `U, s, Vt`. Variances are proportional to `s**2`."'

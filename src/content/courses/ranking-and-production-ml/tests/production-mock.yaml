@@ -1,0 +1,116 @@
+title: 'Mock test: ranking and production ML'
+description: Fourteen questions, including one full design estimate.
+order: 3
+duration_minutes: 26
+pass_mark: 65
+shuffle: true
+questions:
+- type: numeric
+  prompt: 8.64 million requests arrive per day. What is the average rate per second?
+  answer: 100
+  display_answer: '100'
+  explanation: 86,400 seconds in a day.
+- type: numeric
+  prompt: Peak traffic is 300 requests a second and each takes 50 ms on one worker, one at a time. How many workers do you need at full use?
+  answer: 15
+  display_answer: '15'
+  explanation: $300\times0.05$. Add headroom in practice.
+- type: mcq
+  prompt: Raising the weight on shares increases shares by 5% and lowers retention by 0.5%. What should decide?
+  options:
+  - Shares, as the larger number
+  - The long-term goal the weights are meant to serve
+  - Whichever is significant
+  - The model's loss
+  answer: 1
+  explanation: Shares are a proxy.
+- type: mcq
+  prompt: A model is trained on clicks from its own recommendations for a year. What grows?
+  options:
+  - Exploration
+  - Self-reinforcing bias towards what it already shows
+  - Label noise only
+  - Cold-start coverage
+  answer: 1
+  explanation: It only sees outcomes for its own choices.
+- type: numeric
+  prompt: Baseline conversion is 5%, and you want to detect a 0.5-point change. Using $16\sigma^2/\delta^2$, how many users per group?
+  answer: 30400
+  tolerance_pct: 3.0
+  display_answer: 30,400
+  explanation: $16\times0.0475/0.000025$.
+- type: mcq
+  prompt: A pairwise ranker outputs 2.3 for an item. What does that mean?
+  options:
+  - A 2.3% click chance
+  - Nothing on its own
+  - High relevance
+  - 2.3 expected clicks
+  answer: 1
+  explanation: Only differences within a list matter.
+- type: mcq
+  prompt: You have 200 labelled examples and need a text classifier by Friday. What do you try first?
+  options:
+  - Train a transformer from scratch
+  - Pretrained embeddings with logistic regression
+  - Reinforcement learning
+  - A two-tower model
+  answer: 1
+  explanation: It has low variance, is quick, and gives a baseline.
+- type: mcq
+  prompt: Which evidence points to leakage?
+  options:
+  - One feature gives AUC 0.99 by itself
+  - Training is slow
+  - Calibration is good
+  - The classes are balanced
+  answer: 0
+  explanation: Check when that feature is recorded.
+- type: numeric
+  prompt: Of 1,000 retrieved items, 40 are among the user's 50 truly relevant ones. What is recall@1000?
+  answer: 0.8
+  tolerance: 0.001
+  display_answer: '0.8'
+  explanation: $40/50$.
+- type: mcq
+  prompt: Your experiment has 50.9% of 1 million users in treatment instead of 50%. What now?
+  options:
+  - Continue
+  - Investigate assignment before reading any results
+  - Reweight
+  - Stop using experiments
+  answer: 1
+  explanation: The standard deviation is 0.05 points, so 0.9 is 18 of them.
+- type: mcq
+  prompt: Which is a sound fallback when the ranker is down?
+  options:
+  - An error page
+  - The popular items in the user's language
+  - Random items
+  - Waiting longer
+  answer: 1
+  explanation: It is quick, safe and usually acceptable.
+- type: numeric
+  prompt: Item vectors have 128 dimensions at 4 bytes. How many gigabytes do 50 million need?
+  answer: 25.6
+  tolerance_pct: 2.0
+  display_answer: '25.6'
+  explanation: $512\text{ B}\times5\times10^7$.
+- type: mcq
+  prompt: Which feature is unsafe for predicting whether a user will cancel next month?
+  options:
+  - Days since last login
+  - Number of support tickets so far
+  - Reason for cancellation
+  - Plan type
+  answer: 2
+  explanation: It exists only after they cancel.
+- type: mcq
+  prompt: Predicted and observed rates match overall, but not for new users. What do you do?
+  options:
+  - Nothing
+  - Check calibration and errors by segment, and add features or data for that segment
+  - Drop new users
+  - Raise the threshold for all
+  answer: 1
+  explanation: Averages hide segments whose errors cancel.

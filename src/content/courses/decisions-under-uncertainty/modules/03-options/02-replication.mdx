@@ -1,0 +1,62 @@
+---
+title: Price by hedging
+order: 2
+minutes: 16
+summary: Build the payoff from shares and cash. The real probabilities drop out.
+objectives:
+- Price an option in a one-step tree
+- Explain risk-neutral probabilities
+teaches:
+- risk-neutral-pricing
+---
+
+A share costs £100. Tomorrow it will be £120 or £90. Interest is zero. A call with strike 100 pays £20 or £0. The share goes up with probability 80%.
+
+<Quiz
+  question={"What should the call cost?"}
+  options={["£16, the expected payoff", "£10", "About £6.67", "£20"]}
+  answer={2}
+  explanation={"Two thirds of a share, partly paid for with £60 borrowed, has exactly the same payoff and costs £6.67. At £16 you could sell the call, buy that package and keep the difference for certain."}
+/>
+
+## Copy the payoff
+
+Hold $\Delta$ shares and $B$ in cash. You need
+
+$$
+120\Delta+B=20,\qquad90\Delta+B=0 .
+$$
+
+Subtract: $\Delta=20/30=2/3$ and $B=-60$. The cost today is $\frac23\times100-60=6.67$. Whoever sells the call can buy this package and be free of risk, so any other price gives someone a certain profit.
+
+The 80% was never used. It is already reflected in the share price, which is what you hedge with.
+
+<Quiz
+  question={"News raises the chance of a rise to 95%, but the share price and the two outcomes stay the same. What happens to the call price?"}
+  options={["Rises a lot", "Rises a little", "Nothing", "Falls"]}
+  answer={2}
+  explanation={"The hedge still costs £6.67. In reality such news would move the share price, and the call price would follow."}
+/>
+
+## A shortcut: pretend the share is a fair game
+
+Find the probability $q$ that makes the share price equal its expected value: $120q+90(1-q)=100$, so $q=1/3$. The expected payoff under $q$ is $\frac13\times20=6.67$, the same answer. With interest,
+
+$$
+q=\frac{e^{rT}S-S_d}{S_u-S_d},\qquad V=e^{-rT}\,[qV_u+(1-q)V_d].
+$$
+
+These **risk-neutral probabilities** are a calculating device. They are not a forecast. Any payoff can now be priced as a discounted average, and long trees are solved backwards from the end, one step at a time.
+
+<Quiz
+  question={"Same share. What is a contract worth that pays £1 if the price goes up?"}
+  options={["£0.80", "£0.67", "£0.33", "£0.50"]}
+  answer={2}
+  explanation={"$q=1/3$. Quoting 0.80 would let others sell to you and hedge."}
+/>
+
+## What the argument needs
+
+You must be able to trade the share at the stated prices, in any fraction, without costs, and only two outcomes are possible. Real markets jump and trading is costly, so hedging leaves some risk, and quoted prices include pay for it.
+
+<Exercise id="du-binomial" />

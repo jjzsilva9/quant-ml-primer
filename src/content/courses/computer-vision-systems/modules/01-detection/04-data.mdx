@@ -1,0 +1,54 @@
+---
+title: Improve the data first
+order: 4
+minutes: 15
+summary: Errors, labels, augmentation and conditions that change after launch.
+objectives:
+- Turn an error analysis into a data plan
+- Plan for domain shift
+teaches:
+- vision-data
+---
+
+A plastic detector works at site A. At site B, lighting is dimmer and the belt is a different colour. Recall falls from 92% to 70%.
+
+<Quiz
+  question={"What do you do first?"}
+  options={["Train a larger model", "Look at the misses from site B and label a sample of its images", "Lower the threshold everywhere", "Rewrite the loss"]}
+  answer={1}
+  explanation={"The cause is a change in inputs. A few hundred well-chosen images from B usually help more than a new architecture. Lowering the threshold trades away purity at both sites."}
+/>
+
+## Split so that validation can warn you
+
+If frames from the same video appear in training and validation, near-identical images sit on both sides and the score is inflated. Split by site, day or video. Hold out a whole site to estimate how the model will do at the next one.
+
+## Read the errors
+
+Take 100 mistakes and sort them by cause. If 40 are label errors, fix the labels: no model improvement can recover those points, and noisy test labels hide real progress. If 30 are motion blur, the answer could be a shorter exposure and more light. A change to the camera sometimes beats a change to the model.
+
+<Quiz
+  question={"100 reviewed errors: 45 wrong labels, 25 heavy occlusion, 20 blur, 10 rare types. Which is the best first investment?"}
+  options={["A new backbone", "Relabelling with clearer instructions", "Collecting rare types", "Stronger augmentation"]}
+  answer={1}
+  explanation={"It is the largest group and the most fixable. It also makes later measurements more trustworthy."}
+/>
+
+## Augmentation encodes what should not matter
+
+Flips suit objects on a belt, since they arrive in any orientation. They harm text reading. Brightness changes help with lighting differences and harm a task where colour identifies the material. Copy-paste, which places cut-out objects on new backgrounds, helps with rare classes. Check that augmented images look like something the camera could produce.
+
+## Choose what to label next
+
+Random sampling mostly returns easy cases. Labelling the frames where the model is unsure, or where two models disagree, finds more of its weaknesses. Mix in random frames so that the dataset, and especially the test set, still reflects reality.
+
+<Recall course="machine-learning-foundations" concept="bias-variance">
+Training error on the new site tells you which problem you have. If the model can fit the new images, it needed more variety. If it cannot, it needs capacity, resolution or a better sensor.
+</Recall>
+
+<Quiz
+  question={"You build the *test* set only from frames where the model was unsure. What is the effect on measured accuracy?"}
+  options={["Too high", "Too low, and not comparable with production", "Unbiased", "More precise"]}
+  answer={1}
+  explanation={"The set over-represents hard cases. Active selection belongs in the training data."}
+/>

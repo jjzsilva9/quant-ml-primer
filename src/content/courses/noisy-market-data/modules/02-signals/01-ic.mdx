@@ -1,0 +1,56 @@
+---
+title: Why a 2% correlation is useful
+order: 1
+minutes: 16
+summary: The information coefficient, the Sharpe ratio and the role of breadth.
+objectives:
+- Relate signal strength and breadth to the Sharpe ratio
+- Put a standard error on a Sharpe ratio
+teaches:
+- information-coefficient
+---
+
+A forecast has correlation 0.02 with tomorrow's returns, explaining 0.04% of the variance.
+
+<Quiz
+  question={"How often does it get the direction right, roughly?"}
+  options={["50.2%", "50.6%", "52%", "60%"]}
+  answer={1}
+  explanation={"For jointly normal variables, $\\frac12+\\frac{\\arcsin0.02}{\\pi}=50.6\\%$. One such bet is nearly worthless; thousands of them are not."}
+/>
+
+## Two measures
+
+The **information coefficient** (IC) is the correlation between forecasts and the returns that follow, often computed across all stocks each day and then averaged. The **Sharpe ratio** is average excess return divided by its volatility, usually annualised: a daily figure times $\sqrt{252}$.
+
+## Averaging many small edges
+
+By the same reasoning as for a sample mean, the reward grows in proportion to the number of independent bets $N$ and the noise only to $\sqrt N$. So
+
+$$
+\text{Sharpe}\approx\text{IC}\times\sqrt N .
+$$
+
+An IC of 0.02 on 100 independent bets a day, over 252 days, gives $0.02\times\sqrt{25200}=3.2$. This is an upper bound for an idealised case. Bets on related stocks are not independent, and costs come off the top.
+
+<Quiz
+  question={"Which change helps this idealised Sharpe ratio most?"}
+  options={["Doubling the IC", "Doubling the number of independent bets", "They are equal", "Halving the volatility of every stock"]}
+  answer={0}
+  explanation={"Doubling the IC doubles it, while doubling $N$ multiplies it by 1.41. The volatility of the stocks cancels."}
+/>
+
+## Sharpe ratios are measured badly
+
+Over $T$ years, an annual Sharpe ratio has standard error of about $\sqrt{(1+S^2/2)/T}$, near $1/\sqrt T$ for modest $S$. Four years of data with a measured Sharpe of 1 gives $1\pm1.2$ at 95%.
+
+<Quiz
+  question={"A strategy has a true Sharpe of 0.5. How many years until its average return is about two standard errors from zero?"}
+  options={["2", "4", "16", "50"]}
+  answer={2}
+  explanation={"The t-statistic is $S\\sqrt T$, and $0.5\\sqrt{16}=2$. For slow strategies there is rarely enough history, which is why researchers look for evidence across many assets."}
+/>
+
+A daily IC varies too. If it averages 0.02 with standard deviation 0.10 over 250 days, the t-statistic is $0.02/(0.10/\sqrt{250})=3.2$. Computing one IC per day and then testing the mean handles the correlation between stocks within a day.
+
+<Exercise id="nm-rank-ic" />

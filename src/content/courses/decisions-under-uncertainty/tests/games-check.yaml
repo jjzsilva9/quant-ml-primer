@@ -1,0 +1,54 @@
+title: 'Check: bets, markets and games'
+description: Seven questions.
+order: 2
+duration_minutes: 14
+pass_mark: 70
+shuffle: true
+questions:
+- type: numeric
+  prompt: A bet wins 50% of the time and pays 2 to 1. What fraction does Kelly stake?
+  answer: 0.25
+  tolerance: 0.002
+  display_answer: '0.25'
+  explanation: $(2\times0.5-0.5)/2$.
+- type: numeric
+  prompt: You make a market on the sum of two dice. The first die is revealed as 2. What is the new fair value?
+  answer: 5.5
+  display_answer: '5.5'
+  explanation: $2+3.5$.
+- type: numeric
+  prompt: A stock is worth 60 or 40, equally likely. Half of traders are informed, the rest random. What is the break-even ask?
+  answer: 55
+  tolerance: 0.05
+  display_answer: '55'
+  explanation: A buy arrives with probability 0.75 or 0.25, so $0.75(60)+0.25(40)$.
+- type: mcq
+  prompt: You win an auction against 20 rivals with similar information. What should you suspect?
+  options:
+  - You got a bargain
+  - You overestimated the value
+  - The others were irrational
+  - Nothing
+  answer: 1
+  explanation: Winning means that your estimate was the highest.
+- type: numeric
+  prompt: Rock-paper-scissors where winning with rock pays 2 and other wins pay 1 (the loser pays). At equilibrium, how often is rock played?
+  answer: 0.25
+  tolerance: 0.003
+  display_answer: 1/4
+  explanation: 'Indifference: with $(r,p,s)$, paper earns $r-s$, scissors $p-2r$ and rock $2s-p$, all zero. So $r=s$ and $p=2r$, giving $(\frac14,\frac12,\frac14)$.'
+- type: mcq
+  prompt: You bought 5 units at 20 and sold 3 at 24. Fair value is now 21. What is your profit marked at fair value?
+  options:
+  - −4
+  - '5'
+  - '14'
+  - '17'
+  answer: 2
+  explanation: $5(21-20)+3(24-21)=5+9$.
+- type: numeric
+  prompt: You bet £1 into a £1 pot. What fraction of your bets should be bluffs?
+  answer: 0.3333333
+  tolerance: 0.005
+  display_answer: 1/3
+  explanation: The caller risks 1 to win 2.

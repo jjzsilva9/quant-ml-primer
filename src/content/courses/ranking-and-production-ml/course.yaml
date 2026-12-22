@@ -1,0 +1,44 @@
+title: Ranking and Production ML
+subtitle: Recommendations, pipelines, monitoring and system design
+description: How a feed decides what to show, and what it takes to keep a model working after launch. The last module turns both into a method for open-ended design problems.
+level: intermediate
+estimated_hours: 6
+tags:
+- recommendation
+- mlops
+- system-design
+accent: '#4338ca'
+order: 8
+prerequisites:
+- statistical-inference
+- machine-learning-foundations
+- deep-learning-in-depth
+assumes:
+- logistic-regression
+- gradient-boosting
+- classification-metrics
+- validation-and-leakage
+- eigenvalues-svd
+- experiment-design
+- experiment-pitfalls
+- self-supervised-learning
+- python-basics
+- ml-vocabulary
+revisits:
+- hypothesis-tests
+sources:
+- title: Recommendation Systems course
+  author: Google for Developers
+  url: https://developers.google.com/machine-learning/recommendation
+  kind: course
+  note: Scope of candidate generation and ranking.
+- title: Rules of Machine Learning
+  author: Martin Zinkevich
+  url: https://developers.google.com/machine-learning/guides/rules-of-ml
+  kind: article
+  note: Scope of the pipeline and launch lessons.
+- title: Trustworthy Online Controlled Experiments
+  author: Ron Kohavi, Diane Tang & Ya Xu
+  url: https://experimentguide.com
+  kind: textbook
+  note: Background for online evaluation.

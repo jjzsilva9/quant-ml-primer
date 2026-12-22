@@ -1,0 +1,40 @@
+title: Daily rank IC and its t-statistic
+difficulty: medium
+prompt: '`signal` and `fwd` have shape `(days, stocks)`. For each day compute the Spearman correlation, which is the Pearson correlation of the ranks across stocks. Return `(mean, t)`, where `t` is the mean divided by its standard error (`ddof=1`). Assume no ties.'
+starter: |
+  import numpy as np
+
+  def rank_ic(signal, fwd):
+      return 0.0, 0.0
+
+  rng = np.random.default_rng(0)
+  print(rank_ic(rng.normal(size=(10, 50)), rng.normal(size=(10, 50))))
+solution: |
+  import numpy as np
+
+  def rank_ic(signal, fwd):
+      def z(a):
+          r = a.argsort(axis=1).argsort(axis=1).astype(float)
+          r -= r.mean(axis=1, keepdims=True)
+          return r / np.sqrt((r ** 2).sum(axis=1, keepdims=True))
+      ic = (z(signal) * z(fwd)).sum(axis=1)
+      return float(ic.mean()), float(ic.mean() / (ic.std(ddof=1) / np.sqrt(len(ic))))
+tests:
+- name: matches scipy
+  code: |
+    import numpy as np
+    from scipy.stats import spearmanr
+    rng = np.random.default_rng(1); s = rng.normal(size=(60, 80)); f = 0.1 * s + rng.normal(size=(60, 80))
+    want = np.array([spearmanr(a, b)[0] for a, b in zip(s, f)])
+    m, t = rank_ic(s, f)
+    assert abs(m - want.mean()) < 1e-9, f"expected mean {want.mean()}, got {m}"
+    assert abs(t - want.mean() / (want.std(ddof=1) / 60 ** 0.5)) < 1e-6, f"t-statistic is {t}"
+- name: outliers do not matter
+  hidden: true
+  code: |
+    import numpy as np
+    rng = np.random.default_rng(2); s = rng.normal(size=(20, 30)); f = rng.normal(size=(20, 30))
+    assert abs(rank_ic(s, f)[0] - rank_ic(np.exp(3 * s), f)[0]) < 1e-9
+hints:
+- Applying `argsort` twice along axis 1 turns values into ranks.
+- Centre the ranks and scale each row to unit length; a row-wise dot product is then the correlation.

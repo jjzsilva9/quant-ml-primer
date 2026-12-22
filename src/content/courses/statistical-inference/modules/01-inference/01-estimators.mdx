@@ -1,0 +1,60 @@
+---
+title: What makes an estimate good
+order: 1
+minutes: 15
+summary: Bias, variance and maximum likelihood on one small sample.
+objectives:
+- Decompose mean squared error into bias and variance
+- Derive a maximum likelihood estimate
+teaches:
+- estimators
+---
+
+Tickets are numbered $1$ to $N$, with $N$ unknown. You draw four at random and see 14, 32, 45 and 60.
+
+<Quiz
+  question={"Which is the most sensible estimate of $N$?"}
+  options={["38", "60", "74", "120"]}
+  answer={2}
+  explanation={"The maximum, 60, can only be too low. Four draws leave about five equal gaps, so the top gap is about $60/4=15$ and the estimate is $60+60/4-1=74$. The answer 38 is the sample mean, which estimates $N/2$."}
+/>
+
+<Recall course="probability-problems" concept="expectation">
+An estimate is computed from random data, so it is a random variable with its own mean and variance.
+</Recall>
+
+## Two ways to be wrong
+
+An **estimator** $\hat\theta$ is a rule that turns data into a guess for $\theta$. Its **bias** is $\mathbb{E}[\hat\theta]-\theta$, the error that remains after averaging over many samples. Its variance says how much the guess moves between samples. Together they give the mean squared error:
+
+$$
+\mathbb{E}\big[(\hat\theta-\theta)^2\big]=\text{bias}^2+\operatorname{Var}(\hat\theta).
+$$
+
+The maximum ticket is biased with low variance. Doubling the sample mean and subtracting 1 is unbiased and gives 74.5 here, but its variance is about three times larger.
+
+<Quiz
+  question={"Estimator A has bias 0 and variance 9. Estimator B has bias 1 and variance 4. Which has the lower mean squared error?"}
+  options={["A, because it is unbiased", "B", "They are equal", "It depends on the sample"]}
+  answer={1}
+  explanation={"A scores 9 and B scores $1+4=5$. Unbiasedness is one component of the error. Ridge regression, later in this course, makes the same trade on purpose."}
+/>
+
+## Maximum likelihood picks the parameter that best explains the data
+
+You see $k=7$ successes in $n=10$ trials. The probability of this data is proportional to $p^7(1-p)^3$. Take logs and set the derivative to zero:
+
+$$
+\frac{7}{p}-\frac{3}{1-p}=0\quad\Rightarrow\quad\hat p=\frac{7}{10}.
+$$
+
+The **maximum likelihood estimate** (MLE) is $\hat p=k/n$. For normal data it is the sample mean, which is why assuming normal errors leads to squared loss. Assuming Laplace errors leads to absolute loss and the median.
+
+For the tickets, the likelihood is $1/\binom N4$ for $N\ge60$ and zero below, so the MLE is 60: always too low. An MLE can be biased; its guarantees apply as the sample grows.
+
+<Quiz
+  question={"The MLE of a normal variance divides the squared deviations by $n$. Why does the usual sample variance divide by $n-1$?"}
+  options={["To make the estimate smaller", "The deviations are taken from the sample mean, which sits closer to the data than the true mean", "One observation is unreliable", "The normal has two parameters"]}
+  answer={1}
+  explanation={"The sample mean minimises the sum of squared deviations, so that sum is too small by a factor of $(n-1)/n$ on average. Dividing by $n-1$ makes the estimate larger and removes the bias."}
+/>

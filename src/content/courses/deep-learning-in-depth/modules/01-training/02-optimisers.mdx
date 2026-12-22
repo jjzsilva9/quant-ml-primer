@@ -1,0 +1,59 @@
+---
+title: SGD, Adam and weight decay
+order: 2
+minutes: 15
+summary: What each update does, and when the differences matter.
+objectives:
+- Write the Adam update from memory
+- Explain decoupled weight decay and warm-up
+teaches:
+- optimisers
+---
+
+Two parameters have steady gradients of 100 and 0.01. You train with Adam at learning rate 0.001.
+
+<Quiz
+  question={"How far does each move per step, roughly?"}
+  options={["0.1 and 0.00001", "0.001 each", "0.001 and 0.0000001", "It depends on the batch size"]}
+  answer={1}
+  explanation={"Adam divides by the recent size of the gradient, so a steady gradient gives a step of about the learning rate whatever its scale. Plain SGD would give the first answer."}
+/>
+
+## Adam in four lines
+
+With gradient $g_t$, keep running averages of the gradient and its square, then correct both for starting at zero:
+
+$$
+\begin{aligned}
+m_t&=\beta_1m_{t-1}+(1-\beta_1)g_t, & v_t&=\beta_2v_{t-1}+(1-\beta_2)g_t^2,\\
+\hat m_t&=\frac{m_t}{1-\beta_1^t}, & \hat v_t&=\frac{v_t}{1-\beta_2^t},
+\end{aligned}
+\qquad
+\theta_t=\theta_{t-1}-\eta\frac{\hat m_t}{\sqrt{\hat v_t}+\epsilon}.
+$$
+
+Typical values are $\beta_1=0.9$, $\beta_2=0.999$. When the gradient's sign is consistent, $\hat m/\sqrt{\hat v}\approx1$. When it is mostly noise, the average cancels and steps shrink.
+
+<Quiz
+  question={"You leave out bias correction. What happens at step 1 with the usual betas?"}
+  options={["The step is about 3 times too large", "The step is zero", "The step is 10 times too small", "No change"]}
+  answer={0}
+  explanation={"$m_1=0.1g$ and $\\sqrt{v_1}=\\sqrt{0.001}|g|=0.0316|g|$, so the ratio is 3.2 in place of 1."}
+/>
+
+## Weight decay should not pass through the scaling
+
+An L2 penalty adds $\lambda\theta$ to the gradient. Under Adam that term gets divided by $\sqrt{\hat v}$, so parameters with large gradients are barely decayed. **AdamW** subtracts $\eta\lambda\theta$ directly, applying the same relative decay to every parameter. For plain SGD the two are equivalent up to a rescaling of $\lambda$.
+
+## Schedules
+
+**Warm-up** raises the learning rate from near zero over the first few hundred or thousand steps. Early on, $\hat v$ is estimated from few gradients and activations change fast, so full-size steps can wreck the network. After that, a cosine or linear decay reduces the jitter from gradient noise.
+
+<Quiz
+  question={"SGD with momentum matches Adam on training loss for an image classifier and generalises better. Your colleague concludes that Adam is worse. What is the most reasonable reply?"}
+  options={["Agreed, always use SGD", "Check that both had their learning rate and weight decay tuned, and that decay was decoupled", "Adam cannot train image models", "The test set is wrong"]}
+  answer={1}
+  explanation={"Much of the reported gap comes from tuning and from coupled weight decay. SGD does remain a strong choice for convolutional networks; transformers usually train better with adaptive methods."}
+/>
+
+<Exercise id="dl-adam" />

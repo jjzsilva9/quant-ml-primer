@@ -1,0 +1,61 @@
+---
+title: From millions of items to hundreds
+order: 1
+minutes: 16
+summary: Factorise interactions, then learn two encoders that meet in one space.
+objectives:
+- Explain the two-stage design
+- Train retrieval with sampled negatives
+teaches:
+- embedding-retrieval
+---
+
+You have 50 million videos and 100 milliseconds. Your best model takes 0.05 ms per video.
+
+<Quiz
+  question={"How long would it take to score every video for one user?"}
+  options={["2.5 s", "42 minutes", "25 s", "100 ms"]}
+  answer={1}
+  explanation={"$5\\times10^7\\times0.05$ ms $=2.5\\times10^6$ ms, about 42 minutes. No single model can be both this careful and this broad."}
+/>
+
+## Two stages with different jobs
+
+**Retrieval** cuts millions of items to a few hundred, cheaply, and must not miss good ones, so it is judged on recall. **Ranking** orders the few hundred with a richer model, judged on the order at the top. Several retrieval sources usually run side by side: similar items, followed accounts, what is popular nearby, new items.
+
+## Factorise the interaction matrix
+
+Put users in rows, items in columns and interactions in cells. The matrix is mostly empty. Approximate it by $UV^\top$, giving each user and item a vector of, say, 64 numbers, so that the predicted affinity is $u_i\cdot v_j$.
+
+<Recall course="machine-learning-foundations" concept="eigenvalues-svd">
+A truncated SVD gives the best low-rank fit to a *complete* matrix. Here an empty cell means "not seen", so the loss treats observed and empty cells differently.
+</Recall>
+
+A new user or item has no row or column to learn from. This is the **cold start** problem.
+
+<Quiz
+  question={"How does a model that builds item vectors from content (audio, text, image) help?"}
+  options={["It is faster", "New items get a sensible vector without any interactions", "It removes popularity bias", "It needs no training"]}
+  answer={1}
+  explanation={"The encoder transfers what it learned from other items with similar content."}
+/>
+
+## Two towers
+
+One network encodes the user and context, another the item, and the score is a dot product. Because the towers meet only at the end, item vectors can be computed in advance and stored in an approximate nearest-neighbour index, which finds the closest vectors in a few milliseconds.
+
+Train it as a contrastive problem: for each (user, item) pair, the other items in the batch are negatives. Popular items then appear as negatives too often and get pushed down unfairly. Subtracting the log of each item's sampling probability from its score corrects this.
+
+<Quiz
+  question={"Why not let the user and item features interact early in a retrieval model?"}
+  options={["It would overfit", "Item vectors could not be computed in advance", "Dot products are more accurate", "Early interaction needs labels"]}
+  answer={1}
+  explanation={"Early interaction is more accurate and must run once per pair. It belongs in ranking, where there are hundreds of pairs."}
+/>
+
+<Quiz
+  question={"Your negatives are random items. Offline recall is good, and users complain about loosely related suggestions. What helps?"}
+  options={["Fewer negatives", "Adding hard negatives, such as items ranked highly and not engaged with", "A larger index", "Removing the user tower"]}
+  answer={1}
+  explanation={"Random negatives are easy to reject, so the model never learns fine distinctions. Too many hard ones destabilise training, so mix them."}
+/>

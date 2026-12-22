@@ -1,0 +1,38 @@
+title: Price a European option on a tree
+difficulty: hard
+prompt: |-
+  Write `binomial_price(S, K, u, d, R, n, kind)`. At each of `n` steps the price is multiplied by `u` or `d`, and cash by `R`. `kind` is `"call"` or `"put"`. Work backwards from the final payoffs.
+
+  `binomial_price(100, 100, 1.2, 0.9, 1.0, 1, "call")` returns `6.667`.
+starter: |
+  def binomial_price(S, K, u, d, R, n, kind="call"):
+      return 0.0
+
+  print(binomial_price(100, 100, 1.2, 0.9, 1.0, 1))
+solution: |
+  def binomial_price(S, K, u, d, R, n, kind="call"):
+      q = (R - d) / (u - d)
+      sign = 1 if kind == "call" else -1
+      values = [max(sign * (S * u ** j * d ** (n - j) - K), 0.0) for j in range(n + 1)]
+      for step in range(n, 0, -1):
+          values = [(q * values[j + 1] + (1 - q) * values[j]) / R for j in range(step)]
+      return values[0]
+tests:
+- name: one step
+  code: |
+    got = binomial_price(100, 100, 1.2, 0.9, 1.0, 1)
+    assert abs(got - 20 / 3) < 1e-9, f"expected 6.667, got {got}"
+- name: put-call parity
+  code: |
+    c = binomial_price(100, 95, 1.1, 0.92, 1.01, 6, "call"); p = binomial_price(100, 95, 1.1, 0.92, 1.01, 6, "put")
+    assert abs((c - p) - (100 - 95 / 1.01 ** 6)) < 1e-9, "parity fails: check discounting"
+- name: many steps approach the continuous price
+  hidden: true
+  code: |
+    import math
+    n = 400; s = 0.2 * math.sqrt(1 / n)
+    got = binomial_price(100, 100, math.exp(s), math.exp(-s), 1.0, n)
+    assert abs(got - 7.9656) < 0.02, f"expected about 7.97, got {got}"
+hints:
+- '"The up-probability is `(R - d) / (u - d)`."'
+- Start with the `n + 1` final payoffs and shorten the list by one on each backward step.

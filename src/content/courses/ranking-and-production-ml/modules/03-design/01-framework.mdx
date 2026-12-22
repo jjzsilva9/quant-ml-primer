@@ -1,0 +1,52 @@
+---
+title: Give the problem a shape
+order: 1
+minutes: 15
+summary: Seven steps that keep an open question under control.
+objectives:
+- Turn a vague request into a defined ML problem
+- Budget time across a design discussion
+teaches:
+- ml-system-design
+---
+
+You are asked: "Design a system that finds harmful posts." You have 45 minutes.
+
+<Quiz
+  question={"What is the best first move?"}
+  options={["Propose a transformer", "Ask what counts as harmful, what happens to flagged posts, and how many posts arrive", "Draw the data pipeline", "Discuss GPU cost"]}
+  answer={1}
+  explanation={"Automatic deletion needs high precision. A queue for human review needs high recall within the reviewers' capacity. These are different systems."}
+/>
+
+## Seven steps
+
+1. **Goal and constraints** (5 minutes). Who uses it, what action follows, how much traffic, what latency, what goes wrong if it errs.
+2. **Frame it as ML.** Input, output, and the unit of prediction. Say what the simplest non-ML solution is.
+3. **Metrics.** One offline metric, one online metric, and guardrails.
+4. **Data and labels.** Where labels come from, their bias and delay, and how to split.
+5. **Features and model.** A baseline first, then the model you would launch, with reasons.
+6. **Serving.** Batch or real time, the stages, caching, and the latency budget.
+7. **After launch.** Rollout, monitoring, retraining and feedback loops.
+
+Spend about a third of the time on steps 1 to 4. Weak answers go to the model within two minutes.
+
+<Quiz
+  question={"10 million posts arrive daily, 0.1% are harmful, and reviewers can check 20,000 a day. The model has recall 90% at that volume. What is its precision?"}
+  options={["45%", "90%", "5%", "0.1%"]}
+  answer={0}
+  explanation={"10,000 harmful posts, 9,000 caught, among 20,000 reviewed. Doing this sum early tells you whether the plan is feasible."}
+/>
+
+## State numbers and choices
+
+Convert volume to rate: 10 million a day is about 116 a second, and peaks may be three times that. At 20 ms per post on one GPU worker without batching, you need about 7 workers at peak.
+
+For each decision, name the alternative and why you rejected it: "I would start with a fine-tuned text encoder over a large language model, because at 350 posts a second the cost and latency differ by orders of magnitude; I would use the larger model to help label."
+
+<Quiz
+  question={"You realise at minute 20 that you misunderstood the goal. What is the best response?"}
+  options={["Carry on quietly", "Say so, restate the goal, and list which parts of the design change", "Start again without comment", "Change the metric only"]}
+  answer={1}
+  explanation={"It shows how you would work on a real project. Continuing builds on an error that the other person can see."}
+/>

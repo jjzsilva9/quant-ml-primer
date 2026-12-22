@@ -1,0 +1,56 @@
+---
+title: Search the answer
+order: 3
+minutes: 14
+summary: Halve any range where a yes/no test flips once.
+objectives:
+- Write a binary search with a clear invariant
+- Apply it to a range of possible answers
+teaches:
+- binary-search
+---
+
+Parcels with weights 3, 2, 2, 4, 1, 4 must be shipped in order over 3 days. Each day's load is limited by the ship's capacity. You want the smallest capacity that works.
+
+<Quiz
+  question={"If capacity 7 works, what about 8?"}
+  options={["It works too", "It may fail", "It fails", "It depends on the order"]}
+  answer={0}
+  explanation={"Any plan for 7 also fits in 8. So the answers read no, no, …, yes, yes, and you want the first yes. Here it is 6: loads of 5, 6 and 5."}
+/>
+
+## One template
+
+Keep `lo` as something known to fail and `hi` as something known to work, and stop when they touch:
+
+```python
+while hi - lo > 1:
+    mid = (lo + hi) // 2
+    if works(mid): hi = mid
+    else: lo = mid
+return hi
+```
+
+The statement "`lo` fails and `hi` works" is true before and after every step. This **invariant** settles the usual worries about off-by-one errors, and the loop ends because the gap shrinks each time.
+
+For the parcels, `lo` is the heaviest parcel minus 1 and `hi` is the total weight.
+
+<Quiz
+  question={"The answer lies between 1 and $10^9$ and one test costs $n=10^5$ steps. What is the total cost?"}
+  options={["$10^{14}$", "About $3\\times10^6$ steps", "$10^9$", "$10^5$"]}
+  answer={1}
+  explanation={"Thirty halvings cover $10^9$, so $30\\times10^5$."}
+/>
+
+## The clue
+
+Look for "the smallest $x$ such that…" or "the largest $x$ such that…", where checking a given $x$ is easy and the check flips only once. The list doesn't have to exist in memory. For sorted lists, Python's `bisect` module does the work.
+
+<Quiz
+  question={"For which question does binary search on the answer fail?"}
+  options={["Smallest server count that meets a deadline", "Largest batch size that fits in memory", "The learning rate with the lowest validation loss", "Smallest buffer that avoids overflow"]}
+  answer={2}
+  explanation={"The loss falls and then rises, so there is no single flip from no to yes. If it had exactly one valley, a ternary search could work without noise."}
+/>
+
+<Exercise id="co-capacity" />

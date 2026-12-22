@@ -1,0 +1,19 @@
+terms:
+- term: Invariant
+  definition: A statement that stays true at every step of a loop.
+  see_also:
+  - Binary search
+- term: Binary search
+  definition: Halving a range in which a yes/no test flips once.
+  see_also:
+  - Invariant
+- term: Heap
+  definition: A structure that gives the smallest item quickly and keeps the rest loosely ordered.
+- term: Prefix sum
+  definition: The running total up to each position. A range sum is the difference of two.
+- term: Topological order
+  definition: An ordering in which every task comes after those it depends on.
+- term: Dynamic programming
+  definition: Solving each smaller problem once and building larger answers from them.
+- term: Broadcasting
+  definition: Stretching axes of length 1 so that arrays of different shapes can be combined.

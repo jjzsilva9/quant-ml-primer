@@ -1,0 +1,33 @@
+title: Probability of a match
+difficulty: easy
+prompt: |-
+  Write `p_match(n, m)`: the probability that at least two of `n` people share a value when each picks uniformly from `m` values.
+
+  `p_match(5, 10)` is `0.6976`. If `n > m`, a match is certain.
+starter: |
+  def p_match(n, m):
+      # work with the probability that all picks differ
+      pass
+
+  print(p_match(5, 10))
+solution: |
+  def p_match(n, m):
+      different = 1.0
+      for i in range(n):
+          different *= max(m - i, 0) / m
+      return 1 - different
+tests:
+- name: five people, ten numbers
+  code: |
+    got = p_match(5, 10)
+    assert got is not None and abs(got - 0.6976) < 1e-9, f"expected 0.6976, got {got}"
+- name: birthday problem
+  code: |
+    assert abs(p_match(23, 365) - 0.5072972) < 1e-6
+- name: more people than values
+  hidden: true
+  code: |
+    assert p_match(11, 10) == 1.0
+hints:
+- Multiply the chances that each new person avoids everyone before them.
+- Person number `i` (from 0) has `m - i` free values out of `m`.

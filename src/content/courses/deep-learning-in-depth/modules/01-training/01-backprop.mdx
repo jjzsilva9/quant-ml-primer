@@ -1,0 +1,58 @@
+---
+title: Backpropagation by hand
+order: 1
+minutes: 16
+summary: Derive the gradients of a layer and see why depth is hard.
+objectives:
+- Derive the gradient of a linear layer in matrix form
+- Explain vanishing and exploding gradients
+teaches:
+- backpropagation
+---
+
+A network has 50 layers. Each layer multiplies the backward signal by about 0.8.
+
+<Quiz
+  question={"Roughly how large is the gradient at the first layer relative to the last?"}
+  options={["0.8", "0.02", "$10^{-5}$", "$10^{-20}$"]}
+  answer={2}
+  explanation={"$0.8^{50}\\approx1.4\\times10^{-5}$. With a factor of 1.2 it would be about 9,000."}
+/>
+
+## Reverse mode does the work once
+
+A network is a chain of functions ending in one number, the loss. The chain rule gives a product of Jacobian matrices. Multiply from the loss end and every step is a vector times a matrix, so one backward pass costs a small multiple of one forward pass, however many parameters there are. Multiplying from the input end would need a pass per input.
+
+The price is memory: the backward pass needs the activations from the forward pass. **Gradient checkpointing** stores some of them and recomputes the rest.
+
+## A linear layer
+
+Let $Y=XW$, with $X$ of shape $(n,d)$ and $W$ of shape $(d,k)$. Call the incoming gradient $G=\partial L/\partial Y$, of shape $(n,k)$. Then
+
+$$
+\frac{\partial L}{\partial W}=X^\top G,\qquad\frac{\partial L}{\partial X}=GW^\top .
+$$
+
+Shapes nearly determine the answer: each gradient must match its variable, and these are the only products that fit. For softmax with cross-entropy, $G$ at the logits is $P-Y_{\text{onehot}}$.
+
+<Quiz
+  question={"In the layer above, $n=32$, $d=100$ and $k=10$. What is the shape of $\\partial L/\\partial X$?"}
+  options={["(100, 10)", "(32, 100)", "(32, 10)", "(100, 32)"]}
+  answer={1}
+  explanation={"A gradient has the shape of its variable. $G W^\\top$ is $(32,10)\\times(10,100)$."}
+/>
+
+## Where the multiplying factor comes from
+
+Each layer contributes its weights and the slope of its activation. The sigmoid's slope is at most $1/4$, so stacks of sigmoids shrink the gradient quickly. ReLU has slope 1 on the active side and 0 on the other, and a unit that is inactive for every input stops learning.
+
+Recurrent networks have it worst, as they multiply by the same matrix at each time step. If its largest singular value is below 1, long-range gradients must vanish. Clipping the gradient norm handles explosions and does nothing for vanishing.
+
+<Quiz
+  question={"Your loss jumps to NaN after 2,000 good steps. Which first check is most informative?"}
+  options={["Add more layers", "Log the gradient norm and look for spikes before the failure", "Switch to sigmoid", "Increase the batch size tenfold"]}
+  answer={1}
+  explanation={"A spike points to exploding gradients or a bad batch, which clipping or a lower learning rate addresses. If the norm is calm, look for a log of zero or an overflow in half precision."}
+/>
+
+<Exercise id="dl-backprop" />

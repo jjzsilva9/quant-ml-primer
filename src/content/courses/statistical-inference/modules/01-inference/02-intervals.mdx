@@ -1,0 +1,56 @@
+---
+title: Intervals and the bootstrap
+order: 2
+minutes: 14
+summary: Standard errors by formula and by resampling.
+objectives:
+- Build and interpret a confidence interval
+- Use the bootstrap when no formula is available
+teaches:
+- confidence-intervals
+---
+
+A model is right on 460 of 500 test images: 92% accuracy. A second model scores 94% on the same number of images.
+
+<Quiz
+  question={"Is the 2-point gap large compared with the noise in one accuracy?"}
+  options={["Yes, about 10 standard errors", "It is about 1.6 standard errors", "Much smaller than one standard error", "Impossible to say"]}
+  answer={1}
+  explanation={"The standard error is $\\sqrt{0.92\\cdot0.08/500}=0.0121$, so 2 points is about 1.6 of them. The noise in the difference is larger still if the two test sets are independent."}
+/>
+
+## The standard error shrinks with the square root of n
+
+The **standard error** is the standard deviation of an estimate. For a mean it is $\sigma/\sqrt n$. By the central limit theorem, an approximate 95% interval is
+
+$$
+\hat\theta\pm1.96\,\text{SE}=0.92\pm0.024 .
+$$
+
+To halve the interval you need four times the data.
+
+## What 95% refers to
+
+The true accuracy is fixed; the interval is what varies. If you repeated the whole procedure many times, about 95% of the intervals would contain the truth. A statement like "there is a 95% chance that the accuracy lies in this interval" needs a prior, and gives a Bayesian credible interval.
+
+<Quiz
+  question={"You compute 95% intervals for 20 independent quantities. How many do you expect to miss the truth?"}
+  options={["0", "1", "5", "19"]}
+  answer={1}
+  explanation={"Each misses with probability 5%, and $20\\times0.05=1$. You won't know which."}
+/>
+
+## Resample when there is no formula
+
+What is the standard error of a median, a Sharpe ratio or a 99th percentile? Treat your sample as if it were the population. Draw $n$ observations from it *with replacement*, recompute the statistic, and repeat a few thousand times. The spread of these values estimates the standard error. This is the **bootstrap**.
+
+It fails in two common situations. For dependent data, resampling single points destroys the dependence, so resample blocks of consecutive points. For extremes such as a maximum, the resample can never exceed the largest value you saw.
+
+<Quiz
+  question={"You bootstrap the mean of 250 daily returns that are positively autocorrelated, resampling single days. What happens to the standard error?"}
+  options={["It is too small", "It is too large", "It is correct", "It is zero"]}
+  answer={0}
+  explanation={"Positive autocorrelation makes the mean noisier than independent data would. Resampling single days produces independent data, so the estimate misses the extra noise."}
+/>
+
+<Exercise id="si-bootstrap" />

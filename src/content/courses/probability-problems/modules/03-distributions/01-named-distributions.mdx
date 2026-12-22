@@ -1,0 +1,52 @@
+---
+title: Recognise the distribution
+order: 1
+minutes: 15
+summary: Match a story to a distribution and read off its mean and variance.
+objectives:
+- Match a random process to a named distribution
+- Use memorylessness and Poisson approximation
+teaches:
+- common-distributions
+---
+
+Orders arrive at random at an average of 2 per second. Nothing has arrived for the last 3 seconds.
+
+<Quiz
+  question={"How long do you expect to wait for the next order?"}
+  options={["0 seconds; one is overdue", "0.5 seconds", "3.5 seconds", "1.5 seconds"]}
+  answer={1}
+  explanation={"Independent random arrivals have no memory, so the wait is $1/2$ second from any moment. Thinking an arrival is overdue is the gambler's fallacy."}
+/>
+
+## Five stories cover most questions
+
+| Story | Distribution | Mean | Variance |
+| --- | --- | --- | --- |
+| Successes in $n$ trials | Binomial$(n,p)$ | $np$ | $np(1-p)$ |
+| Trials until the first success | Geometric$(p)$ | $1/p$ | $(1-p)/p^2$ |
+| Rare events in a fixed window | Poisson$(\lambda)$ | $\lambda$ | $\lambda$ |
+| Time between random arrivals | Exponential$(\lambda)$ | $1/\lambda$ | $1/\lambda^2$ |
+| No preference on $[a,b]$ | Uniform$(a,b)$ | $\frac{a+b}2$ | $\frac{(b-a)^2}{12}$ |
+
+The rows are linked. A Poisson count is a binomial with many trials and small $p$, holding $np=\lambda$. An exponential wait is a geometric wait with tiny time steps. The geometric and exponential are the two **memoryless** distributions: $P(T>s+t\mid T>s)=P(T>t)$.
+
+<Quiz
+  question={"A model makes an error on 0.1% of inputs, independently. Over 2,000 inputs, what is the chance of no errors?"}
+  options={["About 0.02", "About 0.14", "About 0.37", "About 0.50"]}
+  answer={1}
+  explanation={"The count is close to Poisson with $\\lambda=2$, so $P(0)=e^{-2}=0.135$. The answer 0.37 is $e^{-1}$, which would be right for 1,000 inputs."}
+/>
+
+## Competing arrivals
+
+Buy orders arrive at rate 2 per second and sell orders at rate 3, independently. The combined stream has rate 5, and each arrival is a buy with probability $2/5$. The time to the first arrival of either kind is exponential with rate 5, so it averages 0.2 seconds.
+
+This follows from multiplying survival probabilities: $e^{-2t}e^{-3t}=e^{-5t}$.
+
+<Quiz
+  question={"Two servers fail independently, each after an exponential time with mean 10 days. How long until both have failed, on average?"}
+  options={["10 days", "15 days", "20 days", "5 days"]}
+  answer={1}
+  explanation={"The first failure takes $10/2=5$ days. By memorylessness the survivor then has a fresh mean of 10 days. Together, 15. The answer 20 would add the lifetimes as if the second server started only after the first failed."}
+/>

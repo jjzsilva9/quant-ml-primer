@@ -1,0 +1,115 @@
+title: 'Mock test: noisy market data'
+description: Fourteen questions, some reaching back to statistics.
+order: 3
+duration_minutes: 26
+pass_mark: 65
+shuffle: true
+questions:
+- type: numeric
+  prompt: Average simple return is 8% with volatility 20%. What is the approximate compound growth in percent?
+  answer: 6
+  tolerance: 0.05
+  display_answer: '6'
+  explanation: $8-\frac12\cdot4$.
+- type: mcq
+  prompt: You shuffle days before cross-validating a model with 10-day features. Results look excellent. Why?
+  options:
+  - Good features
+  - Neighbouring days share data across folds
+  - Low costs
+  - Small folds
+  answer: 1
+  explanation: Overlapping windows put almost the same row in training and validation.
+- type: numeric
+  prompt: Turnover is 30% of capital per day, counting buys and sells together. Costs are 10 basis points of the traded amount. What is the annual cost in percent (252 days)?
+  answer: 7.56
+  tolerance: 0.05
+  display_answer: '7.56'
+  explanation: $0.3\times0.10\%\times252$.
+- type: mcq
+  prompt: You must choose a training window for a relationship that changes slowly. What is a sound approach?
+  options:
+  - Use all data equally
+  - Weight recent data more, choosing the half-life by walk-forward validation
+  - Use last week only
+  - Shuffle and use k-fold
+  answer: 1
+  explanation: The half-life trades variance against stale data.
+- type: numeric
+  prompt: Labels span 10 days, sampled daily, for 1,000 rows. About how many independent observations are there?
+  answer: 100
+  tolerance_pct: 5.0
+  display_answer: '100'
+  explanation: $1000/10$.
+- type: mcq
+  prompt: A strategy's profit comes from 3 days in 5 years. What is the main concern?
+  options:
+  - High costs
+  - The result rests on very few observations
+  - Too much breadth
+  - Low volatility
+  answer: 1
+  explanation: Its effective sample is three.
+- type: numeric
+  prompt: You tried 50 independent ideas over 4 years. Using $\sqrt{2\ln N}/\sqrt T$, what Sharpe hurdle applies?
+  answer: 1.3985748
+  tolerance: 0.03
+  display_answer: '1.40'
+  explanation: $\sqrt{7.82}/2$.
+- type: mcq
+  prompt: Which target transformation best limits the influence of crises in training?
+  options:
+  - Squaring returns
+  - Dividing by a lagged volatility forecast
+  - Adding a constant
+  - Using prices
+  answer: 1
+  explanation: Each day then has similar variance, with no look-ahead.
+- type: numeric
+  prompt: Two signals each have IC 0.04 and correlation 0.28. What is the IC of their equal-weighted average?
+  answer: 0.05
+  tolerance: 0.001
+  display_answer: '0.05'
+  explanation: $0.08/\sqrt{2+0.56}=0.08/1.6$.
+- type: mcq
+  prompt: Your $R^2$ for tomorrow's *price* is 0.998. What should you compare it with?
+  options:
+  - Zero
+  - Predicting today's price
+  - The training $R^2$
+  - One
+  answer: 1
+  explanation: The naive forecast scores about as well.
+- type: mcq
+  prompt: You add a cost penalty proportional to $|w-w_{old}|$. What behaviour results?
+  options:
+  - All positions shrink
+  - Many positions are left unchanged
+  - Positions flip daily
+  - Risk is ignored
+  answer: 1
+  explanation: Like lasso, the kink at zero change creates a no-trade region.
+- type: numeric
+  prompt: A regression slope is estimated from a feature whose measured variance is 40% noise. The true slope is 5. What do you expect to estimate?
+  answer: 3
+  tolerance: 0.02
+  display_answer: '3'
+  explanation: Attenuation factor 0.6.
+- type: mcq
+  prompt: You compare 40 signals and accept those with p < 0.05. Two pass. What is the most reasonable view?
+  options:
+  - Both are real
+  - Two is what chance alone would give
+  - Neither can be real
+  - Raise the threshold to 0.1
+  answer: 1
+  explanation: $40\times0.05=2$.
+- type: mcq
+  prompt: Live results match the backtest's predictions but not its profits. Where do you look first?
+  options:
+  - The model weights
+  - Execution prices and costs
+  - The random seed
+  - The number of layers
+  answer: 1
+  explanation: If forecasts agree, the difference lies between the forecast and the filled order.

@@ -1,0 +1,35 @@
+title: Edit distance
+difficulty: medium
+prompt: |-
+  Write `edit_distance(a, b)`: the fewest single-character insertions, deletions and replacements that turn `a` into `b`.
+
+  `edit_distance("kitten", "sitting")` returns `3`.
+starter: |
+  def edit_distance(a, b):
+      return abs(len(a) - len(b))
+
+  print(edit_distance("kitten", "sitting"))
+solution: |
+  def edit_distance(a, b):
+      prev = list(range(len(b) + 1))
+      for i, x in enumerate(a, start=1):
+          row = [i]
+          for j, y in enumerate(b, start=1):
+              row.append(min(prev[j] + 1, row[j - 1] + 1, prev[j - 1] + (x != y)))
+          prev = row
+      return prev[-1]
+tests:
+- name: kitten to sitting
+  code: |
+    got = edit_distance("kitten", "sitting")
+    assert got == 3, f"expected 3, got {got}"
+- name: empty strings
+  code: |
+    assert edit_distance("", "abc") == 3 and edit_distance("abc", "") == 3 and edit_distance("", "") == 0
+- name: longer strings
+  hidden: true
+  code: |
+    assert edit_distance("ab" * 150, "ba" * 150) == 2
+hints:
+- The first row is `0, 1, 2, …`, which turns an empty string into each prefix of `b`.
+- Each cell is the cheapest of delete, insert, and replace (free if the characters match).

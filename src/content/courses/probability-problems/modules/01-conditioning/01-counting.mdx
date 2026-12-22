@@ -1,0 +1,64 @@
+---
+title: Count the complement
+order: 1
+minutes: 14
+summary: Ordered and unordered counts, and when to count what you don't want.
+objectives:
+- Choose between ordered and unordered counting
+- Use complements and inclusion-exclusion
+teaches:
+- counting-methods
+---
+
+Five people each pick a whole number from 1 to 10 at random. Guess before calculating.
+
+<Quiz
+  question={"How likely is it that at least two of the five people pick the same number?"}
+  options={["About 30%", "About 50%", "About 70%", "About 90%"]}
+  answer={2}
+  explanation={"$P(\\text{all different}) = \\frac{10\\cdot 9\\cdot 8\\cdot 7\\cdot 6}{10^5} = 0.3024$, so a match has probability 0.698. The guess of 50% comes from comparing 5 people with 10 numbers, but matches depend on pairs, and five people form 10 pairs."}
+/>
+
+## Why "at least one" calls for the complement
+
+"At least two match" covers one pair, two pairs, three of a kind and more. Its opposite, "all different", is a single case. Line the people up: the first has 10 choices, the second 9 that avoid a match, then 8, 7 and 6. Divide by the $10^5$ equally likely ordered outcomes.
+
+The product is quick to approximate. For $n$ people and $m$ values,
+
+$$
+P(\text{all different}) = \prod_{i=1}^{n-1}\left(1-\frac{i}{m}\right) \approx e^{-n(n-1)/(2m)} .
+$$
+
+Here $n=5$ and $m=10$ give $e^{-1}\approx 0.37$, rough because $m$ is small. With 23 people and 365 days it gives $e^{-0.693}\approx 0.50$, the birthday result.
+
+## Ordered or unordered: either works if you are consistent
+
+Draw 3 cards from a deck. What is the chance that all three are hearts?
+
+Ordered: $\frac{13}{52}\cdot\frac{12}{51}\cdot\frac{11}{50}$. Unordered: $\binom{13}{3}/\binom{52}{3}$. Both equal 0.0129, because each unordered hand corresponds to exactly $3!$ ordered draws in the numerator and in the denominator. Errors come from mixing the two: an ordered numerator over an unordered denominator is out by a factor of 6.
+
+<Quiz
+  question={"You roll two identical-looking dice. A friend says there are 21 distinct unordered results, so a 1 and a 2 has probability 1/21. What went wrong?"}
+  options={["Nothing; the dice are identical", "The 21 results are not equally likely", "There are 36 unordered results", "The dice are not independent"]}
+  answer={1}
+  explanation={"Counting works only over equally likely outcomes. {1,2} arises from two of the 36 ordered rolls and {1,1} from one, so the answer is $2/36$. How the dice look has no effect on their behaviour."}
+/>
+
+## Overlapping events need inclusion-exclusion
+
+Four letters go into four addressed envelopes at random. For the chance that at least one letter is right, adding four copies of $1/4$ gives 1, which counts arrangements with two correct letters twice. Subtract the pairs, add back the triples, subtract the quadruple:
+
+$$
+4\cdot\tfrac14 - 6\cdot\tfrac1{12} + 4\cdot\tfrac1{24} - \tfrac1{24} = \tfrac{15}{24} = 0.625 .
+$$
+
+Each term simplifies to $1/k!$, so the chance that nothing is right tends to $e^{-1}\approx0.368$ as the number of letters grows. By ten letters it agrees to six decimal places.
+
+<Quiz
+  question={"You double the number of letters from 10 to 20. What happens to the chance that none is in the right envelope?"}
+  options={["It roughly halves", "It roughly doubles", "It barely changes", "It goes to zero"]}
+  answer={2}
+  explanation={"Each letter is less likely to be right, but there are more letters. The expected number of correct ones is always 1 and the chance of zero stays at about 0.368."}
+/>
+
+<Exercise id="pp-any-match" />

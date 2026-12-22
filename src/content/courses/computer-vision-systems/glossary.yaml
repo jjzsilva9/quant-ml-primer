@@ -1,0 +1,33 @@
+terms:
+- term: IoU
+  definition: 'Intersection over union: shared area divided by total area.'
+  see_also:
+  - NMS
+- term: NMS
+  definition: 'Non-maximum suppression: keeping the best box and removing others that overlap it.'
+  see_also:
+  - IoU
+- term: mAP
+  definition: Average precision, averaged over classes and often over IoU thresholds.
+- term: Focal loss
+  definition: Cross-entropy with easy examples turned down.
+- term: Intrinsics
+  definition: Focal lengths and image centre, in pixels.
+  see_also:
+  - Extrinsics
+- term: Extrinsics
+  definition: The rotation and translation from world to camera coordinates.
+  see_also:
+  - Intrinsics
+- term: Homography
+  definition: A 3×3 matrix that maps points on a plane between views.
+  see_also:
+  - RANSAC
+- term: RANSAC
+  definition: Fitting to small random samples and keeping the model with the most agreement.
+- term: Kalman gain
+  definition: The weight on a measurement relative to the prediction.
+- term: Identity switch
+  definition: A tracker giving an existing object a new label.
+- term: Quantisation
+  definition: Representing weights and activations with low-precision integers.

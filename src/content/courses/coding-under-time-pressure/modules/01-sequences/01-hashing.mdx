@@ -1,0 +1,62 @@
+---
+title: Trade memory for a lookup
+order: 1
+minutes: 14
+summary: Read the input size, choose a target complexity, and store what you will need.
+objectives:
+- Infer the required complexity from the input size
+- Replace a nested loop with a dictionary
+teaches:
+- complexity-and-hashing
+---
+
+Given 200,000 integers, count the pairs that add up to a target. Your first idea compares every pair.
+
+<Quiz
+  question={"How many comparisons is that, and is it fast enough in Python at about $10^7$ simple steps a second?"}
+  options={["$2\\times10^5$, yes", "$2\\times10^{10}$, no: over half an hour", "$4\\times10^6$, yes", "$10^{12}$, no: a day"]}
+  answer={1}
+  explanation={"$n^2/2=2\\times10^{10}$ steps at $10^7$ a second is 2,000 seconds."}
+/>
+
+## Let the input size choose the method
+
+| $n$ up to | Aim for |
+| --- | --- |
+| 20 | $2^n$ |
+| 500 | $n^3$ |
+| 5,000 | $n^2$ |
+| $10^6$ | $n\log n$ or $n$ |
+
+## Ask what you wish you already knew
+
+Standing at value $x$, you want to know how many earlier values equal $\text{target}-x$. A dictionary of counts answers this in constant time on average:
+
+```python
+seen, pairs = {}, 0
+for x in values:
+    pairs += seen.get(target - x, 0)
+    seen[x] = seen.get(x, 0) + 1
+```
+
+The lookup comes before the insertion, so an element never pairs with itself. One pass, $O(n)$ time, $O(n)$ memory.
+
+<Quiz
+  question={"You swap the last two lines, inserting before looking up. Which input shows the bug?"}
+  options={["`[1, 3]`, target 4", "`[2]`, target 4", "`[1, 1]`, target 5", "`[]`, target 0"]}
+  answer={1}
+  explanation={"The single 2 pairs with itself. Trying the smallest inputs by hand finds this kind of error quickly."}
+/>
+
+## Prefix sums use the same trick
+
+How many contiguous stretches add up to $k$? Let $S_j$ be the sum of the first $j$ items. The stretch from $i$ to $j$ adds to $S_j-S_i$, so for each $j$ count the earlier $S_i$ equal to $S_j-k$. It is the pair problem again.
+
+<Quiz
+  question={"Why must the dictionary start with `{0: 1}` in this version?"}
+  options={["To avoid an error", "So that stretches starting at the first item are counted", "For speed", "Because sums are never zero"]}
+  answer={1}
+  explanation={"The empty prefix has sum 0. Without it, a stretch that begins at the start of the list has no partner."}
+/>
+
+<Exercise id="co-subarray-sum" />

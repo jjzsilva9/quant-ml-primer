@@ -1,0 +1,60 @@
+---
+title: Attention as a soft lookup
+order: 1
+minutes: 17
+summary: Queries, keys, values, and the reason for the square root.
+objectives:
+- Compute scaled dot-product attention by hand
+- Explain the scaling factor and the causal mask
+teaches:
+- attention
+---
+
+A query $q=(1,0)$ meets keys $k_1=(2,0)$, $k_2=(0,2)$ with values 10 and 20. Ignore scaling.
+
+<Quiz
+  question={"What does attention return, approximately?"}
+  options={["10", "11.2", "15", "20"]}
+  answer={1}
+  explanation={"Scores are 2 and 0. Softmax gives weights $\\frac{e^2}{e^2+1}=0.88$ and $0.12$, so the output is $0.88\\cdot10+0.12\\cdot20=11.2$."}
+/>
+
+## The whole operation
+
+A dictionary returns the value whose key matches exactly. Attention returns a weighted average of all values, weighted by how well each key matches. For matrices of queries $Q$, keys $K$ and values $V$,
+
+$$
+\text{Attention}(Q,K,V)=\text{softmax}\!\left(\frac{QK^\top}{\sqrt{d}}\right)V .
+$$
+
+With $n$ tokens and $d$-dimensional queries and keys, the weight matrix is $n\times n$ and each row adds to 1. In self-attention all three come from the same tokens through separate learned projections.
+
+## Why divide by the square root of d
+
+If the entries of $q$ and $k$ are independent with mean 0 and variance 1, then $q\cdot k$ is a sum of $d$ terms with variance 1, so its standard deviation is $\sqrt d$. At $d=512$, scores of size 23 push softmax to a one-hot output, where its gradient is nearly zero. Dividing by $\sqrt d$ returns the scores to unit scale.
+
+<Quiz
+  question={"You remove the scaling and set $d=4$. How bad is the effect?"}
+  options={["Training fails", "Mild, since scores are only about twice as spread out", "No effect in any dimension", "Worse than at $d=512$"]}
+  answer={1}
+  explanation={"The spread is $\\sqrt4=2$ against 22.6 at 512. The problem grows with dimension."}
+/>
+
+## Masks and heads
+
+To predict the next token, position $i$ must not see later positions. Add $-\infty$ to those scores *before* the softmax, so that they receive weight zero and the rest still add to 1.
+
+**Multi-head attention** splits the model dimension into $h$ parts and runs attention on each with its own projections. One head can only produce one weighted average per token; several can track different relations at once, for about the same cost.
+
+<Quiz
+  question={"You apply the causal mask by zeroing weights *after* the softmax, without renormalising. What goes wrong?"}
+  options={["Nothing", "The remaining weights no longer add to 1, and depend on future scores", "The gradient becomes infinite", "Attention becomes bidirectional in every layer"]}
+  answer={1}
+  explanation={"Future scores were in the softmax denominator, so they still affect the weights on the past. This is a leak."}
+/>
+
+<Recall course="machine-learning-foundations" concept="validation-and-leakage">
+A model that sees future tokens in training gets excellent loss and fails when it has to generate, which is the usual signature of leakage.
+</Recall>
+
+<Exercise id="dl-attention" />

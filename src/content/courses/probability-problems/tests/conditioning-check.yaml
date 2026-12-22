@@ -1,0 +1,49 @@
+title: 'Check: counting and conditioning'
+description: Six short questions. Work by hand.
+order: 1
+duration_minutes: 10
+pass_mark: 70
+shuffle: true
+questions:
+- type: numeric
+  prompt: Two cards are drawn from a standard deck. What is the probability that both are aces?
+  answer: 0.0045249
+  tolerance: 0.0002
+  display_answer: 1/221
+  explanation: $\frac4{52}\cdot\frac3{51}=\frac1{221}$.
+- type: numeric
+  prompt: You roll four fair dice. What is the probability of at least one six?
+  answer: 0.5177469
+  tolerance: 0.003
+  display_answer: '0.518'
+  explanation: 'Complement: $1-(5/6)^4=0.518$.'
+- type: numeric
+  prompt: A disease affects 2% of people. A test catches 90% of cases and gives a false positive 10% of the time. You test positive. What is the probability that you are ill?
+  answer: 0.1551724
+  tolerance: 0.005
+  display_answer: '0.155'
+  explanation: Odds $\frac{2}{98}\times9=0.184$, so the probability is $0.184/1.184=0.155$.
+- type: mcq
+  prompt: You are told that a two-child family has at least one girl. What is the probability of two girls?
+  options:
+  - 1/4
+  - 1/3
+  - 1/2
+  - 2/3
+  answer: 1
+  explanation: GG, GB and BG remain and are equally likely.
+- type: numeric
+  prompt: You flip a fair coin until the first head. What is the probability that the number of flips is even?
+  answer: 0.3333333
+  tolerance: 0.003
+  display_answer: 1/3
+  explanation: Let $e$ be the answer. After a tail the parity swaps, so $e=\frac12(1-e)$ and $e=1/3$.
+- type: mcq
+  prompt: $P(A)=P(B)=0.5$ and $P(A\cap B)=0.3$. Which is true?
+  options:
+  - Independent
+  - A makes B more likely
+  - A makes B less likely
+  - Not possible
+  answer: 1
+  explanation: $P(B\mid A)=0.6>0.5$.

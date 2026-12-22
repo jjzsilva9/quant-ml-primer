@@ -1,0 +1,36 @@
+title: Associate tracks with detections
+difficulty: medium
+prompt: Write `associate(iou, min_iou)`. `iou[i][j]` is the overlap of track `i` with detection `j`. Return `(matches, lost_tracks, new_dets)`, all sorted. `matches` is a list of `(i, j)` pairs from the assignment with the highest total, dropping pairs with IoU below `min_iou`.
+starter: |
+  import numpy as np
+  from scipy.optimize import linear_sum_assignment
+
+  def associate(iou, min_iou):
+      return [], list(range(iou.shape[0])), list(range(iou.shape[1]))
+
+  print(associate(np.array([[0.6, 0.5], [0.55, 0.0]]), 0.3))
+solution: |
+  import numpy as np
+  from scipy.optimize import linear_sum_assignment
+
+  def associate(iou, min_iou):
+      rows, cols = linear_sum_assignment(-iou)
+      matches = [(int(i), int(j)) for i, j in zip(rows, cols) if iou[i, j] >= min_iou]
+      ti, dj = {i for i, _ in matches}, {j for _, j in matches}
+      lost = [i for i in range(iou.shape[0]) if i not in ti]
+      new = [j for j in range(iou.shape[1]) if j not in dj]
+      return sorted(matches), lost, new
+tests:
+- name: beats greedy matching
+  code: |
+    import numpy as np
+    got = associate(np.array([[0.6, 0.5], [0.55, 0.0]]), 0.3)
+    assert got == ([(0, 1), (1, 0)], [], []), f"got {got}"
+- name: weak pairs are rejected
+  code: |
+    import numpy as np
+    got = associate(np.array([[0.9, 0.0, 0.0], [0.0, 0.1, 0.0]]), 0.3)
+    assert got == ([(0, 0)], [1], [1, 2]), f"got {got}"
+hints:
+- The function minimises cost, so pass `-iou`.
+- Apply the threshold after solving the assignment.

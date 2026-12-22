@@ -1,0 +1,103 @@
+title: 'Mock test: decisions under uncertainty'
+description: Fourteen mixed questions, no calculator.
+order: 4
+duration_minutes: 24
+pass_mark: 65
+shuffle: true
+questions:
+- type: numeric
+  prompt: $65\times75$
+  answer: 4875
+  display_answer: 4,875
+  explanation: $70^2-25$.
+- type: numeric
+  prompt: A die pays its face value in pounds. After seeing it you may reject it and roll again, up to three rolls in total. What is the fair price?
+  answer: 4.6666667
+  tolerance: 0.02
+  display_answer: '4.67'
+  explanation: 'One roll is worth 3.5, two 4.25. With three: keep 5 or 6, else 4.25: $\frac{5+6}6+\frac46(4.25)=4.67$.'
+- type: numeric
+  prompt: A coin has P(heads) = 0.55 at even odds. What fraction does Kelly stake?
+  answer: 0.1
+  tolerance: 0.001
+  display_answer: '0.1'
+  explanation: $p-q$.
+- type: mcq
+  prompt: An option's delta is 0.3. You own 1,000 options. What hedges you?
+  options:
+  - Buy 300 shares
+  - Sell 300 shares
+  - Sell 1,000 shares
+  - Buy 700 shares
+  answer: 1
+  explanation: Your options gain when the share rises, so sell shares.
+- type: numeric
+  prompt: Daily volatility is 1.5%. What is the annual volatility in percent, using 16 for $\sqrt{252}$?
+  answer: 24
+  tolerance: 0.5
+  display_answer: '24'
+  explanation: $1.5\times16$.
+- type: mcq
+  prompt: You quote 48 at 52 and three different people buy at once. What is the best first response?
+  options:
+  - Keep the quote
+  - Raise both prices
+  - Lower both prices
+  - Sell more at 52
+  answer: 1
+  explanation: One-sided interest suggests the value is higher, and you now have a short position.
+- type: numeric
+  prompt: $S=100$, $K=100$, one-year interest factor such that $Ke^{-rT}=95$. The put costs 3. What does the call cost?
+  answer: 8
+  display_answer: '8'
+  explanation: $C=P+S-95$.
+- type: numeric
+  prompt: What is the expected value of the higher of two dice minus the lower?
+  answer: 1.9444444
+  tolerance: 0.01
+  display_answer: 35/18
+  explanation: $\mathbb{E}|D_1-D_2|=\frac{2(5\cdot1+4\cdot2+3\cdot3+2\cdot4+1\cdot5)}{36}=\frac{70}{36}$.
+- type: mcq
+  prompt: Which changes the price of the call in the one-step tree?
+  options:
+  - The real probability of a rise
+  - The size of the up move
+  - The trader's risk aversion
+  - The average real return
+  answer: 1
+  explanation: Only prices, outcomes and interest enter the hedge.
+- type: numeric
+  prompt: 'You may pay £x to play: flip a coin until tails, winning £1 per head. What is the fair x?'
+  answer: 1
+  display_answer: '1'
+  explanation: The number of heads has mean $\frac{1/2}{1/2}=1$.
+- type: numeric
+  prompt: $0.7^2+0.3^2$
+  answer: 0.58
+  tolerance: 0.0001
+  display_answer: '0.58'
+  explanation: $0.49+0.09$.
+- type: mcq
+  prompt: A seller accepts your offer immediately. What have you probably learned?
+  options:
+  - You offered too little
+  - You offered more than needed
+  - Nothing
+  - The item is perfect
+  answer: 1
+  explanation: Acceptance is most likely when the offer is generous relative to what the seller knows.
+- type: numeric
+  prompt: A trader wins £2 with probability 0.4 and loses £1 otherwise. What is the standard deviation of one bet, in pounds?
+  answer: 1.4696938
+  tolerance: 0.02
+  display_answer: '1.47'
+  explanation: 'The outcomes are 3 apart: $3\sqrt{0.24}$.'
+- type: mcq
+  prompt: At twice the Kelly stake (small edges), long-run growth is about...
+  options:
+  - double
+  - half
+  - zero
+  - the same
+  answer: 2
+  explanation: Growth is a parabola in the stake, with zeros at 0 and at twice the optimum.

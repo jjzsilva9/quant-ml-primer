@@ -1,0 +1,53 @@
+title: Deep Learning in Depth
+subtitle: Training dynamics, transformers and learning without labels
+description: 'For people who already use deep learning: be able to derive the main results, explain why the standard choices work, and say what breaks when they are changed.'
+level: advanced
+estimated_hours: 7
+tags:
+- deep-learning
+- transformers
+- generative-models
+- reinforcement-learning
+accent: '#be185d'
+order: 4
+prerequisites:
+- machine-learning-foundations
+assumes:
+- gradient-descent
+- logistic-regression
+- bias-variance
+- eigenvalues-svd
+- expectation
+- variance-covariance
+- matrix-algebra
+- calculus
+- python-basics
+- ml-vocabulary
+revisits:
+- validation-and-leakage
+sources:
+- title: Understanding Deep Learning
+  author: Simon J. D. Prince
+  url: https://udlbook.github.io/udlbook/
+  kind: textbook
+  note: Scope of the training, transformer and diffusion material.
+- title: Dive into Deep Learning
+  author: Aston Zhang, Zachary C. Lipton, Mu Li & Alexander J. Smola
+  url: https://d2l.ai
+  kind: textbook
+  note: Scope of the from-scratch exercises.
+- title: Attention Is All You Need
+  author: Ashish Vaswani et al.
+  url: https://arxiv.org/abs/1706.03762
+  kind: paper
+  note: Scaled dot-product attention.
+- title: Denoising Diffusion Probabilistic Models
+  author: Jonathan Ho, Ajay Jain & Pieter Abbeel
+  url: https://arxiv.org/abs/2006.11239
+  kind: paper
+  note: The forward process and noise-prediction loss.
+- title: 'Reinforcement Learning: An Introduction'
+  author: Richard S. Sutton & Andrew G. Barto
+  url: http://incompleteideas.net/book/the-book-2nd.html
+  kind: textbook
+  note: Scope of the reinforcement learning lesson.

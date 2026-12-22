@@ -1,0 +1,46 @@
+title: 'Check: estimation and testing'
+description: Six questions.
+order: 1
+duration_minutes: 12
+pass_mark: 70
+shuffle: true
+questions:
+- type: numeric
+  prompt: A coin lands heads 60 times in 100 flips. What is the z-score against a fair coin?
+  answer: 2
+  tolerance: 0.01
+  display_answer: '2'
+  explanation: $(60-50)/\sqrt{25}=2$.
+- type: numeric
+  prompt: An estimator has bias 3 and standard deviation 4. What is its mean squared error?
+  answer: 25
+  display_answer: '25'
+  explanation: $3^2+4^2=25$.
+- type: mcq
+  prompt: A 95% interval for a mean difference is (0.1, 0.9). Which statement is right?
+  options:
+  - p < 0.05 for the null of no difference
+  - There is a 95% chance that the next observation lies in it
+  - The effect is important
+  - p > 0.05 for the null of no difference
+  answer: 0
+  explanation: The interval excludes 0, which corresponds to a two-sided p-value under 5%. Importance is a separate question.
+- type: numeric
+  prompt: You have 1,000 hypotheses, all false, tested at 1%. How many do you expect to pass?
+  answer: 10
+  display_answer: '10'
+  explanation: $1000\times0.01$.
+- type: numeric
+  prompt: Standard error is 0.6 with 100 samples. How many samples are needed for 0.2?
+  answer: 900
+  display_answer: '900'
+  explanation: Three times smaller needs nine times the data.
+- type: mcq
+  prompt: You observe 0 failures in 300 trials. Which is a reasonable 95% upper limit for the failure rate?
+  options:
+  - '0'
+  - 0.33%
+  - 1%
+  - 5%
+  answer: 2
+  explanation: $(1-p)^{300}=0.05$ gives $p\approx3/300$. This is the rule of three.

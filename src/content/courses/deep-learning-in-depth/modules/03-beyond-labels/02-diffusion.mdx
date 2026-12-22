@@ -1,0 +1,68 @@
+---
+title: Learn to remove noise
+order: 2
+minutes: 16
+summary: The forward process, the simple loss and guidance, next to VAEs and GANs.
+objectives:
+- Derive the closed form of the forward process
+- Compare VAEs, GANs and diffusion
+teaches:
+- diffusion-models
+---
+
+You add a little Gaussian noise to an image 1,000 times, shrinking the image slightly each time.
+
+<Quiz
+  question={"To get the image at step 500, how many random draws do you need?"}
+  options={["500 per pixel", "1 per pixel", "0", "1,000 per pixel"]}
+  answer={1}
+  explanation={"A sum of independent Gaussians is Gaussian, so 500 small additions equal one larger one. This makes training practical."}
+/>
+
+## Jump to any noise level
+
+Each step is $x_t=\sqrt{1-\beta_t}\,x_{t-1}+\sqrt{\beta_t}\,\epsilon_t$. The shrinking factor keeps the total variance at 1. With $\bar\alpha_t=\prod_{s\le t}(1-\beta_s)$, the steps combine into
+
+$$
+x_t=\sqrt{\bar\alpha_t}\,x_0+\sqrt{1-\bar\alpha_t}\,\epsilon,\qquad\epsilon\sim\mathcal N(0,I).
+$$
+
+At $\bar\alpha_t=0.25$ the image is scaled by 0.5 and the noise by 0.87.
+
+## Training is regression on the noise
+
+Pick an image, a random step and a noise sample. Ask the network for the noise and minimise
+
+$$
+\mathbb{E}\,\lVert\epsilon-\epsilon_\theta(x_t,t)\rVert^2 .
+$$
+
+The best possible prediction is the average noise consistent with $x_t$, and up to a scale it is the gradient of the log-density of noisy images, the **score**. Sampling starts from pure noise and repeatedly takes a small step towards higher density.
+
+<Quiz
+  question={"Why not predict the clean image from pure noise in one step?"}
+  options={["The network is too small", "Squared error would return the average of all plausible images, a blur", "It would be too slow", "Noise cannot be an input"]}
+  answer={1}
+  explanation={"Pure noise is consistent with every image. Many small steps let early choices narrow the possibilities so that later averages are sharp."}
+/>
+
+## Guidance trades diversity for fidelity
+
+Train with the text prompt dropped some of the time, giving both a conditional and an unconditional prediction. At sampling use $\epsilon_u+w(\epsilon_c-\epsilon_u)$. With $w>1$ you move further in the direction that the prompt suggests: closer matches, fewer distinct outputs, and oversaturation if $w$ is large. **Latent diffusion** runs all this in the compressed space of an autoencoder, which cuts the cost by a large factor.
+
+## The alternatives
+
+| | Training | Samples | Weakness |
+| --- | --- | --- | --- |
+| VAE | stable, bound on likelihood | one pass | blurry with simple decoders |
+| GAN | adversarial, unstable | one pass, sharp | misses modes |
+| Diffusion | stable regression | many passes | slow sampling |
+
+A VAE maximises $\mathbb{E}[\log p(x\mid z)]-\text{KL}(q(z\mid x)\,\|\,p(z))$: reconstruct well while keeping codes close to the prior.
+
+<Quiz
+  question={"A GAN trained on ten digits only ever produces 1s and 7s, all convincing. What is this?"}
+  options={["Overfitting", "Mode collapse", "Posterior collapse", "Vanishing gradients"]}
+  answer={1}
+  explanation={"The generator found outputs that fool the discriminator and has no direct penalty for leaving digits out. Diffusion's loss covers every training example, so it is less prone to this."}
+/>

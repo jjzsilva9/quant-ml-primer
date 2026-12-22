@@ -1,0 +1,35 @@
+title: Volatility without look-ahead
+difficulty: medium
+prompt: Write `ewma_vol(r, lam, init)`. Return an array where element `t` is the volatility forecast for day `t`, using returns before day `t` only. Element 0 is `init`.
+starter: |
+  import numpy as np
+
+  def ewma_vol(r, lam=0.94, init=0.01):
+      return np.full(len(r), init)
+
+  print(ewma_vol(np.array([-0.04, 0.0])))
+solution: |
+  import numpy as np
+
+  def ewma_vol(r, lam=0.94, init=0.01):
+      out = np.empty(len(r))
+      var = init ** 2
+      for t in range(len(r)):
+          out[t] = var ** 0.5
+          var = lam * var + (1 - lam) * r[t] ** 2
+      return out
+tests:
+- name: the lesson example
+  code: |
+    import numpy as np
+    got = ewma_vol(np.array([-0.04, 0.0]), 0.94, 0.01)
+    assert abs(got[0] - 0.01) < 1e-12, "day 0 must equal init"
+    assert abs(got[1] - 0.0137840) < 1e-6, f"expected 0.01378 on day 1, got {got[1]}"
+- name: no look-ahead
+  code: |
+    import numpy as np
+    a = np.random.default_rng(0).normal(0, 0.01, 50); b = a.copy(); b[30] = 0.5
+    assert np.allclose(ewma_vol(a)[:31], ewma_vol(b)[:31]), "day 30's forecast must not use day 30's return"
+    assert ewma_vol(b)[31] > ewma_vol(a)[31]
+hints:
+- Record the forecast first, then update the variance with that day's return.

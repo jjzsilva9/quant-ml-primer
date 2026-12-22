@@ -1,0 +1,37 @@
+title: Benjamini-Hochberg
+difficulty: medium
+prompt: |-
+  Write `bh(pvalues, q)`: return a list of booleans in the original order, `True` where the test is accepted at false discovery rate `q`.
+
+  `bh([0.003, 0.2, 0.029, 0.012, 0.61], 0.05)` returns `[True, False, True, True, False]`.
+starter: |
+  def bh(pvalues, q):
+      return [p <= q for p in pvalues]
+
+  print(bh([0.003, 0.2, 0.029, 0.012, 0.61], 0.05))
+solution: |
+  def bh(pvalues, q):
+      m = len(pvalues)
+      order = sorted(range(m), key=lambda i: pvalues[i])
+      k = 0
+      for rank, i in enumerate(order, start=1):
+          if pvalues[i] <= q * rank / m:
+              k = rank
+      accepted = set(order[:k])
+      return [i in accepted for i in range(m)]
+tests:
+- name: example
+  code: |
+    got = bh([0.003, 0.2, 0.029, 0.012, 0.61], 0.05)
+    assert got == [True, False, True, True, False], f"got {got}"
+- name: a later pass rescues earlier failures
+  code: |
+    got = bh([0.030, 0.035, 0.036, 0.04], 0.05)
+    assert got == [True] * 4, "accept everything up to the LARGEST rank that passes"
+- name: nothing passes
+  hidden: true
+  code: |
+    assert bh([0.04, 0.5, 0.9], 0.05) == [False] * 3
+hints:
+- Sort the p-values but remember where each came from.
+- Find the largest rank $k$ whose p-value is at most $qk/m$. Do not stop at the first failure.

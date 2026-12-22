@@ -1,0 +1,19 @@
+title: Coding Under Time Pressure
+subtitle: Seven patterns, with an exercise for each
+description: Short lessons and longer exercises. Each pattern starts from the clue in the problem that should make you think of it.
+level: intermediate
+estimated_hours: 5
+tags:
+- python
+- algorithms
+- numpy
+accent: '#475569'
+order: 9
+assumes:
+- python-basics
+sources:
+- title: Dive into Deep Learning
+  author: Aston Zhang, Zachary C. Lipton, Mu Li & Alexander J. Smola
+  url: https://d2l.ai
+  kind: textbook
+  note: Background for the array programming exercises.

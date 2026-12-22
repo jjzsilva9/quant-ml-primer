@@ -1,0 +1,52 @@
+title: 'Check: detection'
+description: Six questions.
+order: 1
+duration_minutes: 12
+pass_mark: 70
+shuffle: true
+questions:
+- type: numeric
+  prompt: Boxes (0,0,4,4) and (2,2,6,6). What is their IoU?
+  answer: 0.1428571
+  tolerance: 0.003
+  display_answer: 1/7
+  explanation: Overlap 4, union $16+16-4=28$.
+- type: numeric
+  prompt: 'Ranked predictions: correct, correct, wrong, correct, with 4 objects. What is the average precision without interpolation?'
+  answer: 0.6875
+  tolerance: 0.005
+  display_answer: '0.6875'
+  explanation: $\frac14(1+1+\frac34+0)$.
+- type: numeric
+  prompt: Focal loss with $\gamma=2$ and $p_t=0.9$. By what factor is cross-entropy multiplied?
+  answer: 0.01
+  tolerance: 0.0005
+  display_answer: '0.01'
+  explanation: $(1-0.9)^2$.
+- type: mcq
+  prompt: Two detections match the same object above the threshold. How are they counted?
+  options:
+  - Two correct
+  - One correct, one false positive
+  - Both wrong
+  - One is ignored
+  answer: 1
+  explanation: Each object can be matched once.
+- type: mcq
+  prompt: Frames from the same videos are in training and test sets. What do you expect?
+  options:
+  - Pessimistic scores
+  - Optimistic scores
+  - No effect
+  - Slower training
+  answer: 1
+  explanation: Near-duplicate frames leak.
+- type: mcq
+  prompt: A detector does well on large objects and badly on small ones. Which change is least useful?
+  options:
+  - Higher resolution
+  - A finer feature level
+  - Tiling
+  - A larger NMS threshold
+  answer: 3
+  explanation: The first three give small objects more pixels or cells.

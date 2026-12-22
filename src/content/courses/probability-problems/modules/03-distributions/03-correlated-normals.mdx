@@ -1,0 +1,69 @@
+---
+title: Correlated normals
+order: 3
+minutes: 16
+summary: Build correlated variables from independent ones, then condition.
+objectives:
+- Construct two normals with a chosen correlation
+- Find a conditional mean and a sign probability
+teaches:
+- bivariate-normal
+---
+
+$X$ and $Y$ are standard normals with correlation 0.5. You learn that $X=2$.
+
+<Quiz
+  question={"What is your best guess for $Y$?"}
+  options={["0", "0.5", "1", "2"]}
+  answer={2}
+  explanation={"$\\mathbb{E}[Y\\mid X=2]=\\rho\\cdot2=1$. The prediction is pulled towards the mean by the factor $\\rho$. Guessing 2 assumes a perfect link."}
+/>
+
+## Build Y from X plus something new
+
+Take $Z$ independent of $X$ and standard normal, and set
+
+$$
+Y=\rho X+\sqrt{1-\rho^2}\,Z .
+$$
+
+$Y$ has variance $\rho^2+(1-\rho^2)=1$ and covariance $\rho$ with $X$. Given $X=x$ the only randomness left is $Z$, so $Y\mid X=x$ is normal with mean $\rho x$ and variance $1-\rho^2$. In the opening problem the mean is 1 and the standard deviation is $\sqrt{0.75}=0.87$.
+
+The construction makes $1-\rho^2$ the fraction of variance that $X$ leaves unexplained. A correlation of 0.1 explains 1% of the variance.
+
+<Quiz
+  question={"Test scores in two sittings correlate at 0.6. Someone scored 2 standard deviations above average the first time. What do you expect in the second sitting?"}
+  options={["2 above", "1.2 above", "Average", "0.8 below"]}
+  answer={1}
+  explanation={"The estimate is $0.6\\times2=1.2$. This regression to the mean needs no change in ability: an extreme first score is partly luck."}
+/>
+
+## The chance that both are positive
+
+Two independent standard normals put $1/4$ of their mass in each quadrant. With correlation $\rho$ the picture is a round cloud that has been stretched. Undoing the stretch turns the quadrant into a wedge with angle $\frac\pi2+\arcsin\rho$, and a round cloud puts mass in proportion to angle:
+
+$$
+P(X>0,Y>0)=\frac14+\frac{\arcsin\rho}{2\pi}.
+$$
+
+For $\rho=0.5$, $\arcsin\rho=\pi/6$ and the probability is $1/3$. Limiting cases agree: $\rho=1$ gives $1/2$ and $\rho=-1$ gives 0.
+
+<Quiz
+  question={"$X$ and $Y$ have correlation 0.5. Given that $X>0$, how likely is $Y>0$?"}
+  options={["1/2", "7/12", "2/3", "3/4"]}
+  answer={2}
+  explanation={"$(1/3)/(1/2)=2/3$. The answer 3/4 comes from reading a correlation of 0.5 as a 50% improvement on a coin flip."}
+/>
+
+## Three correlations have to be compatible
+
+If $\operatorname{corr}(A,B)=\operatorname{corr}(B,C)=0.8$, how low can $\operatorname{corr}(A,C)$ go? Treat correlations as cosines of angles. Each angle is $\arccos0.8=36.9°$, so $A$ and $C$ are at most $73.7°$ apart: the correlation is at least $\cos73.7°=0.28$.
+
+<Quiz
+  question={"With $\\operatorname{corr}(A,B)=\\operatorname{corr}(B,C)=\\rho$, what is the smallest $\\rho$ that guarantees that $A$ and $C$ are not negatively correlated?"}
+  options={["0", "0.5", "0.707", "0.866"]}
+  answer={2}
+  explanation={"The angles must add to at most $90°$, so each is at most $45°$ and $\\rho\\ge\\cos45°=0.707$. Positive correlation does not pass along a chain unless it is strong."}
+/>
+
+<Exercise id="pp-conditional-normal" />

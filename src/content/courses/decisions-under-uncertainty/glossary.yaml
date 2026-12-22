@@ -1,0 +1,43 @@
+terms:
+- term: Bid and ask
+  definition: The price at which a dealer buys, and the higher price at which they sell.
+  see_also:
+  - Spread
+- term: Spread
+  definition: The difference between ask and bid.
+  see_also:
+  - Bid and ask
+- term: Kelly criterion
+  definition: 'The stake that maximises long-run growth: edge divided by odds.'
+- term: Adverse selection
+  definition: Trades being more likely to happen when they are bad for you.
+- term: Winner's curse
+  definition: The tendency of an auction winner to have overestimated the value.
+  see_also:
+  - Adverse selection
+- term: Call
+  definition: The right to buy at a fixed price.
+  see_also:
+  - Put
+  - Strike
+- term: Put
+  definition: The right to sell at a fixed price.
+  see_also:
+  - Call
+  - Strike
+- term: Strike
+  definition: The fixed price in an option contract.
+- term: Risk-neutral probability
+  definition: The probability that makes the share price a fair bet; used for pricing, not forecasting.
+- term: Delta
+  definition: The change in an option's value per unit move in the share; also the hedge size.
+  see_also:
+  - Gamma
+- term: Gamma
+  definition: The change in delta per unit move in the share.
+  see_also:
+  - Delta
+- term: Theta
+  definition: The change in an option's value as time passes.
+- term: Vega
+  definition: The change in an option's value per unit change in volatility.

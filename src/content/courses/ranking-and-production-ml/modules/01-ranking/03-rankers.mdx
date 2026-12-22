@@ -1,0 +1,58 @@
+---
+title: Train the ranker
+order: 3
+minutes: 16
+summary: Pairs, probabilities and combining several goals.
+objectives:
+- Compare pointwise and pairwise objectives
+- Combine several predicted outcomes into a score
+teaches:
+- learning-to-rank
+---
+
+A model predicts click probability. Item X gets 0.08 and Y gets 0.06. X is a misleading thumbnail that people close within 2 seconds.
+
+<Quiz
+  question={"What is wrong with ranking by predicted clicks?"}
+  options={["The model is inaccurate", "Clicks are the wrong target", "The probabilities are too low", "Nothing"]}
+  answer={1}
+  explanation={"The model may be right about clicks. The choice of target is a product decision that no loss function repairs."}
+/>
+
+## Three kinds of objective
+
+**Pointwise** training predicts each item's outcome separately, for example with cross-entropy on clicks. It gives probabilities you can combine.
+
+**Pairwise** training looks at two items from the same list and pushes the better one higher, with loss $\ln(1+e^{-(s_i-s_j)})$. It ignores the absolute level, so scores are not probabilities.
+
+**Listwise** methods weight each pair by how much swapping it would change NDCG, so mistakes near the top count more. LambdaMART does this with boosted trees.
+
+<Quiz
+  question={"You need $P(\\text{click})$ to compute the expected revenue of an advert. Which objective suits?"}
+  options={["Pairwise", "Pointwise, with a calibration check", "Listwise", "Any"]}
+  answer={1}
+  explanation={"Revenue is bid times probability, so the level matters. A pairwise model can order perfectly and be wrong by a factor of ten."}
+/>
+
+## Several goals
+
+Predict several outcomes, often with one shared network and a head for each, then combine them:
+
+$$
+\text{score}=w_1P(\text{watch})+w_2P(\text{share})+w_3P(\text{reply})-w_4P(\text{hide}).
+$$
+
+The weights express how much each outcome is worth, and are tuned by online experiments against long-term measures such as retention. Rare outcomes, like hides, carry a lot of information per event and need more data to predict.
+
+<Quiz
+  question={"You add a prediction for \"report\" (0.01% of views) to the shared network. Its loss is tiny next to the others. What may happen?"}
+  options={["It dominates", "The shared layers ignore it", "Clicks become negative", "Nothing"]}
+  answer={1}
+  explanation={"Its gradient is swamped. Reweight the losses, or sample more positives and correct the calibration afterwards."}
+/>
+
+## Model choice
+
+Boosted trees are strong on dense numeric features and quick to serve. Neural rankers handle high-cardinality ids through embeddings and learn from sequences of past actions. A common path is to start with trees, and change when ids and sequences carry most of the signal.
+
+<Exercise id="rp-pairwise" />

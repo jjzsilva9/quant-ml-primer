@@ -1,0 +1,58 @@
+title: 'Check: regression'
+description: Seven questions, one on earlier material.
+order: 2
+duration_minutes: 12
+pass_mark: 70
+shuffle: true
+questions:
+- type: numeric
+  prompt: x and y have correlation 0.4, with standard deviations 2 and 10. What is the slope of y on x?
+  answer: 2
+  tolerance: 0.01
+  display_answer: '2'
+  explanation: $0.4\times10/2=2$.
+- type: numeric
+  prompt: Two features have correlation 0.8. By what factor is the variance of each coefficient inflated?
+  answer: 2.7777778
+  tolerance: 0.03
+  display_answer: '2.78'
+  explanation: $1/(1-\rho^2)$.
+- type: mcq
+  prompt: The OLS coefficient is 2 with orthonormal features and $\lambda=1$ under $\|y-X\beta\|^2+\lambda\|\beta\|_1$. What does lasso give?
+  options:
+  - '0'
+  - '1'
+  - '1.5'
+  - '2'
+  answer: 2
+  explanation: Subtract $\lambda/2$.
+- type: mcq
+  prompt: Which changes the OLS slope estimate systematically?
+  options:
+  - Noise in y
+  - Noise in x
+  - Unequal error variance
+  - Autocorrelated errors with exogenous x
+  answer: 1
+  explanation: Noise in the feature shrinks the slope. The others affect the standard errors.
+- type: numeric
+  prompt: A true feature has variance 3 and measurement noise has variance 1. The true slope is 2. What slope do you expect to estimate?
+  answer: 1.5
+  tolerance: 0.01
+  display_answer: '1.5'
+  explanation: $2\times3/4$.
+- type: mcq
+  prompt: You have 50 rows and 200 features. Which statement about OLS is true?
+  options:
+  - It is the best unbiased choice
+  - There are infinitely many perfect fits
+  - It gives sparse solutions
+  - It cannot fit the training data
+  answer: 1
+  explanation: $X^\top X$ is singular, so many coefficient vectors reach zero training error. Ridge or lasso picks one.
+- type: numeric
+  prompt: X and Y are standard normal with correlation 0.8. What is the standard deviation of Y given X?
+  answer: 0.6
+  tolerance: 0.005
+  display_answer: '0.6'
+  explanation: $\sqrt{1-0.64}$.

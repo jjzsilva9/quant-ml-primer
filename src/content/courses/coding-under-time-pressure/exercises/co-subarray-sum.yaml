@@ -1,0 +1,37 @@
+title: Count stretches with a given sum
+difficulty: medium
+prompt: |-
+  Write `count_sum(values, k)`: the number of contiguous non-empty stretches of `values` that add up to `k`. Values may be negative. It must handle 200,000 values.
+
+  `count_sum([1, 2, 3, -3, 3], 3)` returns `5`.
+starter: |
+  def count_sum(values, k):
+      return 0
+
+  print(count_sum([1, 2, 3, -3, 3], 3))
+solution: |
+  def count_sum(values, k):
+      seen = {0: 1}
+      total = count = 0
+      for v in values:
+          total += v
+          count += seen.get(total - k, 0)
+          seen[total] = seen.get(total, 0) + 1
+      return count
+tests:
+- name: small example against brute force
+  code: |
+    v = [1, 2, 3, -3, 3]
+    want = sum(sum(v[i:j]) == 3 for i in range(5) for j in range(i + 1, 6))
+    got = count_sum(v, 3)
+    assert got == want, f"expected {want}, got {got}"
+- name: k of zero does not count empty stretches
+  code: |
+    assert count_sum([1, 2], 0) == 0 and count_sum([0, 0], 0) == 3
+- name: large input
+  hidden: true
+  code: |
+    assert count_sum([1] * 200000, 1000) == 199001
+hints:
+- Keep a running total and a dictionary of how often each total has appeared.
+- Look up `total - k` before recording the current total.

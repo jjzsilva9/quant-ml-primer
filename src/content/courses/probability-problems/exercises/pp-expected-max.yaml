@@ -1,0 +1,33 @@
+title: Expected maximum of several dice
+difficulty: medium
+prompt: |-
+  Write `expected_max(n, sides)`: the exact expected highest value when rolling `n` fair dice with faces `1..sides`.
+
+  `expected_max(1, 6)` returns `3.5` and `expected_max(2, 6)` returns `4.4722`.
+starter: |
+  def expected_max(n, sides):
+      pass
+
+  print(expected_max(2, 6))
+solution: |
+  def expected_max(n, sides):
+      total = 0.0
+      for m in range(1, sides + 1):
+          p = (m / sides) ** n - ((m - 1) / sides) ** n
+          total += m * p
+      return total
+tests:
+- name: one die
+  code: |
+    got = expected_max(1, 6)
+    assert got is not None and abs(got - 3.5) < 1e-9, f"expected 3.5, got {got}"
+- name: two dice
+  code: |
+    assert abs(expected_max(2, 6) - 161 / 36) < 1e-9
+- name: many dice approach the top face
+  hidden: true
+  code: |
+    assert expected_max(200, 6) > 5.999
+hints:
+- First find $P(\max \le m)$.
+- '"$P(\max = m) = P(\max \le m) - P(\max \le m-1)$."'

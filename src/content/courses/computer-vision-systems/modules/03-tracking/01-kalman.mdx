@@ -1,0 +1,62 @@
+---
+title: Trust the model or the measurement?
+order: 1
+minutes: 16
+summary: A Kalman filter as a weighted average you can compute by hand.
+objectives:
+- Perform a one-dimensional Kalman update
+- Tune process and measurement noise
+teaches:
+- state-estimation
+---
+
+You predict that an item is at 10 cm, with variance 4. The detector says 15 cm, with variance 1.
+
+<Quiz
+  question={"What is your best estimate?"}
+  options={["12.5", "14", "15", "11"]}
+  answer={1}
+  explanation={"Weight each by its precision (one over variance): $\\frac{10/4+15/1}{1/4+1}=14$. The detector is four times as precise, so it gets four fifths of the weight."}
+/>
+
+## Update: a weighted average
+
+Written as a correction to the prediction,
+
+$$
+K=\frac{P}{P+R},\qquad x\leftarrow x+K(z-x),\qquad P\leftarrow(1-K)P .
+$$
+
+$P$ is the prediction variance, $R$ the measurement variance, $z$ the measurement, and $K$ the **Kalman gain**. Here $K=4/5$, $x=14$ and the new variance is $0.8$, lower than either source.
+
+<Recall course="probability-problems" concept="bivariate-normal">
+This is conditioning one normal variable on another. The Kalman filter repeats it for every frame.
+</Recall>
+
+<Quiz
+  question={"The detector's variance goes to infinity, as when the object is hidden. What does the update do?"}
+  options={["Resets to zero", "Leaves the prediction unchanged", "Uses the measurement", "Fails"]}
+  answer={1}
+  explanation={"$K\\to0$. In practice you skip the update and only predict, so the variance grows until the object reappears."}
+/>
+
+## Predict: move and grow less certain
+
+Between frames, the state moves by a model. For position and velocity,
+
+$$
+x\leftarrow Fx,\quad P\leftarrow FPF^\top+Q,\qquad F=\begin{pmatrix}1&\Delta t\\0&1\end{pmatrix}.
+$$
+
+$Q$ is the **process noise**: how much reality departs from constant velocity. Velocity is never measured. It is inferred, because $FPF^\top$ creates a covariance between position and velocity, and a position error then corrects both.
+
+<Quiz
+  question={"The filter lags behind objects that accelerate. What should you change?"}
+  options={["Raise $R$", "Raise $Q$", "Lower $Q$", "Lower the frame rate"]}
+  answer={1}
+  explanation={"A larger $Q$ admits that the motion model may be wrong, so the filter leans more on measurements. The price is a noisier track."}
+/>
+
+Only the ratio of $Q$ to $R$ matters for the estimates. Estimate $R$ from detections of a stationary object, then tune $Q$.
+
+<Exercise id="cv-kalman" />

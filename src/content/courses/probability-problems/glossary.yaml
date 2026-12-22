@@ -1,0 +1,27 @@
+terms:
+- term: Indicator variable
+  definition: A variable equal to 1 when an event happens and 0 otherwise. Its mean is the event's probability.
+  see_also:
+  - Linearity of expectation
+- term: Linearity of expectation
+  definition: $\mathbb{E}[X+Y]=\mathbb{E}[X]+\mathbb{E}[Y]$, with or without independence.
+  see_also:
+  - Indicator variable
+- term: Likelihood ratio
+  definition: How many times more probable the evidence is under one hypothesis than another.
+- term: Tower rule
+  definition: '$\mathbb{E}[X]=\mathbb{E}[\mathbb{E}[X\mid Y]]$: average within cases, then across them.'
+- term: Martingale
+  definition: A process whose expected next value, given the past, is its current value.
+  see_also:
+  - Optional stopping
+- term: Optional stopping
+  definition: Under suitable conditions, a martingale has the same mean at a stopping time as at the start.
+  see_also:
+  - Martingale
+- term: Memoryless
+  definition: The remaining wait has the same distribution however long you have already waited.
+- term: Order statistic
+  definition: The $k$-th smallest value in a sample.
+- term: Central limit theorem
+  definition: Standardised sums of many independent finite-variance variables are approximately normal.

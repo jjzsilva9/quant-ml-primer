@@ -1,0 +1,36 @@
+title: Update over several hypotheses
+difficulty: medium
+prompt: |-
+  Write `posterior(prior, likelihoods)`. `prior` is a list with one probability per hypothesis. `likelihoods` is a list of observations; each observation is a list with the probability of that observation under each hypothesis. Observations are independent given the hypothesis.
+
+  Return a list of posterior probabilities. `posterior([0.5, 0.5], [[0.6, 0.3]])` returns `[0.667, 0.333]` (to three decimals).
+starter: |
+  def posterior(prior, likelihoods):
+      return prior
+
+  print(posterior([0.5, 0.5], [[0.6, 0.3]]))
+solution: |
+  def posterior(prior, likelihoods):
+      weights = list(prior)
+      for obs in likelihoods:
+          weights = [w * p for w, p in zip(weights, obs)]
+          total = sum(weights)
+          weights = [w / total for w in weights]
+      return weights
+tests:
+- name: one observation
+  code: |
+    got = posterior([0.5, 0.5], [[0.6, 0.3]])
+    assert abs(got[0] - 2/3) < 1e-9, f"expected 0.667 first, got {got}"
+- name: ten heads from a thousand coins
+  code: |
+    got = posterior([0.001, 0.999], [[1, 0.5]] * 10)
+    assert abs(got[0] - 0.506179) < 1e-5, f"expected 0.506, got {got[0]}"
+- name: long sequences do not underflow
+  hidden: true
+  code: |
+    got = posterior([0.5, 0.5], [[0.01, 0.01]] * 400)
+    assert abs(got[0] - 0.5) < 1e-9
+hints:
+- Multiply the prior by the likelihood for each hypothesis, then divide by the total.
+- Normalise after every observation so that the weights never become too small to store.

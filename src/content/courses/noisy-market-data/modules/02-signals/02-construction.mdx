@@ -1,0 +1,73 @@
+---
+title: Build and combine signals
+order: 2
+minutes: 15
+summary: Compare stocks with each other, remove what you don't want to bet on, and average.
+objectives:
+- Neutralise a signal against known factors
+- Combine correlated forecasts sensibly
+teaches:
+- signal-construction
+---
+
+Your signal buys stocks that rose over the past month. After a month in which oil surged, it holds almost only energy companies.
+
+<Quiz
+  question={"What are you mostly betting on?"}
+  options={["Individual stock momentum", "The oil price", "Market direction", "Volatility"]}
+  answer={1}
+  explanation={"The stocks share one driver, so many positions act as a single bet. Breadth collapsed while the number of holdings stayed the same."}
+/>
+
+## Compare within the cross-section
+
+Each day, replace raw values with ranks or z-scores across stocks. This removes the market-wide level, makes days comparable, and limits outliers. Going long the top and short the bottom in equal amounts gives a portfolio with little exposure to the market.
+
+## Remove known exposures
+
+To strip out sectors, subtract the sector average from each value. In general, regress the signal on factor exposures $B$ and keep the residual:
+
+$$
+s_\perp=s-B(B^\top B)^{-1}B^\top s .
+$$
+
+<Recall course="statistical-inference" concept="ols-regression">
+OLS residuals are orthogonal to the regressors, so $B^\top s_\perp=0$: the neutral signal has no exposure to any column of $B$.
+</Recall>
+
+<Quiz
+  question={"With a column of ones in $B$, neutralising also guarantees that..."}
+  options={["the signal is normal", "positions add to zero", "the IC rises", "turnover falls"]}
+  answer={1}
+  explanation={"Orthogonality to the ones vector means that the entries sum to zero. The IC may fall if the removed part was predictive."}
+/>
+
+## Combining forecasts
+
+Take $k$ standardised signals, each with IC $c$ and pairwise correlation $\rho$. The equal-weighted average has IC
+
+$$
+c\,\sqrt{\frac{k}{1+(k-1)\rho}} .
+$$
+
+Four independent signals double the IC. Four with $\rho=0.7$ raise it by 14%. A weak signal that is different from the rest can be worth more than a strong one that is similar.
+
+<Quiz
+  question={"You hold a signal with IC 0.03. Which addition helps most in an equal-weighted pair?"}
+  options={["IC 0.03, correlation 0.9", "IC 0.03, correlation 0", "IC 0.01, correlation 0", "IC 0.035, correlation 0.95"]}
+  answer={1}
+  explanation={"The pair's IC is $(c_1+c_2)/\\sqrt{2+2\\rho}$. That gives 0.042 for the uncorrelated 0.03, 0.031 for the first, 0.028 for the third and 0.033 for the last."}
+/>
+
+Fitted weights are tempting. With noisy, correlated signals they overfit, so equal weights or strongly regularised ones are hard to beat.
+
+<Recall course="machine-learning-foundations" concept="gradient-boosting">
+Boosted trees can find interactions between signals. With so little signal, keep them shallow, with large leaves and a small learning rate, and compare them with a ridge baseline.
+</Recall>
+
+<Quiz
+  question={"A boosted model beats ridge in-sample by a wide margin and out-of-sample by nothing. What does it suggest?"}
+  options={["Nonlinear structure is there and needs a bigger model", "The extra flexibility fitted noise", "Ridge is broken", "The target is leaked"]}
+  answer={1}
+  explanation={"If nonlinear structure were real, part of the gain would appear out of sample."}
+/>

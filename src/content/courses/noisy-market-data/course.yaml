@@ -1,0 +1,44 @@
+title: Modelling Noisy Market Data
+subtitle: Returns, signals and backtests that survive contact with reality
+description: 'Market prediction has a tiny signal, changing behaviour and a strong temptation to fool yourself. No finance background is assumed: each idea is introduced from data. This is a modelling course and contains no investment advice.'
+level: intermediate
+estimated_hours: 7
+tags:
+- time-series
+- markets
+- backtesting
+accent: '#b45309'
+order: 5
+prerequisites:
+- machine-learning-foundations
+assumes:
+- estimators
+- confidence-intervals
+- multiple-testing
+- ols-regression
+- regression-diagnostics
+- regularised-regression
+- validation-and-leakage
+- bias-variance
+- eigenvalues-svd
+- variance-covariance
+- normal-and-clt
+- python-basics
+revisits:
+- gradient-boosting
+sources:
+- title: 'Forecasting: Principles and Practice'
+  author: Rob J. Hyndman & George Athanasopoulos
+  url: https://otexts.com/fpp3/
+  kind: textbook
+  note: Scope of stationarity and time-ordered validation.
+- title: Topics in Mathematics with Applications in Finance (18.S096)
+  author: MIT OpenCourseWare
+  url: https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/
+  kind: course
+  note: Scope of volatility and portfolio material.
+- title: '... and the Cross-Section of Expected Returns'
+  author: Campbell R. Harvey, Yan Liu & Heqing Zhu
+  url: https://www.nber.org/papers/w20592
+  kind: paper
+  note: Multiple testing in searches for return predictors.

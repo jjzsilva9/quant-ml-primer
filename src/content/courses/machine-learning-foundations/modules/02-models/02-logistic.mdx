@@ -1,0 +1,54 @@
+---
+title: Logistic regression from scratch
+order: 2
+minutes: 15
+summary: Log-odds, cross-entropy and a gradient you can derive in a minute.
+objectives:
+- Interpret coefficients as log-odds
+- Derive the gradient of cross-entropy
+teaches:
+- logistic-regression
+---
+
+A model gives a transaction a 20% chance of being fraud. One binary feature has coefficient $\ln4\approx1.39$, and it turns on.
+
+<Quiz
+  question={"What is the new probability?"}
+  options={["24%", "50%", "80%", "34%"]}
+  answer={1}
+  explanation={"Coefficients act on odds. $20\\%$ is odds of $1:4$; multiplying by 4 gives $1:1$. The 80% comes from multiplying the probability itself."}
+/>
+
+## Linear in the log-odds
+
+The model sets $\ln\frac{p}{1-p}=w^\top x+b$, equivalently $p=\sigma(z)=\frac1{1+e^{-z}}$ with $z=w^\top x+b$. Each unit of $x_j$ multiplies the odds by $e^{w_j}$. The decision boundary $p=0.5$ is where $z=0$, a flat surface.
+
+## The loss is a negative log-likelihood
+
+For labels $y\in\{0,1\}$ the probability of one label is $p^y(1-p)^{1-y}$. Its negative log is the **cross-entropy**:
+
+$$
+\ell=-\,y\ln p-(1-y)\ln(1-p).
+$$
+
+Using $\sigma'(z)=p(1-p)$, the chain rule collapses to $\frac{\partial\ell}{\partial z}=p-y$. So the gradient for the weights is $(p-y)x$: prediction error times input, the same form as linear regression. With squared error instead, the gradient has an extra factor $p(1-p)$, which is almost zero when the model is confidently wrong.
+
+<Quiz
+  question={"The true label is 1 and the model says $p=0.01$. What is the size of $\\partial\\ell/\\partial z$ under cross-entropy?"}
+  options={["0.01", "0.0099", "0.99", "4.6"]}
+  answer={2}
+  explanation={"$|p-y|=0.99$, a strong push. 4.6 is the loss itself, $-\\ln0.01$. Squared error would shrink the push to about 0.01."}
+/>
+
+## Perfect separation is a problem
+
+If a flat surface separates the classes exactly, scaling $w$ up always raises the likelihood, so the weights grow without limit and the probabilities go to 0 and 1. An L2 penalty gives a finite answer.
+
+<Quiz
+  question={"You train on data where positives were oversampled from 1% to 50%. What happens to predicted probabilities on real traffic?"}
+  options={["They are fine", "They are too high", "They are too low", "They are random"]}
+  answer={1}
+  explanation={"The intercept learned odds of 1:1 in place of 1:99. Subtract $\\ln99$ from $z$ to correct it. The ranking of examples is unaffected."}
+/>
+
+<Exercise id="ml-logistic-grad" />

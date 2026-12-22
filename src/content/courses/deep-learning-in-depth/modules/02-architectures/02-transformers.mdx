@@ -1,0 +1,48 @@
+---
+title: Count the cost of a transformer
+order: 2
+minutes: 16
+summary: Blocks, positions, parameters, memory and the KV cache.
+objectives:
+- Estimate parameters and attention cost
+- Explain positional information and caching
+teaches:
+- transformers
+---
+
+You double the context length of a transformer from 4,000 to 8,000 tokens.
+
+<Quiz
+  question={"How do the attention computation and the feed-forward computation grow?"}
+  options={["Both double", "Attention quadruples, feed-forward doubles", "Both quadruple", "Attention doubles, feed-forward quadruples"]}
+  answer={1}
+  explanation={"Attention compares all pairs of tokens. The feed-forward part processes each token separately."}
+/>
+
+## What a block contains
+
+Each block has attention, which moves information between tokens, and a feed-forward network, which processes each token alone. Both sit on residual connections with normalisation.
+
+Let the width be $d$. The projections for queries, keys, values and output have $d^2$ parameters each, $4d^2$ in total. A feed-forward layer that expands to $4d$ and back has $8d^2$. So a block has about $12d^2$ parameters and two thirds are in the feed-forward part. With $d=768$ and 12 blocks that is 85 million, before embeddings.
+
+<Quiz
+  question={"How does the number of heads affect the parameter count at fixed $d$?"}
+  options={["Proportional to it", "Not at all, in the standard design", "Inversely", "Quadratically"]}
+  answer={1}
+  explanation={"Each of the $h$ heads works in $d/h$ dimensions, so the combined projections stay $d\\times d$."}
+/>
+
+## Order has to be added
+
+Attention without positions treats its input as a set: shuffle the tokens and the outputs shuffle in the same way. Adding a position vector to each token fixes this. **Rotary embeddings** instead rotate queries and keys by an angle proportional to position, so that their dot product depends on the distance between tokens.
+
+## Generating one token at a time
+
+Generating token $t$ needs the keys and values of all earlier tokens. They never change under a causal mask, so store them. This **KV cache** cuts the work per new token from reprocessing the whole sequence to a single query against stored keys. Its memory grows linearly with context: $2\times\text{layers}\times d\times\text{tokens}$ numbers. With 32 layers, $d=4096$, 8,000 tokens and 2 bytes each, that is about 4.2 GB per sequence. Sharing keys and values between groups of heads shrinks it.
+
+<Quiz
+  question={"Why can't a bidirectional encoder use a KV cache in the same way?"}
+  options={["It has no keys", "A new token changes the representations of earlier tokens", "It is too small", "It uses layer norm"]}
+  answer={1}
+  explanation={"Without a causal mask, earlier positions attend to the new token, so their keys and values change in every layer after the first."}
+/>

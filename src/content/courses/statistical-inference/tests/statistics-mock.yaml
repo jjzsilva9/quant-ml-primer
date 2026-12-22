@@ -1,0 +1,108 @@
+title: 'Mock test: statistics and regression'
+description: Fourteen mixed questions at two minutes each.
+order: 3
+duration_minutes: 28
+pass_mark: 65
+shuffle: true
+questions:
+- type: numeric
+  prompt: Baseline conversion is 20%. Using $16\sigma^2/\delta^2$, how many users per group are needed to detect a 2-point change?
+  answer: 6400
+  tolerance_pct: 2.0
+  display_answer: 6,400
+  explanation: $16\times0.16/0.0004$.
+- type: mcq
+  prompt: You run a test for 10 days, see p = 0.08, and extend by 5 days to reach significance. What is the problem?
+  options:
+  - None
+  - The false positive rate exceeds the nominal level
+  - Power falls
+  - The estimate becomes negative
+  answer: 1
+  explanation: Extending only when the result is close is peeking.
+- type: numeric
+  prompt: Pre-period data has correlation 0.6 with the outcome. By what percentage does CUPED cut the variance?
+  answer: 36
+  tolerance: 0.5
+  display_answer: '36'
+  explanation: $\rho^2=0.36$.
+- type: numeric
+  prompt: Ten forecasts have equal variance 1 and pairwise correlation 0.1. What is the variance of their average?
+  answer: 0.19
+  tolerance: 0.005
+  display_answer: '0.19'
+  explanation: $\frac1n+\frac{n-1}n\rho=0.1+0.09$.
+- type: mcq
+  prompt: Which prior makes the MAP estimate equal to lasso?
+  options:
+  - Uniform
+  - Normal
+  - Laplace
+  - Beta
+  answer: 2
+  explanation: The log density of a Laplace prior is linear in $|\beta|$.
+- type: numeric
+  prompt: 'Data: 2, 4, 9. What is the unbiased sample variance?'
+  answer: 13
+  tolerance: 0.01
+  display_answer: '13'
+  explanation: The mean is 5, squared deviations are 9, 1 and 16, and $26/2=13$.
+- type: mcq
+  prompt: Residuals from your regression grow with the fitted value. What is the first consequence?
+  options:
+  - Biased slope
+  - Unreliable usual standard errors
+  - $R^2$ is negative
+  - The matrix is singular
+  answer: 1
+  explanation: Unequal variance leaves OLS unbiased but invalidates the usual formula for its errors.
+- type: numeric
+  prompt: Waiting times are exponential. You observe 2, 3 and 7 minutes. What is the MLE of the rate per minute?
+  answer: 0.25
+  tolerance: 0.002
+  display_answer: 1/4
+  explanation: The MLE is one over the sample mean, $1/4$.
+- type: mcq
+  prompt: You regress y on x₁ and get slope 1. After adding x₂ the slope on x₁ becomes −1. Which explanation is plausible?
+  options:
+  - A bug, since slopes cannot change sign
+  - x₂ is correlated with x₁ and has a positive effect
+  - x₂ is independent of x₁
+  - Too many observations
+  answer: 1
+  explanation: Leaving x₂ out added $\gamma\delta=2$ to the slope. An independent x₂ would leave the slope unchanged on average.
+- type: numeric
+  prompt: A test has 50% power at a true effect. Out of 20 real effects of that size, how many do you expect to detect?
+  answer: 10
+  display_answer: '10'
+  explanation: Power is the detection probability.
+- type: mcq
+  prompt: Training rows outnumber features only slightly. Which is the most sensible way to choose the ridge penalty?
+  options:
+  - Largest training $R^2$
+  - Cross-validation
+  - Set it to 1
+  - Smallest coefficient p-values
+  answer: 1
+  explanation: Training fit always favours no penalty.
+- type: numeric
+  prompt: 5% of tested ideas work. Power is 60% and the significance threshold is 5%. What fraction of significant results are real?
+  answer: 0.3870968
+  tolerance: 0.01
+  display_answer: '0.387'
+  explanation: Odds $\frac5{95}\times12=0.632$, probability 0.387.
+- type: mcq
+  prompt: Two models are evaluated on the same 1,000 images. What is the best way to compare their accuracy?
+  options:
+  - Compare two separate confidence intervals
+  - Test the per-image differences
+  - Compare means only
+  - Use half of the images for each
+  answer: 1
+  explanation: Hard images are hard for both. Pairing removes this shared variation and gives a more sensitive test.
+- type: numeric
+  prompt: Rolling two dice, what is the probability that the larger is at most 3?
+  answer: 0.25
+  tolerance: 0.001
+  display_answer: 1/4
+  explanation: $(3/6)^2$.

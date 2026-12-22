@@ -1,0 +1,57 @@
+---
+title: Tests, power and many tries
+order: 3
+minutes: 16
+summary: What a p-value says, what it doesn't, and what happens after 100 tests.
+objectives:
+- Interpret p-values and power
+- Correct for multiple tests
+teaches:
+- hypothesis-tests
+- multiple-testing
+---
+
+A team tests 200 signals. In truth 10 are real. Each test uses a 5% threshold and detects a real signal 80% of the time.
+
+<Quiz
+  question={"Of the signals that pass, what fraction are real?"}
+  options={["95%", "80%", "About 46%", "5%"]}
+  answer={2}
+  explanation={"Real ones passing: $10\\times0.8=8$. False ones passing: $190\\times0.05=9.5$. So $8/17.5=46\\%$. The 95% answer reads the threshold as the chance of being right."}
+/>
+
+## A p-value conditions on the null
+
+The **p-value** is the probability, *if there is no effect*, of a result at least as extreme as yours. It says nothing directly about the probability that there is no effect. Going from one to the other needs a prior.
+
+<Recall course="probability-problems" concept="bayes-rule">
+Posterior odds are prior odds times the likelihood ratio. Here the prior odds of a real signal are 10 to 190, and passing the test multiplies them by $0.8/0.05=16$.
+</Recall>
+
+**Power** is the probability of detecting an effect that is there. Low power hurts twice: you miss real effects, and the ones that pass are a smaller share of your discoveries.
+
+<Quiz
+  question={"A study with 20% power finds a significant effect. Compared with the truth, the estimated effect is likely to be..."}
+  options={["Too small", "About right", "Too large", "Zero"]}
+  answer={2}
+  explanation={"With low power, only an estimate inflated by luck clears the threshold. Conditioning on significance selects the overestimates."}
+/>
+
+## Controlling errors across many tests
+
+If all 200 signals were useless, you would still expect 10 to pass at 5%. Two corrections are common.
+
+**Bonferroni** tests each at $\alpha/m$, here $0.05/200=0.00025$. It bounds the chance of even one false positive and costs a lot of power.
+
+**Benjamini-Hochberg** controls the **false discovery rate**, the expected share of false positives among your discoveries. Sort the p-values, find the largest $k$ with $p_{(k)}\le\frac km q$, and accept the first $k$.
+
+Take five p-values $0.003, 0.012, 0.029, 0.20, 0.61$ with $q=0.05$. The thresholds are $0.01, 0.02, 0.03, 0.04, 0.05$. The third value passes its threshold and the fourth fails, so you accept three.
+
+<Quiz
+  question={"With the same five p-values, how many does Bonferroni accept at 5%?"}
+  options={["1", "2", "3", "5"]}
+  answer={0}
+  explanation={"Its threshold is $0.05/5=0.01$, and only 0.003 is below. Bonferroni protects against any false positive, so it is stricter than Benjamini-Hochberg."}
+/>
+
+<Exercise id="si-bh" />

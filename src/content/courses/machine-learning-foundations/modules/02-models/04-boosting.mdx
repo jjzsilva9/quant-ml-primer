@@ -1,0 +1,57 @@
+---
+title: Gradient boosting
+order: 4
+minutes: 15
+summary: Fit each small tree to what the ensemble still gets wrong.
+objectives:
+- Run two rounds of boosting by hand
+- Compare boosting with random forests
+teaches:
+- gradient-boosting
+---
+
+Targets are 10, 20 and 60. A first model predicts their mean, 30, for all three.
+
+<Quiz
+  question={"With squared error, what does the next tree get trained to predict?"}
+  options={["10, 20, 60", "−20, −10, 30", "400, 100, 900", "30, 30, 30"]}
+  answer={1}
+  explanation={"It fits the residuals: target minus current prediction. Adding a perfect fit of them would give the targets."}
+/>
+
+## Residuals are negative gradients
+
+For squared error $\frac12(y-F)^2$, the negative gradient with respect to the prediction $F$ is $y-F$, the residual. For other losses, use their own negative gradient: with cross-entropy it is $y-p$. **Gradient boosting** repeats three steps: compute the negative gradient at each example, fit a small tree to it, and add a fraction $\nu$ of that tree. The fraction is the learning rate.
+
+$$
+F_{m}(x)=F_{m-1}(x)+\nu\,h_m(x)
+$$
+
+With $\nu=0.1$ and a perfect tree, the predictions move from $(30,30,30)$ to $(28,29,33)$. Small steps need more trees and usually generalise better.
+
+<Quiz
+  question={"After how many rounds with $\\nu=0.1$ and perfect trees is the third residual below half its original size?"}
+  options={["2", "5", "7", "10"]}
+  answer={2}
+  explanation={"Each round multiplies the residual by 0.9. $0.9^7=0.478$ while $0.9^6=0.531$."}
+/>
+
+## Boosting reduces bias, forests reduce variance
+
+| | Random forest | Boosting |
+| --- | --- | --- |
+| Trees | deep, independent | shallow, sequential |
+| Main effect | lowers variance | lowers bias |
+| Too many trees | harmless | overfits |
+| Tuning | light | learning rate, depth, early stopping |
+
+Tree depth sets the interactions: a tree with a single split cannot combine two features, and depth $d$ combines up to $d$. Modern libraries also use second derivatives, regularise leaf values and bucket features into histograms for speed.
+
+<Quiz
+  question={"Your target is mostly noise, with a tiny predictable part. Which setting is the more sensible start for boosting?"}
+  options={["Depth 10, learning rate 0.3", "Depth 3, learning rate 0.02, large minimum leaf size", "Depth 10 with no early stopping", "Any, since boosting cannot overfit"]}
+  answer={1}
+  explanation={"Each deep tree would mostly fit noise. Shallow trees, large leaves and small steps restrict how much noise enters."}
+/>
+
+<Exercise id="ml-boost" />

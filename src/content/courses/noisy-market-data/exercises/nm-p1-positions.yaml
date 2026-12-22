@@ -1,0 +1,30 @@
+title: Rank-based neutral positions
+difficulty: medium
+prompt: Write `positions(signal)` for an array of shape `(days, stocks)`. Rank within each day, subtract the mean rank, and divide by the sum of absolute values. Assume no ties.
+starter: |
+  import numpy as np
+
+  def positions(signal):
+      return np.zeros_like(signal, dtype=float)
+
+  print(positions(np.array([[0.3, -1.0, 9.0]])))
+solution: |
+  import numpy as np
+
+  def positions(signal):
+      r = signal.argsort(axis=1).argsort(axis=1).astype(float)
+      r -= r.mean(axis=1, keepdims=True)
+      return r / np.abs(r).sum(axis=1, keepdims=True)
+tests:
+- name: three stocks
+  code: |
+    import numpy as np
+    got = positions(np.array([[0.3, -1.0, 9.0]]))
+    assert np.allclose(got, [[0, -0.5, 0.5]]), f"expected [[0, -0.5, 0.5]], got {got}"
+- name: neutral with gross exposure one
+  code: |
+    import numpy as np
+    p = positions(np.random.default_rng(0).normal(size=(20, 31)))
+    assert np.allclose(p.sum(axis=1), 0) and np.allclose(np.abs(p).sum(axis=1), 1)
+hints:
+- Apply `argsort` twice along axis 1 to get ranks.

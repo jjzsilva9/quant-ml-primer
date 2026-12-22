@@ -1,0 +1,56 @@
+title: Backpropagate through two layers
+difficulty: hard
+prompt: The network is `h = relu(X @ W1)`, `z = h @ W2`, with softmax cross-entropy averaged over rows. `y` holds integer class labels. Write `grads(X, y, W1, W2)` returning `(dW1, dW2)`.
+starter: |
+  import numpy as np
+
+  def grads(X, y, W1, W2):
+      return np.zeros_like(W1), np.zeros_like(W2)
+
+  rng = np.random.default_rng(0)
+  print(grads(rng.normal(size=(4, 3)), np.array([0, 1, 1, 0]), rng.normal(size=(3, 5)), rng.normal(size=(5, 2)))[1].shape)
+solution: |
+  import numpy as np
+
+  def grads(X, y, W1, W2):
+      n = len(X)
+      a = X @ W1
+      h = np.maximum(a, 0)
+      z = h @ W2
+      p = np.exp(z - z.max(axis=1, keepdims=True))
+      p /= p.sum(axis=1, keepdims=True)
+      g = p.copy()
+      g[np.arange(n), y] -= 1
+      g /= n
+      dW2 = h.T @ g
+      dW1 = X.T @ ((g @ W2.T) * (a > 0))
+      return dW1, dW2
+tests:
+- name: matches finite differences
+  code: |
+    import numpy as np
+    rng = np.random.default_rng(1)
+    X, y = rng.normal(size=(6, 3)), rng.integers(0, 4, 6)
+    W = [rng.normal(size=(3, 5)), rng.normal(size=(5, 4))]
+    def loss():
+        z = np.maximum(X @ W[0], 0) @ W[1]
+        m = z.max(axis=1, keepdims=True)
+        lse = (m + np.log(np.exp(z - m).sum(axis=1, keepdims=True)))[:, 0]
+        return np.mean(lse - z[np.arange(6), y])
+    got = grads(X, y, W[0], W[1])
+    for k in (1, 0):
+        num = np.zeros_like(W[k])
+        for i in np.ndindex(num.shape):
+            old = W[k][i]; W[k][i] = old + 1e-6; up = loss(); W[k][i] = old - 1e-6; dn = loss(); W[k][i] = old
+            num[i] = (up - dn) / 2e-6
+        assert np.allclose(got[k], num, atol=1e-5), f"dW{k+1} is wrong"
+- name: shapes
+  hidden: true
+  code: |
+    import numpy as np
+    a, b = grads(np.ones((2, 3)), np.array([0, 1]), np.ones((3, 5)), np.ones((5, 2)))
+    assert a.shape == (3, 5) and b.shape == (5, 2)
+hints:
+- Start from the logits, where the gradient is (softmax minus one-hot) divided by the number of rows.
+- For `W2`, multiply `h.T` by that gradient.
+- To pass back through ReLU, multiply elementwise by `(X @ W1 > 0)`.

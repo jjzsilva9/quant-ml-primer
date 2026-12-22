@@ -1,0 +1,36 @@
+title: Kelly fraction and growth
+difficulty: easy
+prompt: 'Write `kelly(p, b)` returning `(fraction, growth)` for a bet that wins with probability `p` and pays `b` to 1. Never bet when there is no edge: return `(0.0, 0.0)`. `growth` is the expected log return per bet at that fraction.'
+starter: |
+  import math
+
+  def kelly(p, b):
+      return 0.0, 0.0
+
+  print(kelly(0.6, 1))
+solution: |
+  import math
+
+  def kelly(p, b):
+      f = (b * p - (1 - p)) / b
+      if f <= 0:
+          return 0.0, 0.0
+      if f >= 1:
+          return 1.0, math.log(1 + b)
+      return f, p * math.log(1 + b * f) + (1 - p) * math.log(1 - f)
+tests:
+- name: biased coin
+  code: |
+    f, g = kelly(0.6, 1)
+    assert abs(f - 0.2) < 1e-9 and abs(g - 0.0201355) < 1e-6, f"expected (0.2, 0.0201), got {(f, g)}"
+- name: no edge, no bet
+  code: |
+    assert kelly(0.5, 1) == (0.0, 0.0) and kelly(0.2, 3) == (0.0, 0.0)
+- name: long odds
+  hidden: true
+  code: |
+    f, g = kelly(0.3, 3)
+    assert abs(f - 0.2 / 3) < 1e-9 and g > 0
+hints:
+- The fraction is edge over odds, `(b*p - q) / b`.
+- A win multiplies wealth by `1 + b*f` and a loss by `1 - f`.

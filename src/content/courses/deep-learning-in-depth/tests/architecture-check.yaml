@@ -1,0 +1,50 @@
+title: 'Check: attention and sequences'
+description: Six questions.
+order: 2
+duration_minutes: 10
+pass_mark: 70
+shuffle: true
+questions:
+- type: numeric
+  prompt: Queries and keys have 64 dimensions with independent unit-variance entries. What is the standard deviation of their dot product before scaling?
+  answer: 8
+  tolerance: 0.01
+  display_answer: '8'
+  explanation: $\sqrt{64}$.
+- type: numeric
+  prompt: Context length triples. By what factor does the attention matrix grow?
+  answer: 9
+  display_answer: '9'
+  explanation: It has $n^2$ entries.
+- type: mcq
+  prompt: What does a transformer block without positional information compute if you permute the input tokens?
+  options:
+  - The same outputs, permuted
+  - Identical outputs in the original order
+  - Random outputs
+  - Zeros
+  answer: 0
+  explanation: Attention treats its input as a set.
+- type: numeric
+  prompt: Dilated causal convolutions with kernel 3 and dilations 1, 2, 4. What is the receptive field?
+  answer: 15
+  display_answer: '15'
+  explanation: $1+2(1+2+4)$.
+- type: mcq
+  prompt: Where are most parameters in a standard transformer block with 4× expansion?
+  options:
+  - Attention projections
+  - Feed-forward layers
+  - Layer norms
+  - Positional embeddings
+  answer: 1
+  explanation: $8d^2$ against $4d^2$.
+- type: mcq
+  prompt: An LSTM's forget gate stays close to 1. What does that give?
+  options:
+  - Rapid forgetting
+  - Long memory and healthy gradients through time
+  - Exploding loss
+  - Bidirectional context
+  answer: 1
+  explanation: The cell state is copied forward almost unchanged.

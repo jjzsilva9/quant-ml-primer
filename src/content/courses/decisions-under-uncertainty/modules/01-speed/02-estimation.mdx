@@ -1,0 +1,44 @@
+---
+title: Estimate with a range
+order: 2
+minutes: 13
+summary: Break an unknown into factors you can bound, then state your confidence.
+objectives:
+- Decompose a quantity into estimable factors
+- Give a calibrated interval
+teaches:
+- estimation
+---
+
+How many litres of tea are drunk in the UK each day?
+
+<Quiz
+  question={"Before calculating: which order of magnitude?"}
+  options={["1 million", "10 million", "100 million", "1 billion"]}
+  answer={1}
+  explanation={"About 70 million people, say half drink tea, at 3 cups of a quarter litre: $35\\text{M}\\times0.75\\approx26$ million litres. On a log scale that is nearer to 10 million than to 100 million."}
+/>
+
+## Choose factors whose errors are independent
+
+Write the unknown as a product, estimate each factor, and round hard. Errors in independent factors partly cancel: if each of four factors is uncertain by a factor of 2, the product is uncertain by about $2^{\sqrt4}=4$ and not 16, because log errors add like random steps.
+
+For each factor, take the geometric middle of a low and a high bound. If the number of cups lies between 1 and 9, use 3 and not 5.
+
+<Quiz
+  question={"You think a value lies between 100 and 10,000. What is the sensible central estimate?"}
+  options={["1,000", "5,050", "2,500", "500"]}
+  answer={0}
+  explanation={"$\\sqrt{100\\times10000}=1000$. The arithmetic middle is 50 times the lower bound and only half of the upper."}
+/>
+
+## Intervals should be wide enough
+
+Asked for 90% intervals on ten facts, most people capture four to six. A true 90% interval feels uncomfortably wide. A test: would you rather win a prize if the truth lies inside your interval, or by drawing a red ball from a bag with nine red and one blue? If you prefer the bag, widen the interval.
+
+<Quiz
+  question={"You give 90% intervals for 10 quantities and capture 6. What should you conclude?"}
+  options={["Good calibration", "Your intervals are too narrow", "Your intervals are too wide", "Bad luck, as this is common"]}
+  answer={1}
+  explanation={"With true 90% coverage, six or fewer out of ten has probability about 1.3%."}
+/>

@@ -1,0 +1,54 @@
+---
+title: Keep only the best few
+order: 4
+minutes: 12
+summary: Maintain the top k of a stream without sorting it.
+objectives:
+- Choose between sorting and a heap
+- Use two heaps for a running median
+teaches:
+- heaps
+---
+
+A stream sends 10 million scores. You need the 100 largest at the end, and memory for a few thousand.
+
+<Quiz
+  question={"Which structure lets you decide quickly whether to keep a new score?"}
+  options={["A sorted list of everything", "A min-heap holding the current best 100", "A max-heap holding the current best 100", "A dictionary"]}
+  answer={1}
+  explanation={"Compare the new score with the *smallest* of those you kept. A min-heap shows that value at once. A max-heap shows the largest, which doesn't help."}
+/>
+
+## What a heap promises
+
+A **heap** gives the smallest item in constant time and lets you add or remove in $O(\log n)$. It doesn't keep the rest in order. In Python, `heapq` works on a list:
+
+```python
+import heapq
+best = []
+for s in stream:
+    if len(best) < k: heapq.heappush(best, s)
+    elif s > best[0]: heapq.heapreplace(best, s)
+```
+
+The cost is $O(n\log k)$ with $k$ items in memory. `heapq` has only min-heaps, so store negated values for a max-heap.
+
+<Quiz
+  question={"If the scores arrive in random order, roughly how many of 10 million replace something in the top 100?"}
+  options={["All", "About 5 million", "About 1,200", "100"]}
+  answer={2}
+  explanation={"The $i$-th score enters with probability $100/i$. Summing from 101 to $10^7$ gives $100\\ln10^5\\approx1{,}150$. Nearly every score costs one comparison."}
+/>
+
+## Running median
+
+Keep the lower half in a max-heap and the upper half in a min-heap, with sizes that differ by at most one. The median is at the tops. Each new value goes to one side, and you move one item across if the sizes drift apart.
+
+<Quiz
+  question={"Other clue: you repeatedly need the next event in time order while new events are being added. What do you use?"}
+  options={["Sort after every insertion", "A heap ordered by time", "A stack", "A set"]}
+  answer={1}
+  explanation={"This is the usual event simulation loop, and the same idea drives Dijkstra's shortest-path algorithm."}
+/>
+
+<Exercise id="co-running-median" />

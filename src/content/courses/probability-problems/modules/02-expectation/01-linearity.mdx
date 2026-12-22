@@ -1,0 +1,60 @@
+---
+title: Break it into indicators
+order: 1
+minutes: 14
+summary: Expectations add, even when the pieces depend on each other.
+objectives:
+- Write a count as a sum of indicators
+- Use linearity without checking independence
+teaches:
+- expectation
+---
+
+Shuffle a deck. On average, how many adjacent pairs of cards have the same colour? There are 51 adjacent pairs, and they overlap.
+
+<Quiz
+  question={"What is the expected number of same-colour adjacent pairs?"}
+  options={["12.75", "25", "25.5", "26"]}
+  answer={1}
+  explanation={"Each adjacent pair matches with probability $25/51$, and there are 51 pairs, so the mean is 25. The answer 25.5 uses $1/2$, which forgets that the first card has been removed from its colour."}
+/>
+
+## Dependence does not matter for a mean
+
+Let $X_i$ be 1 if cards $i$ and $i+1$ match and 0 otherwise. Such a 0/1 variable is an **indicator**, and its mean is the probability of the event. The count is $X=X_1+\dots+X_{51}$, and
+
+$$
+\mathbb{E}[X]=\sum_{i=1}^{51}\mathbb{E}[X_i]=51\cdot\frac{25}{51}=25 .
+$$
+
+$X_1$ and $X_2$ share a card, so knowing one could tell you about the other. **Linearity of expectation** holds regardless, because $\mathbb{E}[X+Y]$ averages the sum outcome by outcome.
+
+## Choose indicators that are easy one at a time
+
+Roll a fair die until all six faces have appeared. The wait is hard to describe as a whole and easy in stages. With $k$ faces still missing, each roll finds a new one with probability $k/6$ and takes $6/k$ rolls on average. Add the stages:
+
+$$
+6\left(\tfrac16+\tfrac15+\tfrac14+\tfrac13+\tfrac12+1\right)=14.7 .
+$$
+
+More than a third of the total, 6 rolls, goes on the last face.
+
+<Quiz
+  question={"Ten people throw their hats in a pile and each takes one at random. What is the expected number who get their own hat?"}
+  options={["0.1", "0.37", "1", "2"]}
+  answer={2}
+  explanation={"Each person has probability $1/10$ and there are ten people. The number of people cancels, so the answer is 1 for any group size. The 0.37 is the probability that nobody succeeds."}
+/>
+
+## Expected waiting time to a pattern position
+
+In a shuffled deck, how many cards do you turn over to see the first ace? The four aces split the other 48 cards into five gaps. By symmetry every gap has the same mean, $48/5=9.6$. Turning over the first gap and then the ace takes 10.6 cards.
+
+<Quiz
+  question={"How many cards lie, on average, between the first and second aces?"}
+  options={["9.6", "10.6", "12", "13"]}
+  answer={0}
+  explanation={"All five gaps have the same distribution, so this gap also averages 9.6 cards. The tempting 12 is $48/4$, which counts four gaps and leaves out one of the ends."}
+/>
+
+<Exercise id="pp-first-special" />

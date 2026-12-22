@@ -1,0 +1,66 @@
+---
+title: How many ideas did you try?
+order: 3
+minutes: 16
+summary: The best of many useless strategies looks good. Correct for it.
+objectives:
+- Estimate the best Sharpe ratio expected by luck
+- Set up a research process that limits self-deception
+teaches:
+- backtest-overfitting
+---
+
+You test 1,000 random strategies on 4 years of data. None has any skill.
+
+<Quiz
+  question={"What annual Sharpe ratio do you expect from the best one?"}
+  options={["0", "0.5", "1.6", "4"]}
+  answer={2}
+  explanation={"Each measured Sharpe has standard error $1/\\sqrt4=0.5$. The largest of 1,000 standard normals averages 3.24, giving 1.6. Many people would call that a good strategy."}
+/>
+
+## The hurdle rises with the number of trials
+
+For $N$ independent trials over $T$ years,
+
+$$
+\mathbb{E}[\max\text{ Sharpe}]\approx\frac{\sqrt{2\ln N}}{\sqrt T},
+$$
+
+which slightly overstates it. A backtest should be judged against this number. If you tried 100 variations over 5 years, the hurdle is about $2.5/2.24=1.1$ before you have shown anything.
+
+Trials that are similar count for less than one each, and trials that you ran, disliked and forgot still count.
+
+<Quiz
+  question={"A colleague shows a Sharpe of 1.2 over 5 years \"from the first idea I tried\", after which they mention tuning five parameters with ten values each. How many trials is that, at most?"}
+  options={["1", "15", "50", "100,000"]}
+  answer={3}
+  explanation={"$10^5$ combinations. They are heavily correlated, so the effective number is lower, but it is far from 1."}
+/>
+
+## Signs of a backtest that will not last
+
+- Performance falls sharply when a parameter moves slightly. Real effects tend to vary smoothly.
+- All the profit comes from a few days or one asset.
+- There is no reason that anyone would be on the losing side of the trade.
+- Results improve each time you fix a "bug", and you stopped looking for bugs when they looked good.
+
+## A process that protects you
+
+Write down the hypothesis and the success criterion first. Log every trial. Keep a final period that you look at once. Report results across all reasonable variations in place of the best. Then expect live performance below the backtest: shrink the estimate towards zero, as ridge does for a coefficient.
+
+<Quiz
+  question={"You look at the final holdout, dislike the result, adjust the model and look again. What is the holdout now?"}
+  options={["Still a holdout", "Part of your training process", "Better than before", "Purged"]}
+  answer={1}
+  explanation={"Each look feeds information back into your choices. After enough looks, the holdout is as overfitted as the validation set."}
+/>
+
+<Quiz
+  question={"Two strategies have the same backtest Sharpe of 1.5. A was derived from a stated mechanism and tested once; B was the best of 5,000. How should your expectations compare?"}
+  options={["Equal", "A higher than B", "B higher, as it beat 4,999 others", "Both zero"]}
+  answer={1}
+  explanation={"Same data, different selection. B's number is close to what luck alone would give."}
+/>
+
+<Exercise id="nm-luck" />

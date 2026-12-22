@@ -1,0 +1,40 @@
+title: Machine Learning Foundations
+subtitle: The maths, the classic models and honest evaluation
+description: 'The parts of machine learning that technical discussions keep returning to: why models generalise, how tree ensembles work, and how an evaluation can fool you.'
+level: intermediate
+estimated_hours: 6
+tags:
+- machine-learning
+- linear-algebra
+- evaluation
+accent: '#7c3aed'
+order: 3
+prerequisites:
+- statistical-inference
+assumes:
+- estimators
+- ols-regression
+- regularised-regression
+- variance-covariance
+- conditional-probability
+- matrix-algebra
+- calculus
+- python-basics
+- ml-vocabulary
+revisits:
+- confidence-intervals
+sources:
+- title: The Elements of Statistical Learning
+  author: Trevor Hastie, Robert Tibshirani & Jerome Friedman
+  url: https://hastie.su.domains/ElemStatLearn/
+  kind: textbook
+  note: Scope of the models module.
+- title: Mathematics for Machine Learning
+  author: Marc Peter Deisenroth, A. Aldo Faisal & Cheng Soon Ong
+  url: https://mml-book.github.io
+  kind: textbook
+  note: Scope of the matrix and optimisation lessons.
+- title: 'scikit-learn user guide: ensembles'
+  url: https://scikit-learn.org/stable/modules/ensemble.html
+  kind: website
+  note: Conventions for forests and boosting.

@@ -1,0 +1,69 @@
+---
+title: 'Worked example: a short-video feed'
+order: 2
+minutes: 18
+summary: Apply the seven steps to one design from end to end.
+objectives:
+- Carry a design from goal to monitoring
+- Defend the main trade-offs
+teaches: []
+---
+
+Design the feed that chooses the next short video for 100 million daily users, from 50 million recent videos.
+
+Cover the rest of the page and spend five minutes on your own outline first.
+
+## Goal and framing
+
+The product goal is that people keep finding the feed worthwhile, measured by retention over weeks. Retention is slow and noisy, so optimise something quicker that relates to it, such as satisfied watch time, with guardrails for hides, reports and time-outs. The latency budget is 200 ms.
+
+The unit is a (user, video, context) triple. The outputs are the probabilities of finishing, sharing, replying and hiding.
+
+<Quiz
+  question={"Why not optimise total watch time directly?"}
+  options={["It cannot be measured", "It favours long videos and compulsive use over satisfaction", "It is always zero", "It is not differentiable"]}
+  answer={1}
+  explanation={"A proxy gets exploited wherever it departs from the goal. Predicting completion relative to a video's length, and subtracting hides, narrows the gap."}
+/>
+
+## Data
+
+Labels come from logs: watched fraction, shares, hides. They are plentiful and biased towards what was shown. Log the position, the candidate list and the feature values at serving time. Split by time: train on weeks 1 to 4 and validate on week 5.
+
+<Recall course="machine-learning-foundations" concept="validation-and-leakage">
+A random split would put the same user's session in both sets and let the model see trends before they happen.
+</Recall>
+
+## Model in stages
+
+| Stage | In → out | Model | Budget |
+| --- | --- | --- | --- |
+| Retrieval | 50M → 1,000 | two towers, followed accounts, trending, new | 20 ms |
+| Ranking | 1,000 → 50 | multi-task network on ids, history and content | 60 ms |
+| Re-ranking | 50 → 10 | rules for diversity, safety and exploration | 10 ms |
+
+Baseline: rank by popularity within the user's language and favourite topics. If the full system can't beat this by a clear margin, something is broken.
+
+Content embeddings from video, audio and text give new uploads a starting point. Reserve a few per cent of slots for them, and use the results to learn quickly which are good.
+
+<Quiz
+  question={"New creators complain that nobody sees their videos. Which change addresses the cause?"}
+  options={["A deeper ranker", "Guaranteed exploration slots with content-based retrieval", "Longer videos", "Raising the completion weight"]}
+  answer={1}
+  explanation={"Interaction-based models can't score a video without interactions. The two parts provide a starting estimate and the traffic to correct it."}
+/>
+
+## Serving and freshness
+
+Compute item vectors when a video is uploaded and add them to the index within minutes. Compute the user vector per request, so that the last few swipes count: in a feed, the past ten videos often say more than the past month. Cache user features for a few seconds. If ranking times out, serve the retrieval order.
+
+## After launch
+
+Randomise by user. Creators and viewers influence each other, so treat small effects on creators with caution. Monitor prediction calibration per outcome each hour, the share of new videos shown, and concentration: what fraction of views go to the top 1% of videos.
+
+<Quiz
+  question={"The ranker's predicted completion rate is 45% and the observed rate 38%, starting yesterday at noon. What do you check first?"}
+  options={["The architecture", "Deployments and data changes around noon yesterday", "User taste", "The learning rate"]}
+  answer={1}
+  explanation={"A sharp start points to an event: a release, a broken feature or a logging change. Taste drifts slowly."}
+/>

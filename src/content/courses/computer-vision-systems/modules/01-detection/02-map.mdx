@@ -1,0 +1,52 @@
+---
+title: Score a detector
+order: 2
+minutes: 16
+summary: Match predictions to objects, trace precision against recall, and look at errors by type.
+objectives:
+- Compute average precision by hand
+- Choose metrics that match the product
+teaches:
+- detection-metrics
+---
+
+There are 2 real objects. Your detector outputs three boxes, by descending confidence: correct, wrong, correct.
+
+<Quiz
+  question={"What is the average precision (area under the precision-recall steps)?"}
+  options={["0.67", "0.75", "0.83", "1.0"]}
+  answer={2}
+  explanation={"Precision is 1 at the first correct box and $2/3$ at the second. Each adds half the recall: $0.5(1)+0.5(0.667)=0.833$."}
+/>
+
+## From boxes to a curve
+
+Fix an IoU threshold, say 0.5. Go through predictions from most to least confident. A prediction is correct if it overlaps an unmatched real object of the same class by at least the threshold. A second box on the same object counts as wrong. Each step gives a precision and a recall.
+
+**Average precision** (AP) is the area under this curve. The mean over classes is **mAP**, and the widely used COCO figure also averages over IoU thresholds from 0.5 to 0.95. Averaging rewards tight boxes: a detector with 0.60 at threshold 0.5 and 0.10 at 0.95 finds objects well and places them loosely.
+
+<Recall course="machine-learning-foundations" concept="classification-metrics">
+Precision depends on how common positives are. Images without any objects add false positives and no recall, so include them in the test set in realistic proportion.
+</Recall>
+
+<Quiz
+  question={"Your mAP@0.5 is high and mAP@0.75 is low. What should you work on?"}
+  options={["Classification", "Box accuracy, including the consistency of the labels", "More classes", "A lower confidence threshold"]}
+  answer={1}
+  explanation={"Objects are found and named, and the boxes are loose. Check the labels first: if two annotators agree with IoU of only 0.8, that limits what you can measure."}
+/>
+
+## mAP is not the product
+
+A sorting robot makes one attempt per object, at one confidence threshold. What counts is the share of target items picked and the purity of what it collects. Two detectors with equal mAP can differ here, because AP averages over thresholds that you will never use.
+
+Break errors down instead: missed, duplicate, wrong class, poor location, background. Then split by object size, class and site. An average over sites can hide one that fails.
+
+<Quiz
+  question={"A detector's mAP rises from 0.50 to 0.52, but purity on the line falls. Which explanation fits?"}
+  options={["Impossible", "Gains came at low-confidence or rare classes, while precision at the working threshold fell", "The camera broke", "mAP is random"]}
+  answer={1}
+  explanation={"mAP weights all classes and all recall levels alike. The line depends on common classes at one operating point."}
+/>
+
+<Exercise id="cv-ap" />

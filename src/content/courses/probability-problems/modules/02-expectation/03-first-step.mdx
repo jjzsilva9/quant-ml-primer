@@ -1,0 +1,58 @@
+---
+title: Write one equation per state
+order: 3
+minutes: 16
+summary: Turn a waiting-time problem into simultaneous equations.
+objectives:
+- Identify the states a process can be in
+- Solve for an expected waiting time
+teaches:
+- first-step-analysis
+---
+
+You flip a fair coin until two heads appear in a row. Your friend flips until a head is followed immediately by a tail.
+
+<Quiz
+  question={"Who waits longer on average?"}
+  options={["You (HH)", "Your friend (HT)", "The same, since each pattern has probability 1/4", "It depends on the first flip"]}
+  answer={0}
+  explanation={"HH takes 6 flips on average and HT takes 4. Each pattern has probability $1/4$ at any given position, but a failure costs more when chasing HH: a tail destroys all progress."}
+/>
+
+## States record the progress you have made
+
+For HH, let $E_0$ be the expected remaining flips with no progress and $E_1$ the same when the last flip was a head. Each flip costs 1 and moves you to a new state:
+
+$$
+E_0=1+\tfrac12E_1+\tfrac12E_0,\qquad E_1=1+\tfrac12\cdot0+\tfrac12E_0 .
+$$
+
+The first equation gives $E_0=2+E_1$. Substitute into the second: $E_1=1+\frac12(2+E_1)$, so $E_1=4$ and $E_0=6$.
+
+For HT, the state after a head behaves differently. Another head leaves you in the same state instead of sending you back. So $E_1=1+\frac12E_1=2$ and $E_0=2+2=4$.
+
+<Quiz
+  question={"You are waiting for HH and the last flip was a head. How many more flips do you expect to need?"}
+  options={["1", "2", "4", "6"]}
+  answer={2}
+  explanation={"$E_1=4$. Half the time you finish on the next flip and half the time you start again, needing $1+6$. The average of 1 and 7 is 4."}
+/>
+
+## Probabilities work the same way, without the 1
+
+Two players take turns to roll a die, and the first to roll a six wins. Let $p$ be the first player's chance. They win at once with probability $1/6$. Otherwise the roles swap, and they win with probability $1-p$:
+
+$$
+p=\tfrac16+\tfrac56(1-p)\quad\Rightarrow\quad p=\tfrac{6}{11}.
+$$
+
+There is no added 1 because you are counting wins, not steps.
+
+<Quiz
+  question={"The same game is played with a fair coin and heads wins. What is the first player's chance?"}
+  options={["1/2", "3/5", "2/3", "3/4"]}
+  answer={2}
+  explanation={"$p=\\frac12+\\frac12(1-p)$ gives $p=2/3$. Moving first matters more here because each turn is more likely to end the game."}
+/>
+
+<Exercise id="pp-pattern-wait" />

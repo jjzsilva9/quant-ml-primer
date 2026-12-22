@@ -1,0 +1,123 @@
+title: 'Mock test: machine learning foundations'
+description: Fifteen mixed questions.
+order: 3
+duration_minutes: 28
+pass_mark: 65
+shuffle: true
+questions:
+- type: numeric
+  prompt: A classifier flags 40 items, 30 correctly, and misses 20 positives. What is its F1 score?
+  answer: 0.6666667
+  tolerance: 0.005
+  display_answer: '0.667'
+  explanation: Precision 0.75, recall 0.6, harmonic mean 0.667.
+- type: mcq
+  prompt: You standardise features using the mean of the full dataset before cross-validating. What is this?
+  options:
+  - Harmless in every case
+  - Leakage from validation folds
+  - Required for trees
+  - A form of regularisation
+  answer: 1
+  explanation: Validation rows influenced the preprocessing.
+- type: numeric
+  prompt: Missing a fraud costs £190 and a false alarm costs £10. Above what probability should you flag?
+  answer: 0.05
+  tolerance: 0.001
+  display_answer: '0.05'
+  explanation: $10/200$.
+- type: mcq
+  prompt: A model has AUC 0.9, but predicted probabilities average 30% when 3% of cases are positive. What is wrong?
+  options:
+  - Ranking
+  - Calibration
+  - Both
+  - Nothing
+  answer: 1
+  explanation: The order is good and the level is off by a factor of ten.
+- type: numeric
+  prompt: About what percentage of rows does a bootstrap sample of a large dataset leave out?
+  answer: 36.7879441
+  tolerance: 0.6
+  display_answer: '36.8'
+  explanation: $(1-1/n)^n\to e^{-1}$.
+- type: mcq
+  prompt: Which model can predict values outside the range of its training targets?
+  options:
+  - Random forest
+  - k-nearest neighbours
+  - Linear regression
+  - A single tree
+  answer: 2
+  explanation: The others average training targets.
+- type: mcq
+  prompt: Validation loss is lower than training loss early in training of a network with dropout. What is the likely reason?
+  options:
+  - Leakage is certain
+  - Dropout is active only during training
+  - The validation set is too large
+  - Overfitting
+  answer: 1
+  explanation: The training loss is measured with units removed, and usually averaged over the epoch while the model was still improving.
+- type: numeric
+  prompt: A matrix has singular values 8 and 2. What is the condition number of $X^\top X$?
+  answer: 16
+  display_answer: '16'
+  explanation: Squaring the matrix squares the ratio.
+- type: mcq
+  prompt: You add an L2 penalty to separable logistic regression. What does it fix?
+  options:
+  - Non-convexity
+  - Weights growing without limit
+  - Class imbalance
+  - Leakage
+  answer: 1
+  explanation: The likelihood has no maximum at finite weights.
+- type: mcq
+  prompt: You have daily data for ten years and want to predict the next day. Which validation is best?
+  options:
+  - Shuffled 10-fold
+  - Repeated training on the past and testing on the following block
+  - Leave-one-out
+  - A random 20%
+  answer: 1
+  explanation: Validation must come after training in time.
+- type: numeric
+  prompt: Five models have equal variance 1 and pairwise correlation 0.5. What is the variance of their average?
+  answer: 0.6
+  tolerance: 0.002
+  display_answer: '0.6'
+  explanation: $0.5+0.5/5$.
+- type: mcq
+  prompt: Which loss is most affected by one badly wrong target?
+  options:
+  - Absolute
+  - Squared
+  - Huber
+  - Quantile
+  answer: 1
+  explanation: Its gradient grows with the size of the error.
+- type: mcq
+  prompt: Adding a feature that is an exact copy of an existing one affects which most?
+  options:
+  - Predictions of ridge
+  - Importance scores in a random forest
+  - Predictions of a single tree
+  - The AUC of the best feature
+  answer: 1
+  explanation: The two copies share the splits, so each looks about half as important.
+- type: numeric
+  prompt: Two features have correlation 0.6 and unit variance. What is the variance of the first principal component?
+  answer: 1.6
+  tolerance: 0.002
+  display_answer: '1.6'
+  explanation: $1+\rho$.
+- type: mcq
+  prompt: 'k-nearest neighbours: what happens as k increases from 1?'
+  options:
+  - Bias falls, variance rises
+  - Bias rises, variance falls
+  - Both fall
+  - Both rise
+  answer: 1
+  explanation: Averaging more neighbours smooths the prediction.

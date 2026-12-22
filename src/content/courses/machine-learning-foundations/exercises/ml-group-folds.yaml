@@ -1,0 +1,36 @@
+title: Folds that keep groups together
+difficulty: medium
+prompt: Write `group_folds(groups, k)`. It returns a list with a fold number from `0` to `k-1` for each row. Rows with the same group must share a fold. Assign the largest groups first, each to the fold with the fewest rows so far (lowest fold number on ties; among groups of equal size, first appearance goes first).
+starter: |
+  def group_folds(groups, k):
+      return [i % k for i in range(len(groups))]
+
+  print(group_folds(["a", "a", "a", "b", "b", "c"], 2))
+solution: |
+  from collections import Counter
+
+  def group_folds(groups, k):
+      sizes = Counter(groups)
+      load = [0] * k
+      where = {}
+      for g, n in sorted(sizes.items(), key=lambda kv: -kv[1]):
+          f = load.index(min(load))
+          where[g] = f
+          load[f] += n
+      return [where[g] for g in groups]
+tests:
+- name: balanced example
+  code: |
+    got = group_folds(["a", "a", "a", "b", "b", "c"], 2)
+    assert got == [0, 0, 0, 1, 1, 1], f"got {got}"
+- name: groups never split
+  code: |
+    import random
+    random.seed(0); g = [random.randrange(30) for _ in range(300)]
+    f = group_folds(g, 5)
+    assert all(len({fi for gi, fi in zip(g, f) if gi == u}) == 1 for u in set(g)), "a group is in two folds"
+    sizes = [f.count(i) for i in range(5)]
+    assert max(sizes) - min(sizes) <= 12, f"unbalanced folds: {sizes}"
+hints:
+- Count rows per group with `collections.Counter`.
+- Python's sort is stable, so sorting by `-size` keeps first appearance for ties.

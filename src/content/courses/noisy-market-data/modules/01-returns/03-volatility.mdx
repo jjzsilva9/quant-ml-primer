@@ -1,0 +1,56 @@
+---
+title: Volatility is the predictable part
+order: 3
+minutes: 14
+summary: Estimate today's risk from recent moves and use it to rescale.
+objectives:
+- Compute an exponentially weighted volatility
+- Annualise volatility and scale positions by it
+teaches:
+- volatility-modelling
+---
+
+Yesterday the market fell 4%, against a typical daily move of 1%.
+
+<Quiz
+  question={"What can you say about today?"}
+  options={["It will rise", "It will fall", "The move is likely to be larger than usual, direction unknown", "Nothing"]}
+  answer={2}
+  explanation={"Volatility clusters. The sign of returns has almost no memory, while their size has a lot."}
+/>
+
+## Weight recent days more
+
+A rolling window treats a move 20 days ago the same as yesterday's and then drops it abruptly, so the estimate jumps twice: when the shock enters and when it leaves. An **exponentially weighted** estimate fades it out:
+
+$$
+\sigma_t^2=\lambda\sigma_{t-1}^2+(1-\lambda)r_{t-1}^2 .
+$$
+
+With $\lambda=0.94$, daily volatility 1% and yesterday's $-4\%$: $0.94(1)+0.06(16)=1.90$ in squared percent, so $\sigma_t=1.38\%$. The formula uses returns up to $t-1$ only, so $\sigma_t$ is known before day $t$ starts.
+
+GARCH(1,1) adds a constant: $\sigma_t^2=\omega+\alpha r_{t-1}^2+\beta\sigma_{t-1}^2$. With $\alpha+\beta<1$ the forecast drifts back to a long-run variance $\frac{\omega}{1-\alpha-\beta}$.
+
+<Quiz
+  question={"You compute $\\sigma_t$ including $r_t$ and divide $r_t$ by it to make a target-side feature for predicting $r_t$. What have you done?"}
+  options={["Standardised it correctly", "Leaked today's return into today's features", "Removed fat tails", "Made it stationary"]}
+  answer={1}
+  explanation={"The estimate must stop at $t-1$. Off-by-one errors of this kind are among the most common in market modelling."}
+/>
+
+## Time scaling
+
+With uncorrelated returns, variance adds over time, so volatility grows with $\sqrt{\text{time}}$. There are about 252 trading days in a year and $\sqrt{252}\approx16$. A daily volatility of 1% is about 16% a year. Read the other way, an annual volatility of 32% means daily moves of about 2%.
+
+<Quiz
+  question={"Weekly returns have volatility 3%. What is it annualised, over 52 weeks?"}
+  options={["156%", "48%", "21.6%", "3%"]}
+  answer={2}
+  explanation={"$3\\%\\times\\sqrt{52}=21.6\\%$. Multiplying by 52 scales the variance factor as if it applied to volatility."}
+/>
+
+## Using it
+
+Divide each return by its forecast volatility and the result has roughly constant variance and thinner tails, so quiet and wild periods count alike in training. Dividing positions by volatility keeps the risk of a portfolio steady.
+
+<Exercise id="nm-ewma" />

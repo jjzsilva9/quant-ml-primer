@@ -1,0 +1,50 @@
+---
+title: Why gradient descent zigzags
+order: 3
+minutes: 16
+summary: Step sizes, conditioning and the noise in stochastic gradients.
+objectives:
+- Find the largest stable step size for a quadratic
+- Explain the effect of conditioning and batch size
+teaches:
+- gradient-descent
+---
+
+Minimise $f(x)=\frac12\cdot10x^2$ by gradient descent from $x=1$, with step size $0.25$.
+
+<Quiz
+  question={"What happens?"}
+  options={["It converges slowly", "It converges in one step", "It oscillates and diverges", "It stays at 1"]}
+  answer={2}
+  explanation={"The gradient is $10x$, so each step multiplies $x$ by $1-2.5=-1.5$. The sign flips and the size grows by half each time."}
+/>
+
+## The curvature sets the speed limit
+
+For curvature $h$ and step $\eta$, the error is multiplied by $1-\eta h$ per step. It shrinks only if $\eta<2/h$, and vanishes in one step at $\eta=1/h$.
+
+In several dimensions the curvatures are the eigenvalues of the **Hessian**, the matrix of second derivatives. The largest, $h_{\max}$, limits the step. The smallest, $h_{\min}$, then converges at about $1-h_{\min}/h_{\max}$ per step. With a condition number $\kappa=h_{\max}/h_{\min}$ of 100, the error along the flat direction shrinks by about 1% per step while the steep direction bounces. Scaling features to similar size lowers $\kappa$, and momentum improves the dependence from $\kappa$ to $\sqrt\kappa$.
+
+<Quiz
+  question={"A loss has curvatures 100 and 1. What is the largest step size that does not diverge?"}
+  options={["2", "0.2", "0.02", "0.01"]}
+  answer={2}
+  explanation={"$2/100=0.02$. Step 0.01 is the safe choice that kills the steep error in one step; divergence starts above 0.02."}
+/>
+
+## Convex losses have no bad valleys
+
+A function is **convex** if the chord between any two points lies on or above the graph; for smooth functions, all Hessian eigenvalues are at least zero everywhere. Any local minimum is then global. Least squares, ridge, lasso and logistic regression are convex. Neural networks are not, though in high dimensions the points where gradients vanish are mostly saddles.
+
+<Quiz
+  question={"Which of these is *not* convex in $x$?"}
+  options={["$|x|$", "$\\max(0,x)$", "$\\log(1+e^x)$", "$\\sin x$"]}
+  answer={3}
+  explanation={"The sine curves both ways. The absolute value and the hinge have kinks, but every chord stays on or above them."}
+/>
+
+## Mini-batches trade accuracy for speed
+
+The gradient on a batch of $B$ examples is an average, so its noise has standard deviation proportional to $1/\sqrt B$. Going from 32 to 128 examples costs four times the computation and halves the noise. With a constant step size, stochastic gradient descent ends up jittering in a region around the minimum, and the size of that region grows with $\eta/B$. This is why learning rates are decayed, and why a larger batch usually permits a larger learning rate.
+
+<Exercise id="ml-gd" />

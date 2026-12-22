@@ -1,0 +1,37 @@
+title: AUC from ranks
+difficulty: hard
+prompt: 'Write `auc(scores, labels)`: the probability that a random positive scores above a random negative, with ties counting one half. It must handle 200,000 examples quickly, so sort instead of comparing all pairs.'
+starter: |
+  def auc(scores, labels):
+      return 0.5
+
+  print(auc([0.1, 0.4, 0.35, 0.8], [0, 0, 1, 1]))
+solution: |
+  import numpy as np
+
+  def auc(scores, labels):
+      s, y = np.asarray(scores, dtype=float), np.asarray(labels)
+      vals, inv, counts = np.unique(s, return_inverse=True, return_counts=True)
+      ends = np.cumsum(counts)
+      avg_rank = ends - (counts - 1) / 2
+      ranks = avg_rank[inv]
+      pos = int(y.sum()); neg = len(y) - pos
+      return float((ranks[y == 1].sum() - pos * (pos + 1) / 2) / (pos * neg))
+tests:
+- name: small example
+  code: |
+    got = auc([0.1, 0.4, 0.35, 0.8], [0, 0, 1, 1])
+    assert abs(got - 0.75) < 1e-9, f"expected 0.75, got {got}"
+- name: ties count half
+  code: |
+    assert abs(auc([0.5, 0.5], [0, 1]) - 0.5) < 1e-9
+    assert abs(auc([0.2, 0.5, 0.5, 0.9], [0, 0, 1, 1]) - 0.875) < 1e-9
+- name: large input
+  hidden: true
+  code: |
+    import numpy as np
+    rng = np.random.default_rng(0); y = rng.integers(0, 2, 200000); s = rng.normal(size=200000) + y
+    assert abs(auc(s, y) - 0.7602) < 0.01
+hints:
+- Rank all scores from 1 upwards, giving tied scores their average rank.
+- '"The sum of the positives'' ranks, minus $n_+(n_++1)/2$, counts the pairs won. Divide by $n_+n_-$."'

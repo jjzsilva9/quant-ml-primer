@@ -1,0 +1,50 @@
+---
+title: Principal components
+order: 2
+minutes: 14
+summary: Find the axes with the most variance, and know what they ignore.
+objectives:
+- Compute PCA through the SVD
+- Explain when PCA discards useful information
+teaches:
+- pca
+---
+
+Two features are heights in centimetres and weights in tonnes, for 500 people.
+
+<Quiz
+  question={"You run PCA without scaling. What does the first component point along?"}
+  options={["Height", "Weight", "An even mix", "The direction that best predicts age"]}
+  answer={0}
+  explanation={"Height varies by about 10 units and weight by about 0.015 units. PCA chases variance in whatever units you give it. Standardise when units are not comparable."}
+/>
+
+## The definition and the recipe
+
+The first **principal component** is the unit vector $w$ that maximises the variance of the projected data, $w^\top\Sigma w$. The maximum is the top eigenvalue of the covariance matrix $\Sigma$, reached at its eigenvector. The next component does the same among directions perpendicular to the first.
+
+In practice, centre the columns and take the SVD $X=USV^\top$. The rows of $V^\top$ are the components, $s_i^2/(n-1)$ are their variances, and $US$ holds the coordinates of the data.
+
+<Recall course="statistical-inference" concept="ols-regression">
+OLS measures errors vertically, along $y$. PCA measures them perpendicular to the line, so the first component is generally not the regression line.
+</Recall>
+
+<Quiz
+  question={"Eigenvalues of a covariance matrix are 6, 3, 0.8 and 0.2. How much variance do two components keep?"}
+  options={["60%", "75%", "90%", "98%"]}
+  answer={2}
+  explanation={"$(6+3)/10=0.9$."}
+/>
+
+## Variance is not usefulness
+
+PCA never sees the target. Suppose two classes are long parallel strips, separated across their short side. The first component runs along the strips and mixes the classes completely; the discarded second one separates them. Before feeding components to a model, check the score against using the raw features.
+
+<Quiz
+  question={"You fit PCA on all the data, then split into training and test sets. What is the issue?"}
+  options={["None, because PCA uses no labels", "Test points influenced the components", "PCA must be fitted on the test set", "The components are no longer perpendicular"]}
+  answer={1}
+  explanation={"The transformation has seen the test distribution. The effect is often small, but it grows with few rows, many features or a distribution that changes over time. Fit every preprocessing step on training data."}
+/>
+
+<Exercise id="ml-pca" />

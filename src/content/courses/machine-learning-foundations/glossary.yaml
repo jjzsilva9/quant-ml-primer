@@ -1,0 +1,25 @@
+terms:
+- term: Eigenvector
+  definition: 'A direction that a matrix only stretches: $Av=\lambda v$.'
+  see_also:
+  - Condition number
+- term: Condition number
+  definition: The ratio of the largest to the smallest singular value. High values mean unstable solutions.
+- term: Cross-entropy
+  definition: The negative log-probability that a model gives to the true labels.
+- term: Bagging
+  definition: Training models on bootstrap samples and averaging them.
+  see_also:
+  - Out-of-bag error
+- term: Out-of-bag error
+  definition: Error on rows a tree did not see in its bootstrap sample.
+  see_also:
+  - Bagging
+- term: Leakage
+  definition: Information available in training or evaluation but not at prediction time.
+- term: Calibration
+  definition: Agreement between predicted probabilities and observed frequencies.
+- term: AUC
+  definition: The probability that a random positive example scores above a random negative one.
+- term: Double descent
+  definition: Test error that rises near the point of exact fit and falls again for larger models.

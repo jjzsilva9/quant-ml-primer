@@ -1,0 +1,65 @@
+---
+title: The pinhole camera
+order: 1
+minutes: 16
+summary: Project points, read the intrinsic matrix and calibrate.
+objectives:
+- Convert between pixels, metres and depth
+- Explain what calibration estimates
+teaches:
+- camera-models
+---
+
+A camera has a focal length of 1,000 pixels. A bottle 0.3 m tall stands 2 m away.
+
+<Quiz
+  question={"How tall is it in the image?"}
+  options={["60 px", "150 px", "300 px", "600 px"]}
+  answer={1}
+  explanation={"Similar triangles: $1000\\times0.3/2=150$. Size in the image is proportional to real size and inversely proportional to distance."}
+/>
+
+## Projection as a matrix
+
+A point $(X,Y,Z)$ in camera coordinates, with $Z$ pointing forward, lands at
+
+$$
+u=f_x\frac XZ+c_x,\qquad v=f_y\frac YZ+c_y .
+$$
+
+$f_x$ and $f_y$ are the focal length in pixels, and $(c_x,c_y)$ is where the optical axis meets the image, near the centre. These four numbers form the **intrinsic matrix** $K$, and $(u,v,1)^\top\propto K(X,Y,Z)^\top$. The division by $Z$ loses depth: every point on a ray gives the same pixel.
+
+The **extrinsics**, a rotation $R$ and translation $t$, move points from world to camera coordinates: $X_c=RX_w+t$.
+
+<Quiz
+  question={"You resize images to half width and half height. What happens to the intrinsics?"}
+  options={["Nothing", "Focal lengths and centre halve", "Only the centre halves", "They double"]}
+  answer={1}
+  explanation={"All four are measured in pixels. Forgetting this is a common bug when a model runs on resized frames."}
+/>
+
+## Calibration
+
+Print a flat pattern with known corner positions, photograph it at 10 to 20 varied angles, and find the $K$, distortion and poses that minimise the **reprojection error**: the distance in pixels between where corners were seen and where the model puts them. A good result is well below one pixel.
+
+Real lenses bend straight lines, especially near the edges. Radial distortion scales a point's distance $r$ from the centre by $1+k_1r^2+k_2r^4$. Undistort before applying straight-line geometry.
+
+<Quiz
+  question={"All of your calibration photos face the pattern straight on, at one distance. What goes wrong?"}
+  options={["Nothing", "Focal length and distance cannot be separated", "The pattern is too small", "Distortion becomes zero"]}
+  answer={1}
+  explanation={"A longer lens further away gives the same picture. Tilted views change size across the pattern and break the tie."}
+/>
+
+## Choosing a lens
+
+You need 0.5 mm per pixel across a belt 1.2 m wide: at least 2,400 pixels across. At a belt speed of 3 m/s, blur below one pixel needs an exposure under $0.5/3000$ s, about 0.17 ms, which in turn needs strong light. The model depends on both numbers.
+
+<Quiz
+  question={"You double the distance from the camera to the belt and double the focal length. What happens to the scale on the belt plane?"}
+  options={["Halves", "Unchanged", "Doubles", "Quadruples"]}
+  answer={1}
+  explanation={"Scale is $f/Z$. Perspective effects become weaker, so tall objects lean outwards less."}
+/>
+
+<Exercise id="cv-project" />

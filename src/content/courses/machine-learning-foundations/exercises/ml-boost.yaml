@@ -1,0 +1,60 @@
+title: Boost decision stumps
+difficulty: hard
+prompt: '`fit_stump(x, r)` is given: it returns a function for the best single split. Write `boost(x, y, rounds, lr)` that starts at the mean of `y`, repeatedly fits a stump to the residuals, and returns the training predictions.'
+starter: |
+  import numpy as np
+
+  def fit_stump(x, r):
+      best = (np.inf, None)
+      for t in np.unique(x)[:-1]:
+          left, right = r[x <= t].mean(), r[x > t].mean()
+          sse = ((r - np.where(x <= t, left, right)) ** 2).sum()
+          if sse < best[0]:
+              best = (sse, (t, left, right))
+      t, left, right = best[1]
+      return lambda q: np.where(q <= t, left, right)
+
+  def boost(x, y, rounds, lr):
+      return np.zeros(len(y))
+
+  x = np.array([1.0, 2.0, 3.0]); y = np.array([10.0, 20.0, 60.0])
+  print(boost(x, y, 1, 0.1))
+solution: |
+  import numpy as np
+
+  def fit_stump(x, r):
+      best = (np.inf, None)
+      for t in np.unique(x)[:-1]:
+          left, right = r[x <= t].mean(), r[x > t].mean()
+          sse = ((r - np.where(x <= t, left, right)) ** 2).sum()
+          if sse < best[0]:
+              best = (sse, (t, left, right))
+      t, left, right = best[1]
+      return lambda q: np.where(q <= t, left, right)
+
+  def boost(x, y, rounds, lr):
+      pred = np.full(len(y), y.mean(), dtype=float)
+      for _ in range(rounds):
+          tree = fit_stump(x, y - pred)
+          pred = pred + lr * tree(x)
+      return pred
+tests:
+- name: zero rounds is the mean
+  code: |
+    import numpy as np
+    got = boost(np.array([1.0, 2.0, 3.0]), np.array([10.0, 20.0, 60.0]), 0, 0.1)
+    assert np.allclose(got, 30), f"expected 30 everywhere, got {got}"
+- name: one round
+  code: |
+    import numpy as np
+    got = boost(np.array([1.0, 2.0, 3.0]), np.array([10.0, 20.0, 60.0]), 1, 0.1)
+    assert np.allclose(got, [28.5, 28.5, 33]), f"expected [28.5, 28.5, 33], got {got}"
+- name: many rounds fit a curve
+  hidden: true
+  code: |
+    import numpy as np
+    x = np.linspace(0, 1, 40); y = np.sin(6 * x)
+    assert np.mean((boost(x, y, 300, 0.1) - y) ** 2) < 1e-3
+hints:
+- The starting prediction is `y.mean()` for every row.
+- On each round, call `fit_stump(x, y - pred)` and add `lr` times its output.

@@ -1,0 +1,49 @@
+title: 'Check: signals and portfolios'
+description: Six questions.
+order: 2
+duration_minutes: 12
+pass_mark: 70
+shuffle: true
+questions:
+- type: numeric
+  prompt: A signal has IC 0.05 on 400 independent bets a year. What Sharpe ratio does the idealised rule give?
+  answer: 1
+  tolerance: 0.01
+  display_answer: '1'
+  explanation: $0.05\times20$.
+- type: numeric
+  prompt: Uncorrelated strategies have Sharpe ratios 0.6 and 0.8. What is the best combined Sharpe?
+  answer: 1
+  tolerance: 0.005
+  display_answer: '1'
+  explanation: $\sqrt{0.36+0.64}$.
+- type: numeric
+  prompt: The daily IC averages 0.01 with standard deviation 0.08 over 256 days. What is the t-statistic?
+  answer: 2
+  tolerance: 0.02
+  display_answer: '2'
+  explanation: $0.01/(0.08/16)$.
+- type: mcq
+  prompt: You neutralise a signal to sectors and its IC falls while its Sharpe ratio rises. Is that possible?
+  options:
+  - 'No'
+  - Yes, because risk fell more than return
+  - Only with leakage
+  - Only with costs
+  answer: 1
+  explanation: Sector bets added return and more than their share of risk.
+- type: mcq
+  prompt: A sample covariance from 100 days of 300 stocks is...
+  options:
+  - invertible
+  - singular
+  - diagonal
+  - negative definite
+  answer: 1
+  explanation: Its rank is at most 99.
+- type: numeric
+  prompt: Asset volatilities are 10% and 30%, uncorrelated, with equal expected returns. What is the ratio of the first optimal weight to the second?
+  answer: 9
+  tolerance: 0.05
+  display_answer: '9'
+  explanation: $w\propto\mu/\sigma^2$.

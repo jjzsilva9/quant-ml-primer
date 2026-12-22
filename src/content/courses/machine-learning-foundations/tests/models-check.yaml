@@ -1,0 +1,60 @@
+title: 'Check: models'
+description: Seven questions.
+order: 2
+duration_minutes: 12
+pass_mark: 70
+shuffle: true
+questions:
+- type: mcq
+  prompt: Training error is 1% and validation error 15%. Which is least likely to help?
+  options:
+  - More data
+  - Stronger weight decay
+  - A larger network with no other change
+  - Bagging
+  answer: 2
+  explanation: The gap is variance. The other three all reduce it.
+- type: numeric
+  prompt: Logistic regression gives z = 0 for an example. A feature with weight ln 3 increases by 1. What is the new probability?
+  answer: 0.75
+  tolerance: 0.002
+  display_answer: '0.75'
+  explanation: Odds go from 1 to 3.
+- type: numeric
+  prompt: What is the Gini impurity of a node with class proportions 0.7, 0.2 and 0.1?
+  answer: 0.46
+  tolerance: 0.002
+  display_answer: '0.46'
+  explanation: $1-(0.49+0.04+0.01)$.
+- type: mcq
+  prompt: Why does a random forest sample features at each split?
+  options:
+  - Speed is the only reason
+  - To lower the correlation between trees
+  - To lower the bias of each tree
+  - To handle missing values
+  answer: 1
+  explanation: Averaging removes only the uncorrelated part of the variance.
+- type: mcq
+  prompt: In boosting for squared error, each new tree is fitted to...
+  options:
+  - the targets
+  - the residuals
+  - the squared residuals
+  - a bootstrap sample of targets
+  answer: 1
+  explanation: Residuals are the negative gradients of the loss.
+- type: numeric
+  prompt: A residual of 40 shrinks under boosting with learning rate 0.5 and perfect trees. What is it after 3 rounds?
+  answer: 5
+  display_answer: '5'
+  explanation: $40\times0.5^3$.
+- type: mcq
+  prompt: Lasso and ridge are applied to a problem with 3 relevant features out of 1,000. Which should win?
+  options:
+  - Ridge
+  - Lasso
+  - OLS
+  - No difference
+  answer: 1
+  explanation: Sparse truth suits a penalty that removes features.

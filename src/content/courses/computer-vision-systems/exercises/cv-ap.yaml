@@ -1,0 +1,33 @@
+title: Average precision
+difficulty: medium
+prompt: Write `average_precision(scores, correct, n_objects)`. `correct` holds 1 for predictions matched to an object and 0 otherwise. Sort by descending score, then sum precision times the *increase* in recall at each correct prediction (no interpolation).
+starter: |
+  def average_precision(scores, correct, n_objects):
+      return 0.0
+
+  print(average_precision([0.9, 0.8, 0.7], [1, 0, 1], 2))
+solution: |
+  def average_precision(scores, correct, n_objects):
+      order = sorted(range(len(scores)), key=lambda i: -scores[i])
+      hits, total = 0, 0.0
+      for rank, i in enumerate(order, start=1):
+          if correct[i]:
+              hits += 1
+              total += hits / rank / n_objects
+      return total
+tests:
+- name: lesson example
+  code: |
+    got = average_precision([0.9, 0.8, 0.7], [1, 0, 1], 2)
+    assert abs(got - 5 / 6) < 1e-9, f"expected 0.833, got {got}"
+- name: unsorted input
+  code: |
+    got = average_precision([0.7, 0.9, 0.8], [1, 1, 0], 2)
+    assert abs(got - 5 / 6) < 1e-9, "sort by score first"
+- name: missed objects lower the score
+  hidden: true
+  code: |
+    assert abs(average_precision([0.9], [1], 4) - 0.25) < 1e-9
+hints:
+- Recall increases by `1 / n_objects` at each correct prediction and nowhere else.
+- Precision at that point is hits so far divided by the rank.

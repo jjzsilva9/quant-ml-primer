@@ -1,0 +1,37 @@
+title: Net daily profit
+difficulty: hard
+prompt: |-
+  Write `pnl(pos, ret, cost)`. `pos[t]` is held from the end of day `t`, so it earns `ret[t+1]`. Trading at the end of day `t` costs `cost` times the sum of absolute position changes since the previous day (the portfolio starts empty). Charge the cost of setting `pos[t]` against the profit it earns.
+
+  Return an array of length `days - 1`.
+starter: |
+  import numpy as np
+
+  def pnl(pos, ret, cost):
+      return (pos * ret).sum(axis=1)[1:]
+
+  pos = np.array([[0.5, -0.5], [0.5, -0.5], [-0.5, 0.5]])
+  ret = np.array([[0.0, 0.0], [0.02, 0.01], [0.01, 0.03]])
+  print(pnl(pos, ret, 0.001))
+solution: |
+  import numpy as np
+
+  def pnl(pos, ret, cost):
+      prev = np.vstack([np.zeros(pos.shape[1]), pos[:-1]])
+      traded = np.abs(pos - prev).sum(axis=1)
+      return (pos[:-1] * ret[1:]).sum(axis=1) - cost * traded[:-1]
+tests:
+- name: worked example
+  code: |
+    import numpy as np
+    pos = np.array([[0.5, -0.5], [0.5, -0.5], [-0.5, 0.5]]); ret = np.array([[0.0, 0.0], [0.02, 0.01], [0.01, 0.03]])
+    got = pnl(pos, ret, 0.001)
+    assert np.allclose(got, [0.004, -0.01]), f"expected [0.004, -0.01], got {got}"
+- name: a signal that peeks earns nothing
+  code: |
+    import numpy as np
+    ret = np.random.default_rng(0).normal(0, 0.01, (2000, 20)); pos = np.sign(ret) / 20
+    assert abs(pnl(pos, ret, 0.0).mean()) < 0.0005, "positions must earn the NEXT day's return"
+hints:
+- Pair `pos[:-1]` with `ret[1:]`.
+- Put a row of zeros before `pos[:-1]` to get the previous positions.

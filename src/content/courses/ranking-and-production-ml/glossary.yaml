@@ -1,0 +1,27 @@
+terms:
+- term: Two-tower model
+  definition: Separate encoders for users and items, compared with a dot product.
+  see_also:
+  - Retrieval
+- term: Retrieval
+  definition: The stage that cuts a large catalogue to a few hundred candidates.
+- term: Cold start
+  definition: Having no interactions for a new user or item.
+- term: NDCG
+  definition: A ranking score that discounts gains by position and divides by the ideal order.
+- term: Position bias
+  definition: Higher items getting more clicks because they are seen more.
+  see_also:
+  - Inverse propensity weighting
+- term: Inverse propensity weighting
+  definition: Dividing an outcome by the probability that it could be observed.
+- term: Training-serving skew
+  definition: A difference between inputs in training and in production.
+- term: Point-in-time join
+  definition: Attaching feature values as they were at the time of the event.
+- term: Idempotent
+  definition: Giving the same result when repeated.
+- term: Canary
+  definition: A small release used to catch serious failures.
+- term: Shadow mode
+  definition: Running a model on live traffic without using its output.

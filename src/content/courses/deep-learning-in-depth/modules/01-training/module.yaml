@@ -1,0 +1,3 @@
+title: Why training works, or doesn't
+order: 1
+description: Gradients, optimisers and signal scale.

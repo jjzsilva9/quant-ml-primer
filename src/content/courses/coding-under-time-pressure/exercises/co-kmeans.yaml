@@ -1,0 +1,48 @@
+title: k-means with array operations
+difficulty: hard
+prompt: Write `kmeans(X, C, iters)` starting from centres `C`. On each round, assign each point to its nearest centre (lowest index on ties), then move each centre to the mean of its points. A centre without points stays where it is. Return `(centres, labels)`, where `labels` are the assignments to the returned centres. You may loop over centres, not over points.
+starter: |
+  import numpy as np
+
+  def kmeans(X, C, iters):
+      return C, np.zeros(len(X), dtype=int)
+
+  X = np.array([[0.0], [1.0], [9.0], [10.0]])
+  print(kmeans(X, np.array([[0.0], [1.0]]), 5))
+solution: |
+  import numpy as np
+
+  def kmeans(X, C, iters):
+      C = np.array(C, dtype=float)
+
+      def nearest():
+          d = (X ** 2).sum(1)[:, None] + (C ** 2).sum(1) - 2 * X @ C.T
+          return d.argmin(axis=1)
+
+      for _ in range(iters):
+          lab = nearest()
+          for k in range(len(C)):
+              if (lab == k).any():
+                  C[k] = X[lab == k].mean(axis=0)
+      return C, nearest()
+tests:
+- name: two groups
+  code: |
+    import numpy as np
+    C, lab = kmeans(np.array([[0.0], [1.0], [9.0], [10.0]]), np.array([[0.0], [1.0]]), 5)
+    assert np.allclose(C, [[0.5], [9.5]]) and list(lab) == [0, 0, 1, 1], f"got {C}, {lab}"
+- name: empty centre stays and input is unchanged
+  code: |
+    import numpy as np
+    C0 = np.array([[0.0], [500.0]]); C, _ = kmeans(np.array([[0.0], [2.0]]), C0, 3)
+    assert np.allclose(C, [[1.0], [500.0]]) and C0[0, 0] == 0.0
+- name: fast on many points
+  hidden: true
+  code: |
+    import numpy as np
+    rng = np.random.default_rng(0); X = np.concatenate([rng.normal(m, 0.1, (20000, 2)) for m in (0, 5, 10)])
+    C, _ = kmeans(X, np.array([[1.0, 1], [4, 4], [9, 9]]), 5)
+    assert np.allclose(np.sort(C[:, 0]), [0, 5, 10], atol=0.05)
+hints:
+- Expand the squared distance to get an `(n, k)` array.
+- '"`X[lab == k].mean(axis=0)` gives a new centre. Skip empty groups."'

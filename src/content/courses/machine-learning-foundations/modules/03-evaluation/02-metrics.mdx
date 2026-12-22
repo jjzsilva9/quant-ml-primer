@@ -1,0 +1,52 @@
+---
+title: Pick the metric that matches the cost
+order: 2
+minutes: 16
+summary: Precision, recall, ranking metrics and calibrated probabilities.
+objectives:
+- Choose between ROC and precision-recall views
+- Turn costs into a decision threshold
+teaches:
+- classification-metrics
+---
+
+Of 10,000 parts, 100 are defective. A detector flags 150 parts, and 90 of them are defective.
+
+<Quiz
+  question={"What are its precision and recall?"}
+  options={["60% and 90%", "90% and 60%", "99% and 90%", "60% and 99%"]}
+  answer={0}
+  explanation={"Precision: $90/150$ of flagged parts are defective. Recall: $90/100$ defects are found. Accuracy is 99.3%, and a detector that flags nothing scores 99%."}
+/>
+
+## Ranking quality without a threshold
+
+Vary the threshold and plot recall against the false positive rate, and you get the **ROC curve**. The area under it (AUC) is the probability that a random positive scores above a random negative. 0.5 is chance.
+
+AUC ignores how rare positives are. In the example, a false positive rate of 1% looks tiny and still produces 99 false alarms, more than the number of defects found. The **precision-recall curve** shows this, so prefer it when positives are rare and you care about them.
+
+<Quiz
+  question={"You duplicate every negative example nine more times. What happens to the metrics?"}
+  options={["AUC and precision both fall", "AUC is unchanged, precision falls", "Both are unchanged", "AUC falls, recall falls"]}
+  answer={1}
+  explanation={"The false positive *rate* and recall are computed within one class each, so the ROC curve does not move. Precision mixes the classes and falls as negatives multiply."}
+/>
+
+## Costs choose the threshold
+
+Suppose a missed defect costs £50 and a false alarm costs £2. Flag a part when the expected cost of ignoring it exceeds that of flagging it: $50p>2(1-p)$, so $p>\frac{2}{52}=3.8\%$. In general the threshold is $\frac{C_{FP}}{C_{FP}+C_{FN}}$.
+
+This only works if $p$ is **calibrated**: among parts given 10%, about 10% are defective. A good AUC does not guarantee it, because AUC depends on order alone.
+
+<Quiz
+  question={"A model's scores are all squared. Which changes?"}
+  options={["AUC", "Calibration", "Both", "Neither"]}
+  answer={1}
+  explanation={"Squaring keeps the order of scores between 0 and 1, so AUC is the same. A calibrated 0.5 becomes 0.25."}
+/>
+
+## Repairing calibration
+
+Compare predicted and observed frequencies in bins. Modern neural networks are often overconfident. **Temperature scaling** divides the logits by one constant fitted on validation data; it changes the confidence and leaves the predicted class alone.
+
+<Exercise id="ml-auc" />

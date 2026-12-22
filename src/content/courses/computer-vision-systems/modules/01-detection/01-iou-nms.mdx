@@ -1,0 +1,48 @@
+---
+title: One object, many boxes
+order: 1
+minutes: 15
+summary: Measure overlap, then keep one box per object.
+objectives:
+- Compute intersection over union
+- Implement non-maximum suppression and know when it fails
+teaches:
+- box-overlap
+---
+
+Two $10\times10$ boxes are identical except that one is shifted 5 pixels to the right.
+
+<Quiz
+  question={"What is their intersection over union?"}
+  options={["1/2", "1/3", "1/4", "2/3"]}
+  answer={1}
+  explanation={"The overlap is $5\\times10=50$ and the union is $100+100-50=150$. The answer 1/2 divides by the area of one box."}
+/>
+
+## Overlap that ignores scale
+
+**Intersection over union** (IoU) divides the shared area by the total area covered. It is 1 for identical boxes and 0 for separate ones, whatever their size. Boxes are lists of corners $(x_1,y_1,x_2,y_2)$. The overlap has width $\max(0,\min(x_2,x_2')-\max(x_1,x_1'))$, and the height likewise. The $\max$ with 0 matters: without it, two boxes separated in both directions multiply two negative lengths into a positive area.
+
+Small objects are punished by the same pixel error. A 2-pixel shift costs a 100-pixel box 4% of its IoU and a 10-pixel box 33%.
+
+<Quiz
+  question={"Two boxes do not touch. Why is IoU a poor training loss for them?"}
+  options={["It is negative", "It is 0 with zero gradient, however far apart they are", "It is infinite", "It depends on the image size"]}
+  answer={1}
+  explanation={"Nothing tells the model which way to move. Generalised versions add a term for the distance or the empty space between the boxes."}
+/>
+
+## Non-maximum suppression
+
+A dense detector fires at many positions around the same object. **Non-maximum suppression** (NMS) takes the highest-scoring box, removes others of the same class whose IoU with it exceeds a threshold, and repeats with what is left.
+
+The threshold is a compromise. Too low, and two objects close together become one. Too high, and duplicates survive. On a crowded conveyor, objects truly overlap, and no threshold is right everywhere. Alternatives lower the scores of overlapping boxes gradually, or use a detector trained to output each object once.
+
+<Quiz
+  question={"You run NMS across all classes together. A bottle lies on a tray, with IoU 0.7 between the boxes. What may happen?"}
+  options={["Both are kept", "The lower-scoring one is deleted", "Both are deleted", "Their boxes merge"]}
+  answer={1}
+  explanation={"Class-agnostic NMS assumes that heavy overlap means the same object. Run it per class unless one object can be given two labels."}
+/>
+
+<Exercise id="cv-nms" />

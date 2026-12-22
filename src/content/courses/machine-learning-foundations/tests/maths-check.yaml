@@ -1,0 +1,47 @@
+title: 'Check: the maths underneath'
+description: Six questions.
+order: 1
+duration_minutes: 12
+pass_mark: 70
+shuffle: true
+questions:
+- type: numeric
+  prompt: A symmetric $2\times2$ matrix has diagonal entries 3 and 3 and off-diagonal entries 2. What is its largest eigenvalue?
+  answer: 5
+  display_answer: '5'
+  explanation: Direction $(1,1)$ gives $3+2$.
+- type: numeric
+  prompt: A covariance matrix has eigenvalues 5, 3, 1 and 1. What fraction of variance does the first component explain?
+  answer: 0.5
+  tolerance: 0.001
+  display_answer: '0.5'
+  explanation: $5/10$.
+- type: mcq
+  prompt: Which quantity limits the learning rate of gradient descent on a quadratic?
+  options:
+  - The smallest curvature
+  - The largest curvature
+  - The starting point
+  - The number of parameters
+  answer: 1
+  explanation: Steps above $2/h_{\max}$ diverge along the steepest direction.
+- type: numeric
+  prompt: Batch size goes from 64 to 1,024. By what factor does the standard deviation of the gradient noise fall?
+  answer: 4
+  display_answer: '4'
+  explanation: $\sqrt{16}$.
+- type: mcq
+  prompt: A 1000×20 matrix has rank 18. What do you know about $X^\top X$?
+  options:
+  - It is invertible
+  - It has two zero eigenvalues
+  - It has two negative eigenvalues
+  - It has rank 20
+  answer: 1
+  explanation: It is $20\times20$ with the same rank as $X$.
+- type: numeric
+  prompt: The correlation matrix of 5 variables has all off-diagonal entries 0.5. What is its smallest eigenvalue?
+  answer: 0.5
+  tolerance: 0.001
+  display_answer: '0.5'
+  explanation: $1-\rho$.

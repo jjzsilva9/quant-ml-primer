@@ -1,0 +1,57 @@
+---
+title: Explore outwards
+order: 1
+minutes: 14
+summary: See the hidden graph, then choose breadth or depth.
+objectives:
+- Model a problem as a graph
+- Explain when breadth-first search gives shortest paths
+teaches:
+- graph-search
+---
+
+On a grid, some cells are walls. You want the fewest steps from the top-left to the bottom-right.
+
+<Quiz
+  question={"You explore with a stack (depth-first) and return the length of the first path that reaches the goal. What is wrong?"}
+  options={["It may never finish", "The first path found need not be the shortest", "It can't handle walls", "Nothing"]}
+  answer={1}
+  explanation={"Depth-first search follows one route to its end. It may arrive after a long detour."}
+/>
+
+## Breadth first finds shortest paths
+
+With a queue, you visit all cells one step away, then all at two steps, and so on. The first time you reach a cell is by a shortest route, when every step costs the same.
+
+```python
+from collections import deque
+dist, queue = {start: 0}, deque([start])
+while queue:
+    u = queue.popleft()
+    for v in neighbours(u):
+        if v not in dist:
+            dist[v] = dist[u] + 1
+            queue.append(v)
+```
+
+Mark a cell when you *add* it to the queue. If you wait until you remove it, the same cell can be added many times.
+
+<Quiz
+  question={"Steps now cost between 1 and 9. What do you change?"}
+  options={["Nothing", "Use a heap ordered by distance (Dijkstra)", "Use depth-first search", "Sort the neighbours"]}
+  answer={1}
+  explanation={"The next cell to finalise is the one with the smallest total cost so far. With negative costs even that fails."}
+/>
+
+## Graphs in disguise
+
+Words that differ by one letter, puzzle positions linked by moves, currencies linked by exchange rates, and tasks linked by dependencies are all graphs. For dependencies, repeatedly take a task with none outstanding. If tasks remain and none is free, there is a cycle.
+
+<Quiz
+  question={"A grid has $R$ rows and $C$ columns. What does breadth-first search cost?"}
+  options={["$O(R+C)$", "$O(RC)$", "$O(R^2C^2)$", "$O(RC\\log RC)$"]}
+  answer={1}
+  explanation={"Each cell enters the queue once and has at most four neighbours."}
+/>
+
+<Exercise id="co-task-order" />

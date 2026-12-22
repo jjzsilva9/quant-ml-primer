@@ -1,0 +1,29 @@
+title: Position of the first special card
+difficulty: medium
+prompt: |-
+  A shuffled deck has `n` cards, `k` of them special. Write `expected_first(n, k)` for the expected position of the first special card, counting from 1.
+
+  `expected_first(52, 4)` returns `10.6`. Give an exact formula, not a simulation.
+starter: |
+  def expected_first(n, k):
+      pass
+
+  print(expected_first(52, 4))
+solution: |
+  def expected_first(n, k):
+      return (n - k) / (k + 1) + 1
+tests:
+- name: aces in a deck
+  code: |
+    got = expected_first(52, 4)
+    assert got is not None and abs(got - 10.6) < 1e-9, f"expected 10.6, got {got}"
+- name: one special card
+  code: |
+    assert abs(expected_first(9, 1) - 5) < 1e-9, "a single card is in the middle on average"
+- name: all cards special
+  hidden: true
+  code: |
+    assert expected_first(7, 7) == 1
+hints:
+- The special cards cut the ordinary ones into `k + 1` gaps.
+- Every gap has the same expected size, `(n - k) / (k + 1)`.

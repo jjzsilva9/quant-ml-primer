@@ -1,0 +1,64 @@
+---
+title: Condition on what you learned
+order: 2
+minutes: 15
+summary: Shrink the sample space to the outcomes that fit the evidence.
+objectives:
+- Condition by restricting the sample space
+- Split a hard probability into cases
+teaches:
+- conditional-probability
+---
+
+A box holds three coins: one fair, one with two heads, one with two tails. You draw a coin, look at one side, and see a head.
+
+<Quiz
+  question={"What is the chance that the other side is also a head?"}
+  options={["1/3", "1/2", "2/3", "3/4"]}
+  answer={2}
+  explanation={"Count sides, not coins. Three head sides are equally likely to be the one you see, and two of them belong to the double-headed coin. The answer 1/2 treats the two remaining coins as equally likely, but the double-headed coin was twice as likely to show you a head."}
+/>
+
+## Conditioning keeps some outcomes and rescales them
+
+There are six equally likely (coin, side) outcomes. Seeing a head keeps three of them. Among those three, two have a head on the back. As a formula,
+
+$$
+P(A\mid B)=\frac{P(A\cap B)}{P(B)}=\frac{2/6}{3/6}=\frac23 .
+$$
+
+Here $B$ is "the visible side is a head" and $A$ is "the hidden side is a head". Dividing by $P(B)$ rescales the surviving outcomes so that they add to 1.
+
+## How you learned it matters
+
+A family has two children, each equally likely to be a boy or a girl. If you learn "at least one is a boy", three of BB, BG, GB, GG survive and both are boys with probability $1/3$. If you learn "the elder is a boy", only BB and BG survive and the answer is $1/2$. The first statement is weaker, so it leaves more alternatives.
+
+<Quiz
+  question={"You flip three fair coins and are told that at least one landed heads. What is the chance that all three did?"}
+  options={["1/8", "1/7", "1/4", "1/3"]}
+  answer={1}
+  explanation={"One of the 8 outcomes is ruled out (TTT), leaving 7 equally likely ones. The answer 1/4 is what you would get if a particular coin were known to be heads."}
+/>
+
+## Split into cases, then weight them
+
+When a probability depends on something you don't know, condition on it. For cases $B_1,\dots,B_k$ that cover everything without overlapping, the **law of total probability** says
+
+$$
+P(A)=\sum_i P(A\mid B_i)P(B_i).
+$$
+
+Take 100 passengers and 100 seats. The first passenger has lost their ticket and sits at random. Everyone else takes their own seat if it is free and a random one otherwise. What is the chance that the last passenger gets their own seat?
+
+Track two seats only: the first passenger's and the last passenger's. Whenever someone sits at random, these two are equally likely to be chosen, and picking any other seat passes the same decision to a later passenger. The first of the two to be filled settles the outcome, so the answer is $1/2$, whatever the number of seats.
+
+<Quiz
+  question={"A bag has 2 red and 3 blue balls. You draw two without replacement. What is the probability that the second is red?"}
+  options={["1/4", "3/10", "2/5", "1/2"]}
+  answer={2}
+  explanation={"Total probability gives $\\frac25\\cdot\\frac14+\\frac35\\cdot\\frac24=\\frac25$. Symmetry gets there faster: with no information about the first draw, the second ball is equally likely to be any of the five."}
+/>
+
+<Callout type="tip" title="Look for symmetry first">
+Before splitting into cases, ask whether positions can be swapped without changing the problem. Unobserved draws are interchangeable, so the seventh card has the same distribution as the first.
+</Callout>

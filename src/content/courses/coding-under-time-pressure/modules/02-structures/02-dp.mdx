@@ -1,0 +1,64 @@
+---
+title: Define the state
+order: 2
+minutes: 16
+summary: Solve each smaller problem once, in the right order.
+objectives:
+- Choose a state and write its recurrence
+- Reduce memory by keeping only what is needed
+teaches:
+- dynamic-programming
+---
+
+You can make change with coins of 1, 5 and 8. You need 15 with the fewest coins. Taking the largest coin each time gives 8, 5, 1, 1.
+
+<Quiz
+  question={"What is the fewest number of coins?"}
+  options={["4", "3", "2", "5"]}
+  answer={1}
+  explanation={"$5+5+5$. The greedy choice uses four. A locally best step can rule out the best whole."}
+/>
+
+## Ask what the last step was
+
+Some coin was the last one added. If it was $c$, the rest is an optimal way to make $15-c$. Let $f(a)$ be the fewest coins for amount $a$:
+
+$$
+f(0)=0,\qquad f(a)=1+\min_{c\le a}f(a-c).
+$$
+
+Compute $f(1),f(2),\dots$ in order, and every value you need is ready. That is **dynamic programming**: a state, a recurrence, a starting value and an order. The cost is the number of states times the work per state, here $15\times3$.
+
+<Quiz
+  question={"A recursive version without storage computes $f(40)$ very slowly. Why?"}
+  options={["Python is slow", "The same amounts are solved again and again", "The recursion is infinite", "It uses too much memory"]}
+  answer={1}
+  explanation={"Storing results, for example with `functools.cache`, turns exponential work into one computation per amount."}
+/>
+
+## The state holds what the future needs to know
+
+You see a series of prices and may buy and sell once per unit held, holding at most one unit, with a fee per sale. The future depends on the day and on whether you hold a unit. So track two values: the best wealth holding nothing, and the best wealth holding one.
+
+```python
+cash, hold = 0, -prices[0]
+for p in prices[1:]:
+    cash, hold = max(cash, hold + p - fee), max(hold, cash - p)
+```
+
+Yesterday's two numbers are enough, so memory is constant.
+
+<Quiz
+  question={"A new rule says that you must wait one day after selling. What must the state now distinguish?"}
+  options={["The price history", "Holding, just sold, and free to buy", "The number of sales", "Nothing new"]}
+  answer={1}
+  explanation={"\"Not holding\" splits in two, because the next allowed moves differ. If two situations have different futures, they need different states."}
+/>
+
+## Two sequences
+
+For the number of edits between two strings, the state is a pair of prefix lengths $(i,j)$. Each cell depends on three neighbours: delete, insert, and replace or match. The table costs $O(nm)$ time, and two rows of memory are enough for the distance.
+
+<Exercise id="co-trade-fee" />
+
+<Exercise id="co-edit-distance" />

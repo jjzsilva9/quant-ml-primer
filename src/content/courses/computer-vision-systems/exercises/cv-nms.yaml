@@ -1,0 +1,48 @@
+title: Non-maximum suppression
+difficulty: medium
+prompt: Write `nms(boxes, scores, thr)`. `boxes` has shape `(n, 4)` as `x1, y1, x2, y2`. Return the list of kept indices, highest score first. Remove a box when its IoU with a kept box is *greater than* `thr`.
+starter: |
+  import numpy as np
+
+  def nms(boxes, scores, thr):
+      return list(range(len(boxes)))
+
+  b = np.array([[0, 0, 10, 10], [1, 0, 11, 10], [50, 50, 60, 60]], dtype=float)
+  print(nms(b, np.array([0.8, 0.9, 0.7]), 0.5))
+solution: |
+  import numpy as np
+
+  def nms(boxes, scores, thr):
+      x1, y1, x2, y2 = boxes.T
+      area = (x2 - x1) * (y2 - y1)
+      order = np.argsort(-scores)
+      keep = []
+      while len(order):
+          i, rest = order[0], order[1:]
+          keep.append(int(i))
+          w = np.maximum(0, np.minimum(x2[i], x2[rest]) - np.maximum(x1[i], x1[rest]))
+          h = np.maximum(0, np.minimum(y2[i], y2[rest]) - np.maximum(y1[i], y1[rest]))
+          iou = w * h / (area[i] + area[rest] - w * h)
+          order = rest[iou <= thr]
+      return keep
+tests:
+- name: duplicate removed
+  code: |
+    import numpy as np
+    b = np.array([[0, 0, 10, 10], [1, 0, 11, 10], [50, 50, 60, 60]], dtype=float)
+    got = nms(b, np.array([0.8, 0.9, 0.7]), 0.5)
+    assert got == [1, 2], f"expected [1, 2], got {got}"
+- name: diagonal neighbours do not overlap
+  code: |
+    import numpy as np
+    b = np.array([[0, 0, 10, 10], [20, 20, 30, 30]], dtype=float)
+    assert nms(b, np.array([0.5, 0.6]), 0.1) == [1, 0], "clip negative widths and heights to zero"
+- name: a removed box cannot remove others
+  hidden: true
+  code: |
+    import numpy as np
+    b = np.array([[0, 0, 10, 10], [4, 0, 14, 10], [8, 0, 18, 10]], dtype=float)
+    assert nms(b, np.array([0.9, 0.8, 0.7]), 0.4) == [0, 2]
+hints:
+- Sort indices by descending score and process the first one each time.
+- Compute the IoU of that box with all the remaining boxes at once.

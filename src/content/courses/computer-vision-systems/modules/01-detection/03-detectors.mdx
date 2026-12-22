@@ -1,0 +1,69 @@
+---
+title: How detectors differ
+order: 3
+minutes: 16
+summary: Dense and set-based detectors, class imbalance, and segmentation.
+objectives:
+- Explain the imbalance problem and focal loss
+- Compare dense detectors with transformer detectors
+teaches:
+- detector-design
+---
+
+A dense detector scores 100,000 locations per image. Ten contain objects.
+
+<Quiz
+  question={"With plain cross-entropy, what dominates the loss after a little training?"}
+  options={["The ten objects", "The many easy background locations", "The box loss", "Nothing"]}
+  answer={1}
+  explanation={"At $p=0.99$ correct, each background costs 0.01. Times 100,000 that is 1,000, against perhaps 20 from the objects."}
+/>
+
+## Focal loss turns down the easy cases
+
+Let $p_t$ be the probability given to the true class. **Focal loss** is
+
+$$
+-(1-p_t)^\gamma\ln p_t .
+$$
+
+With $\gamma=2$ and $p_t=0.99$ the factor is $10^{-4}$, so the background total falls from 1,000 to 0.1. A hard case at $p_t=0.2$ keeps 64% of its loss.
+
+<Quiz
+  question={"What is focal loss at $\\gamma=0$?"}
+  options={["Zero", "Ordinary cross-entropy", "Squared error", "The hinge loss"]}
+  answer={1}
+  explanation={"The factor becomes 1. $\\gamma$ controls how fast easy examples fade."}
+/>
+
+## Three families
+
+**Two-stage** detectors first propose regions and then classify each. They are accurate and slower, and the proposals deal with the imbalance.
+
+**One-stage** detectors such as the YOLO family predict classes and boxes directly on a grid at several resolutions. Fine grids find small objects and coarse grids large ones. They are fast and usually need NMS.
+
+**Set-based** detectors such as DETR and RF-DETR use a fixed number of learned queries that attend to image features. Training matches predictions to objects one to one, by minimum total cost, and penalises the rest as "no object". Duplicates are penalised directly, so NMS is not needed.
+
+<Recall course="deep-learning-in-depth" concept="attention">
+Each query gathers a weighted average of image features. Attention between queries lets them divide the objects among themselves.
+</Recall>
+
+<Quiz
+  question={"Why does one-to-one matching remove the need for NMS?"}
+  options={["Queries are sorted", "A second box on the same object is trained to say \"no object\"", "There is only one query", "Boxes cannot overlap"]}
+  answer={1}
+  explanation={"Dense detectors label many nearby locations as positive, so duplicates are what they are trained to produce."}
+/>
+
+## When boxes are not enough
+
+**Semantic segmentation** labels every pixel by class. **Instance segmentation** also separates individual objects. For picking a crumpled bottle, a mask gives a better grasp point than the centre of a box. Masks cost more to label: often several times the effort of a box.
+
+Region overlap losses such as Dice, $1-\frac{2|A\cap B|}{|A|+|B|}$, handle small regions better than pixel-wise cross-entropy, since the background does not enter them.
+
+<Quiz
+  question={"You detect tiny defects of about 8 pixels with a model whose finest grid has stride 16. What is the first thing to change?"}
+  options={["Loss weights", "Input resolution or a finer feature level", "Batch size", "The class list"]}
+  answer={1}
+  explanation={"The object is smaller than one cell, so most of its detail is gone before the detection head sees it. Tiling the image has the same effect as raising resolution."}
+/>

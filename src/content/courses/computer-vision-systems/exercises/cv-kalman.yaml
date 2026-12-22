@@ -1,0 +1,48 @@
+title: Constant-velocity Kalman filter
+difficulty: hard
+prompt: 'Write `kalman(zs, dt, q, r)` for one-dimensional positions. The state is `[position, velocity]`, starting at `[zs[0], 0]` with covariance `diag(r, 100)`. For each later measurement: predict with $F$ and $Q=q\,I$, then update using $H=[1,0]$ and measurement variance `r`. If a measurement is `None`, only predict. Return the list of states, one per measurement, including the first.'
+starter: |
+  import numpy as np
+
+  def kalman(zs, dt=1.0, q=0.01, r=1.0):
+      return [np.array([zs[0], 0.0]) for _ in zs]
+
+  print(kalman([0.0, 1.0, 2.0])[-1])
+solution: |
+  import numpy as np
+
+  def kalman(zs, dt=1.0, q=0.01, r=1.0):
+      x = np.array([zs[0], 0.0])
+      P = np.diag([r, 100.0])
+      F = np.array([[1.0, dt], [0.0, 1.0]])
+      out = [x.copy()]
+      for z in zs[1:]:
+          x = F @ x
+          P = F @ P @ F.T + q * np.eye(2)
+          if z is not None:
+              K = P[:, 0] / (P[0, 0] + r)
+              x = x + K * (z - x[0])
+              P = P - np.outer(K, P[0])
+          out.append(x.copy())
+      return out
+tests:
+- name: learns the velocity
+  code: |
+    import numpy as np
+    s = kalman([2.0 * t for t in range(20)])
+    assert abs(s[-1][1] - 2) < 0.02 and abs(s[-1][0] - 38) < 0.05, f"expected about [38, 2], got {s[-1]}"
+- name: coasts through a gap
+  code: |
+    import numpy as np
+    s = kalman([2.0 * t for t in range(20)] + [None] * 3)
+    assert abs(s[-1][0] - 44) < 0.2, f"expected about 44 after three missing frames, got {s[-1][0]}"
+- name: smooths noise
+  hidden: true
+  code: |
+    import numpy as np
+    rng = np.random.default_rng(0); true = np.arange(200) * 0.5; z = list(true + rng.normal(0, 1, 200))
+    e = np.array([a[0] for a in kalman(z, q=1e-4)])[50:] - true[50:]
+    assert np.sqrt(np.mean(e ** 2)) < 0.5
+hints:
+- With $H=[1,0]$, the gain is the first column of `P` divided by `P[0, 0] + r`.
+- The covariance update is `P - np.outer(K, P[0])`.

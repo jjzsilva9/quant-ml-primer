@@ -1,0 +1,62 @@
+---
+title: Random walks and stopping
+order: 4
+minutes: 16
+summary: Gambler's ruin in two lines, using a quantity whose mean never changes.
+objectives:
+- Solve ruin problems for fair and biased walks
+- Use a martingale to find hitting probabilities and times
+teaches:
+- random-walks
+---
+
+You have £3 and bet £1 at a time on a fair coin. You stop at £10 or at zero.
+
+<Quiz
+  question={"What is the chance that you reach £10?"}
+  options={["3/10", "1/3", "3/7", "1/2"]}
+  answer={0}
+  explanation={"Your money has constant mean in a fair game, so $3=10\\cdot p+0\\cdot(1-p)$ and $p=0.3$. The answer 3/7 is the ratio of the two distances."}
+/>
+
+## A fair game keeps its mean
+
+Let $S_t$ be your money after $t$ bets. Whatever has happened so far, $\mathbb{E}[S_{t+1}\mid S_t]=S_t$. A process with this property is a **martingale**. If you must stop eventually and your money stays bounded while you play, its mean when you stop equals its starting value. This is **optional stopping**, and it gave the answer above in one line.
+
+It also gives the duration. For a fair $\pm1$ walk, $S_t^2-t$ is a martingale, because each step adds 1 to the mean square. With $T$ the stopping time,
+
+$$
+\mathbb{E}[T]=\mathbb{E}[S_T^2]-S_0^2=0.3\cdot100-9=21 .
+$$
+
+In general, starting $a$ above the lower barrier and $b$ below the upper one, the walk lasts $ab$ steps on average: $3\times7=21$.
+
+<Quiz
+  question={"A fair walk starts at 0 and stops at $+5$ or $-5$. How long does it last on average?"}
+  options={["5 steps", "10 steps", "25 steps", "50 steps"]}
+  answer={2}
+  explanation={"$ab=5\\cdot5=25$. Distance grows with the square root of time, so reaching distance 5 takes about $5^2$ steps."}
+/>
+
+## A small edge changes everything over many bets
+
+Suppose you win each bet with probability $p=0.49$ and let $r=q/p=0.51/0.49$. Now $r^{S_t}$ is the martingale, and starting at $i$ with target $n$,
+
+$$
+P(\text{reach }n)=\frac{1-r^{i}}{1-r^{n}} .
+$$
+
+From £3 to £10 the chance falls only from 0.30 to 0.26. From £50 to £100 it falls from 0.50 to 0.119. A 1% edge is minor over a few bets and decisive over thousands.
+
+<Quiz
+  question={"You must play a game with a slight edge against you and want to turn £50 into £100. What gives the best chance?"}
+  options={["Many £1 bets", "Ten £5 bets, repeated", "One £50 bet", "Bet size makes no difference"]}
+  answer={2}
+  explanation={"One bet wins with probability 0.49. Many small bets give the house edge time to act and cut the chance to 0.119. With an edge in your favour the conclusion reverses."}
+/>
+
+<Callout type="warning" title="Optional stopping has conditions">
+A fair walk with no lower barrier reaches $+1$ eventually with probability 1, yet it started at 0. The mean was not preserved because the losses before stopping are unbounded and the expected wait is infinite.
+</Callout>
+
+<Exercise id="pp-ruin" />

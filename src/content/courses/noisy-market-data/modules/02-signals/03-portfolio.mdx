@@ -1,0 +1,56 @@
+---
+title: From forecasts to positions
+order: 3
+minutes: 16
+summary: Mean-variance weights, estimation error and shrinkage.
+objectives:
+- Derive the mean-variance weights
+- Explain why inverse covariance magnifies noise
+teaches:
+- portfolio-construction
+---
+
+Two uncorrelated strategies each have a Sharpe ratio of 1. You split risk equally between them.
+
+<Quiz
+  question={"What is the combined Sharpe ratio?"}
+  options={["1", "1.41", "2", "0.71"]}
+  answer={1}
+  explanation={"Returns add while risk grows by $\\sqrt2$, so $2/\\sqrt2=1.41$. In general uncorrelated Sharpe ratios add in squares."}
+/>
+
+## The optimisation
+
+With expected returns $\mu$, covariance $\Sigma$ and risk aversion $\gamma$, maximise $w^\top\mu-\frac\gamma2w^\top\Sigma w$. Set the gradient $\mu-\gamma\Sigma w$ to zero:
+
+$$
+w=\frac1\gamma\Sigma^{-1}\mu .
+$$
+
+With uncorrelated assets this is $w_i\propto\mu_i/\sigma_i^2$. Correlation changes it: an asset with zero expected return can receive a position purely as a hedge.
+
+<Quiz
+  question={"Uncorrelated assets A and B have the same Sharpe ratio, and A has twice the volatility. How do the optimal weights compare?"}
+  options={["Equal", "A gets half of B", "A gets a quarter of B", "A gets twice B"]}
+  answer={1}
+  explanation={"Equal Sharpe means $\\mu_A=2\\mu_B$. Then $\\mu/\\sigma^2$ gives $2/4=\\frac12$. Both end up contributing the same risk."}
+/>
+
+## Inverting an estimate amplifies its errors
+
+A covariance matrix for 500 stocks has about 125,000 distinct entries. With 250 days of data it cannot even be inverted, since its rank is at most 249. With 1,000 days it can, and its smallest eigenvalues are far too small. $\Sigma^{-1}$ has eigenvalues $1/\lambda$, so the optimiser takes its largest positions in directions that looked riskless by accident.
+
+Three remedies share one idea, replacing noisy structure with simple structure:
+
+- **Shrinkage:** $(1-\delta)\hat\Sigma+\delta\,\operatorname{diag}(\hat\Sigma)$.
+- **Factor models:** assume a few common factors plus independent noise.
+- **Constraints** on position sizes.
+
+<Quiz
+  question={"You shrink fully, with $\\delta=1$. What are the weights?"}
+  options={["Equal", "$\\mu_i/\\sigma_i^2$, ignoring correlations", "Zero", "Unchanged"]}
+  answer={1}
+  explanation={"Only the diagonal survives. This is the same as assuming no correlation: biased, and often better out of sample than the raw estimate."}
+/>
+
+<Exercise id="nm-shrunk-weights" />

@@ -1,0 +1,59 @@
+---
+title: What a matrix does to space
+order: 1
+minutes: 16
+summary: Find the directions that only get stretched, then extend the idea to any matrix.
+objectives:
+- Compute eigenvalues of a small matrix quickly
+- Relate singular values, rank and conditioning
+teaches:
+- eigenvalues-svd
+---
+
+Take $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$ and apply it to $(1,1)$, then to $(1,-1)$.
+
+<Quiz
+  question={"What happens?"}
+  options={["Both rotate", "$(1,1)$ triples and $(1,-1)$ is unchanged", "Both double", "$(1,1)$ doubles and $(1,-1)$ halves"]}
+  answer={1}
+  explanation={"$A(1,1)^\\top=(3,3)^\\top$ and $A(1,-1)^\\top=(1,-1)^\\top$. Every other vector is a mix of these two, so these directions tell you everything $A$ does."}
+/>
+
+## Eigenvectors keep their direction
+
+If $Av=\lambda v$ with $v\ne0$, then $v$ is an **eigenvector** and $\lambda$ its **eigenvalue**. Above, the eigenvalues are 3 and 1. Two checks catch most slips: eigenvalues add up to the trace ($3+1=2+2$) and multiply to the determinant ($3\times1=4-1$).
+
+For a $2\times2$ matrix with trace $T$ and determinant $D$, they are $\frac T2\pm\sqrt{\frac{T^2}4-D}$.
+
+<Quiz
+  question={"A $2\\times2$ matrix has trace 5 and determinant 6. What are its eigenvalues?"}
+  options={["1 and 6", "2 and 3", "5 and 6", "−2 and −3"]}
+  answer={1}
+  explanation={"They add to 5 and multiply to 6. The pair 1 and 6 has the right product and the wrong sum."}
+/>
+
+## Symmetric matrices are the friendly case
+
+A symmetric matrix has real eigenvalues and perpendicular eigenvectors, so $A=Q\Lambda Q^\top$: rotate, stretch along the axes, rotate back. Powers are then easy, since $A^{10}=Q\Lambda^{10}Q^\top$. A covariance matrix is symmetric with eigenvalues of at least zero, because $w^\top\Sigma w$ is the variance of a combination and cannot be negative.
+
+A correlation matrix with every off-diagonal entry equal to $\rho$ has one eigenvalue $1+(n-1)\rho$ in the direction $(1,\dots,1)$ and $n-1$ copies of $1-\rho$. Non-negativity then requires $\rho\ge-\frac1{n-1}$.
+
+<Quiz
+  question={"50 series each have pairwise correlation 0.3. What fraction of the total variance lies along the common direction?"}
+  options={["2%", "30%", "About 31%", "60%"]}
+  answer={2}
+  explanation={"The top eigenvalue is $1+49\\times0.3=15.7$ and the total is the trace, 50. That gives 31.4%. For many series the share tends to $\\rho$."}
+/>
+
+## The SVD covers every matrix
+
+Any matrix can be written $X=USV^\top$, with orthonormal columns in $U$ and $V$ and non-negative **singular values** on the diagonal of $S$. The number of non-zero ones is the rank. Since $X^\top X=VS^2V^\top$, the singular values of $X$ are the square roots of the eigenvalues of $X^\top X$. Keeping the $k$ largest gives the best rank-$k$ approximation in squared error.
+
+The ratio of the largest to the smallest is the **condition number**. OLS divides by singular values, so directions with small ones amplify noise. Ridge replaces $1/s$ by $s/(s^2+\lambda)$, which stays bounded.
+
+<Quiz
+  question={"A feature matrix has singular values 100, 10 and 0.01. Which direction gives OLS trouble?"}
+  options={["The first, because it dominates", "The third", "All equally", "None, as the rank is full"]}
+  answer={1}
+  explanation={"OLS multiplies the noise in that direction by $1/0.01=100$. Full rank guarantees a unique solution and says nothing about its stability."}
+/>

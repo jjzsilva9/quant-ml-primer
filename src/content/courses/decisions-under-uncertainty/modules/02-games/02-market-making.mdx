@@ -1,0 +1,59 @@
+---
+title: Quote two prices
+order: 2
+minutes: 16
+summary: Make a market on dice, then adjust when people trade with you.
+objectives:
+- Quote a bid and ask around fair value
+- Move quotes to manage inventory
+teaches:
+- market-making
+---
+
+I roll three dice in secret. You must name a price at which you will buy the total and a higher price at which you will sell it.
+
+<Quiz
+  question={"What is the fair value to centre on?"}
+  options={["9", "10", "10.5", "11"]}
+  answer={2}
+  explanation={"Three dice average $3\\times3.5=10.5$. If you quote \"10 at 11\", you buy at 10 and sell at 11, making 0.5 on average against someone trading at random."}
+/>
+
+## The parts of a quote
+
+Your **bid** is what you pay and your **ask** is what you charge. The gap, the **spread**, is your pay for the risk. How wide should it be?
+
+- Wider when the value is more uncertain. Three dice have standard deviation $\sqrt{3\times35/12}=2.96$.
+- Wider when your counterparty may know more than you.
+- Tighter when others compete for the same trades.
+
+<Quiz
+  question={"One of the three dice is shown and it is a 6. Where is fair value now?"}
+  options={["10.5", "13", "12", "16.5"]}
+  answer={1}
+  explanation={"$6+7=13$. Also narrow your spread: only two dice remain uncertain, with standard deviation 2.42."}
+/>
+
+## Inventory shifts your quotes
+
+You quoted 10 at 11 and someone bought from you twice. You have sold two units at 11 and are now exposed: you lose if the total is high. Two separate reasons push your quotes up. Buying interest may carry information, and you would like to buy units back to cut your risk. You could quote 10.4 at 11.4, which makes your bid more attractive to sellers.
+
+Moving quotes to attract trades that shrink your position is called **skewing**.
+
+<Quiz
+  question={"You are short several units and *know* that the buyers were trading at random. Should fair value change?"}
+  options={["Yes, upwards", "No, but you may still skew quotes to cut risk", "Yes, downwards", "You should stop quoting"]}
+  answer={1}
+  explanation={"Random trades contain no information, so fair value stays. Skewing then has a cost in expected profit, and you accept it to lower the risk."}
+/>
+
+## Talk through the reasoning
+
+Say your fair value and how you got it, then your width, then what each trade tells you. In a sequence of such rounds the usual mistakes are leaving quotes unmoved after several trades on the same side, and forgetting your running position.
+
+<Quiz
+  question={"You bought 3 units at 9 and sold 1 at 12. The total turns out to be 8. What is your profit?"}
+  options={["−3", "+1", "0", "−1"]}
+  answer={1}
+  explanation={"Buying: $3\\times(8-9)=-3$. Selling: $12-8=+4$. Total $+1$."}
+/>

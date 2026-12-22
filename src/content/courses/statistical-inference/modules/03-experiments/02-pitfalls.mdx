@@ -1,0 +1,56 @@
+---
+title: How good experiments go wrong
+order: 2
+minutes: 16
+summary: Peeking, interference, ratio metrics, and using old data to cut noise.
+objectives:
+- Explain why peeking raises false positives
+- Reduce variance using pre-experiment data
+teaches:
+- experiment-pitfalls
+---
+
+There is no real difference between A and B. You check the p-value every day for 20 days and stop as soon as it falls below 0.05.
+
+<Quiz
+  question={"How often do you declare a winner?"}
+  options={["5%", "About 10%", "About 25%", "100%"]}
+  answer={2}
+  explanation={"Each look is another chance to cross the line. With 20 looks the false positive rate is about 25%. It is below $1-0.95^{20}=64\\%$ because successive looks share most of their data."}
+/>
+
+## Decide when to stop before you start
+
+Fix the sample size and look once, or use a sequential method that widens the threshold to pay for each look. Watching for serious harm is fine; it needs its own strict threshold.
+
+## Remove noise you could have predicted
+
+Some users always spend a lot. Their spending adds noise that has nothing to do with the treatment. If you know $X$, the same metric from *before* the experiment, adjust the outcome:
+
+$$
+Y_{\text{adj}}=Y-\theta(X-\bar X),\qquad\theta=\frac{\operatorname{Cov}(X,Y)}{\operatorname{Var}(X)} .
+$$
+
+$X$ cannot be affected by the treatment, so the comparison stays unbiased. The variance falls by a factor of $1-\rho^2$, where $\rho$ is the correlation of $X$ and $Y$. This is **CUPED**. $\theta$ is the regression slope from the last module.
+
+<Quiz
+  question={"Pre-period and experiment-period spending correlate at 0.7. How does the required sample size change?"}
+  options={["Falls by about 30%", "Falls by about 50%", "Falls by about 70%", "Unchanged"]}
+  answer={1}
+  explanation={"$1-0.7^2=0.51$, so you need about half the users."}
+/>
+
+## When users affect each other
+
+In a messaging app, giving A a new feature changes how much A messages B, who is in the control group. The groups are no longer independent, and the measured difference misses the spillover. Randomise whole clusters, such as friend groups or cities, and accept the smaller effective sample.
+
+## Short-term lifts can be misleading
+
+A new design gets extra clicks because it is new. Plot the effect by days since first exposure: a **novelty effect** fades. Also watch what the metric leaves out. Raising clicks by showing sensational content can lower retention a month later, so pair the target with guardrail metrics.
+
+<Quiz
+  question={"A new ranking raises clicks per session by 4% and lowers sessions per user by 3%. What do you conclude?"}
+  options={["Ship it, since clicks matter", "Clicks per user are up only about 1%, and falling visits are a warning", "The changes cancel exactly", "The test is invalid"]}
+  answer={1}
+  explanation={"$1.04\\times0.97=1.009$. The ratio improved partly because its denominator shrank, and fewer visits may signal lower satisfaction."}
+/>

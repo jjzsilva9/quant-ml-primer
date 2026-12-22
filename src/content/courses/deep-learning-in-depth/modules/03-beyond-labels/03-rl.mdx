@@ -1,0 +1,73 @@
+---
+title: Learning from reward
+order: 3
+minutes: 17
+summary: Bellman equations, Q-learning and policy gradients on a tiny problem.
+objectives:
+- Apply one Q-learning update
+- Derive the policy gradient and explain baselines
+teaches:
+- reinforcement-learning
+---
+
+In state A, action *go* gives reward 0 and leads to B. In B, action *exit* gives reward 10 and ends. The discount is 0.9 and all values start at 0. You play A, B, end once, updating each step with learning rate 0.5.
+
+<Quiz
+  question={"What are $Q(A,go)$ and $Q(B,exit)$ after this episode?"}
+  options={["4.5 and 5", "0 and 5", "9 and 10", "0 and 10"]}
+  answer={1}
+  explanation={"When A is updated, B is still worth 0, so the target is $0+0.9\\cdot0$. Then B moves halfway to 10. Information travels back one step per visit."}
+/>
+
+## The Bellman equation
+
+$Q^*(s,a)$ is the expected discounted reward for taking $a$ in $s$ and acting optimally afterwards:
+
+$$
+Q^*(s,a)=\mathbb{E}\big[r+\gamma\max_{a'}Q^*(s',a')\big].
+$$
+
+**Q-learning** moves the current estimate towards a sampled right-hand side: $Q\leftarrow Q+\alpha\,[r+\gamma\max_{a'}Q(s',a')-Q]$. It learns about the best policy while following another, so it is **off-policy** and can reuse old experience.
+
+<Quiz
+  question={"You play the same episode again. What is $Q(A,go)$ now?"}
+  options={["2.25", "4.5", "5", "0"]}
+  answer={0}
+  explanation={"The target is $0.9\\times5=4.5$ and the estimate moves halfway from 0."}
+/>
+
+## Two failure points of deep Q-learning
+
+Combining function approximation, bootstrapped targets and off-policy data can diverge. A replay buffer breaks the correlation between consecutive samples, and a slowly updated target network stops the target from chasing itself.
+
+The maximum also picks out overestimates: the largest of several noisy values is biased upwards. Double Q-learning chooses the action with one network and evaluates it with another.
+
+## Policy gradients
+
+Instead of values, adjust the policy $\pi_\theta$ directly. Since $\nabla\pi=\pi\nabla\log\pi$,
+
+$$
+\nabla_\theta J=\mathbb{E}\big[\nabla_\theta\log\pi_\theta(a\mid s)\,(G-b(s))\big].
+$$
+
+$G$ is the return that followed the action. The **baseline** $b(s)$ can be anything that doesn't depend on the action, because $\mathbb{E}[\nabla\log\pi]=0$. It leaves the mean alone and cuts the variance. If every return lies between 100 and 101, then without a baseline every action gets a large push upwards.
+
+<Quiz
+  question={"A learned value function used as the baseline gives which family of methods?"}
+  options={["Q-learning", "Actor-critic", "Imitation learning", "Evolution strategies"]}
+  answer={1}
+  explanation={"The actor is the policy, the critic estimates the value, and $G-V(s)$ is the **advantage**. PPO adds a limit on how far each update can move the policy."}
+/>
+
+## Check that it is a reinforcement learning problem
+
+If actions don't affect future states, it is a bandit or a prediction problem, and supervised learning is far more data-efficient. Reinforcement learning fits when choices have delayed consequences, such as working a large order that moves the price it trades at.
+
+<Quiz
+  question={"You train an agent on ten years of logged data and evaluate it on simulated actions the data never contains. What is the main risk?"}
+  options={["Slow training", "Overestimated values for unseen actions", "Too much exploration", "Discounting"]}
+  answer={1}
+  explanation={"Nothing in the data corrects an optimistic guess for an untried action, and the maximum seeks out such guesses. Offline methods penalise straying from the logged behaviour."}
+/>
+
+<Exercise id="dl-qlearning" />

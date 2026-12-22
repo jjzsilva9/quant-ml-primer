@@ -1,0 +1,49 @@
+title: Order tasks by dependency
+difficulty: medium
+prompt: |-
+  Tasks are numbered `0..n-1`. Each pair `(a, b)` in `deps` means that `a` must come before `b`. Write `order(n, deps)` returning a valid order, always taking the smallest available task first, or `None` if there is a cycle.
+
+  `order(4, [(3, 1), (1, 0), (3, 2)])` returns `[3, 1, 0, 2]`.
+starter: |
+  import heapq
+
+  def order(n, deps):
+      return list(range(n))
+
+  print(order(4, [(3, 1), (1, 0), (3, 2)]))
+solution: |
+  import heapq
+
+  def order(n, deps):
+      after = [[] for _ in range(n)]
+      waiting = [0] * n
+      for a, b in deps:
+          after[a].append(b)
+          waiting[b] += 1
+      free = [i for i in range(n) if waiting[i] == 0]
+      heapq.heapify(free)
+      out = []
+      while free:
+          a = heapq.heappop(free)
+          out.append(a)
+          for b in after[a]:
+              waiting[b] -= 1
+              if waiting[b] == 0:
+                  heapq.heappush(free, b)
+      return out if len(out) == n else None
+tests:
+- name: example
+  code: |
+    got = order(4, [(3, 1), (1, 0), (3, 2)])
+    assert got == [3, 1, 0, 2], f"got {got}"
+- name: cycle
+  code: |
+    assert order(3, [(0, 1), (1, 2), (2, 1)]) is None
+- name: long chain
+  hidden: true
+  code: |
+    n = 50000
+    assert order(n, [(i + 1, i) for i in range(n - 1)]) == list(range(n - 1, -1, -1))
+hints:
+- Count how many unfinished tasks each one is waiting for.
+- Keep the free tasks in a heap. If the output is shorter than `n`, there was a cycle.

@@ -1,0 +1,54 @@
+title: 'Check: geometry and tracking'
+description: Seven questions.
+order: 2
+duration_minutes: 14
+pass_mark: 70
+shuffle: true
+questions:
+- type: numeric
+  prompt: Focal length 800 px. An object 0.5 m wide spans 100 px. How far away is it, in metres?
+  answer: 4
+  tolerance: 0.02
+  display_answer: '4'
+  explanation: $800\times0.5/100$.
+- type: numeric
+  prompt: How many point pairs, at minimum, fix a homography?
+  answer: 4
+  display_answer: '4'
+  explanation: Eight unknowns, two equations each.
+- type: numeric
+  prompt: Prediction 20 with variance 3, measurement 26 with variance 6. What is the updated estimate?
+  answer: 22
+  tolerance: 0.01
+  display_answer: '22'
+  explanation: $K=3/9$, so $20+2$.
+- type: numeric
+  prompt: What is the updated variance? (Prediction variance 3, measurement variance 6.)
+  answer: 2
+  tolerance: 0.01
+  display_answer: '2'
+  explanation: $(1-\frac13)3$.
+- type: mcq
+  prompt: A Kalman track jitters with every noisy detection. What do you change?
+  options:
+  - Raise Q
+  - Raise R
+  - Lower R
+  - Remove the prediction
+  answer: 1
+  explanation: A larger measurement variance lowers the gain.
+- type: mcq
+  prompt: Which error matters most when counting unique items on a belt?
+  options:
+  - Loose boxes
+  - Identity switches
+  - Slight calibration error
+  - Low confidence
+  answer: 1
+  explanation: A switch counts one item twice.
+- type: numeric
+  prompt: A belt runs at 2 m/s and the exposure is 1 ms. At 0.5 mm per pixel, how many pixels of motion blur are there?
+  answer: 4
+  tolerance: 0.02
+  display_answer: '4'
+  explanation: 2 mm of motion.

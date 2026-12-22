@@ -1,0 +1,25 @@
+terms:
+- term: Bias
+  definition: The difference between an estimator's mean and the true value.
+- term: Standard error
+  definition: The standard deviation of an estimate across repeated samples.
+  see_also:
+  - Bootstrap
+- term: Bootstrap
+  definition: Estimating uncertainty by resampling the data with replacement.
+  see_also:
+  - Standard error
+- term: Power
+  definition: The probability that a test detects an effect that exists.
+- term: False discovery rate
+  definition: The expected share of false positives among accepted results.
+- term: Variance inflation factor
+  definition: '$1/(1-R_j^2)$: how much correlation with other features multiplies a coefficient''s variance.'
+- term: Attenuation
+  definition: The shrinkage of a slope towards zero caused by noise in the feature.
+- term: CUPED
+  definition: Removing variance that pre-experiment data can predict.
+- term: Minimum detectable effect
+  definition: The smallest true effect a test of a given size detects with the chosen power.
+  see_also:
+  - Power

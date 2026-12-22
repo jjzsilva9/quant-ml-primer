@@ -1,0 +1,42 @@
+title: Running median
+difficulty: medium
+prompt: |-
+  Write `running_median(values)`: a list whose entry `i` is the median of `values[:i+1]`. For an even count, average the two middle values.
+
+  `running_median([5, 2, 8, 1])` returns `[5, 3.5, 5, 3.5]`.
+starter: |
+  import heapq
+
+  def running_median(values):
+      return []
+
+  print(running_median([5, 2, 8, 1]))
+solution: |
+  import heapq
+
+  def running_median(values):
+      low, high, out = [], [], []
+      for v in values:
+          heapq.heappush(low, -v)
+          heapq.heappush(high, -heapq.heappop(low))
+          if len(high) > len(low):
+              heapq.heappush(low, -heapq.heappop(high))
+          out.append(-low[0] if len(low) > len(high) else (high[0] - low[0]) / 2)
+      return out
+tests:
+- name: example
+  code: |
+    got = running_median([5, 2, 8, 1])
+    assert got == [5, 3.5, 5, 3.5], f"got {got}"
+- name: matches statistics.median
+  code: |
+    import random, statistics
+    random.seed(0); v = [random.randint(-50, 50) for _ in range(200)]
+    assert running_median(v) == [statistics.median(v[:i + 1]) for i in range(200)]
+- name: fast on long input
+  hidden: true
+  code: |
+    assert running_median(list(range(100001)))[-1] == 50000
+hints:
+- Store the lower half as negated values so that its largest is at index 0.
+- Push onto `low`, move its largest to `high`, then rebalance if `high` is longer.

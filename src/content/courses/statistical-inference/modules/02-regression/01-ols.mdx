@@ -1,0 +1,56 @@
+---
+title: Least squares is a projection
+order: 1
+minutes: 16
+summary: Coefficients, residuals and R squared from one picture.
+objectives:
+- Derive the OLS solution from orthogonality
+- Relate slope, correlation and R squared
+teaches:
+- ols-regression
+---
+
+You regress $y$ on $x$ and get slope 0.5. Both variables have been standardised. Then you regress $x$ on $y$.
+
+<Quiz
+  question={"What is the second slope?"}
+  options={["0.5", "2", "0.25", "It cannot be known"]}
+  answer={0}
+  explanation={"For standardised variables both slopes equal the correlation. The answer 2 inverts the line, but each regression minimises errors in a different direction, so neither line is the inverse of the other."}
+/>
+
+## Residuals are orthogonal to the features
+
+Stack the data into a matrix $X$ with one row per observation. Fitted values $X\beta$ can only lie in the space spanned by the columns of $X$. The closest such point to $y$ is its projection, and the error vector is then perpendicular to every column:
+
+$$
+X^\top(y-X\hat\beta)=0\quad\Rightarrow\quad\hat\beta=(X^\top X)^{-1}X^\top y .
+$$
+
+With one centred feature this is $\hat\beta=\frac{\sum x_iy_i}{\sum x_i^2}=\rho\frac{\sigma_y}{\sigma_x}$: the covariance divided by the variance of $x$.
+
+Take $x=(-1,0,1)$ and $y=(-1,1,3)$, whose mean is 1. The slope is $\frac{1+0+3}{2}=2$ and the intercept 1. The residuals are all zero, as the points lie on a line.
+
+## R squared is a squared cosine
+
+$R^2=1-\frac{\text{residual sum of squares}}{\text{total sum of squares}}$. In the centred picture it is the squared cosine of the angle between $y$ and its projection. With one feature it equals $\rho^2$.
+
+<Quiz
+  question={"You add a column of random noise to a regression with 100 rows. What happens to $R^2$ on the training data?"}
+  options={["It falls", "It never falls, and usually rises", "It is unchanged", "It rises only if the noise is correlated with the target in the population"]}
+  answer={1}
+  explanation={"Projecting onto a larger space can only get closer. With 100 rows and pure noise, each column adds about $1/99$ to $R^2$ on average."}
+/>
+
+## Which assumptions buy what
+
+Unbiased coefficients need errors with mean zero given $X$. The usual standard errors, $\hat\sigma^2(X^\top X)^{-1}$, also need errors with equal variance and no correlation. With those two, OLS has the lowest variance among linear unbiased estimators (Gauss-Markov). Normality is only needed for exact tests in small samples.
+
+<Quiz
+  question={"You duplicate every row of your dataset and rerun OLS. What happens to the reported t-statistics?"}
+  options={["They stay the same", "They grow by about $\\sqrt2$", "They double", "They shrink"]}
+  answer={1}
+  explanation={"The coefficients are unchanged, but the formula believes it has twice the data, so standard errors shrink by $\\sqrt2$. Nothing was learned. The copies break the no-correlation assumption, and overlapping return windows do the same in practice."}
+/>
+
+<Exercise id="si-ols" />

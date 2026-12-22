@@ -1,0 +1,61 @@
+---
+title: Fit it on the device
+order: 3
+minutes: 16
+summary: Find the bottleneck, then batch, quantise or simplify.
+objectives:
+- Separate latency from throughput
+- Explain quantisation and its risks
+teaches:
+- edge-deployment
+---
+
+A camera runs at 60 frames per second. Per frame: decode 4 ms, resize on the CPU 9 ms, network 12 ms, NMS and tracking 3 ms. The stages run one after another.
+
+<Quiz
+  question={"Can you keep up?"}
+  options={["Yes, since the network takes 12 ms", "No: 28 ms per frame against a budget of 16.7 ms", "Yes, with 5 ms to spare", "Only with a second GPU"]}
+  answer={1}
+  explanation={"The stages add to 28 ms, which is about 36 frames per second. The network alone would fit."}
+/>
+
+## Latency and throughput
+
+**Latency** is the time from capture to answer for one frame. **Throughput** is the number of frames finished per second. Run the stages in parallel as a pipeline, each on its own frame, and throughput is set by the slowest stage: $1/0.012=83$ frames per second. Latency stays at 28 ms or a little more.
+
+Which one matters depends on the use. A robot arm 500 mm downstream of the camera, on a belt at 3 m/s, has 167 ms. Within that budget, a steady latency is worth more than a low average, because the arm must know where the item is. Attach a timestamp to every frame.
+
+<Quiz
+  question={"You raise the batch size from 1 to 8 on a live camera. What is the effect?"}
+  options={["Lower latency, higher throughput", "Higher latency, higher throughput", "Both unchanged", "Lower throughput"]}
+  answer={1}
+  explanation={"The first frame waits for seven more. With eight cameras, you can batch across them and avoid the wait."}
+/>
+
+## Measure before optimising
+
+Here moving the resize to the GPU or a hardware unit saves more than shrinking the network by 30%. Copies between CPU and GPU memory are a common hidden cost, and frameworks such as DeepStream keep frames on the device throughout. When timing, warm up first, wait for the GPU to finish, and report the 99th percentile as well as the mean.
+
+## Quantisation
+
+Storing weights and activations as 8-bit integers in place of 32-bit floats cuts memory by four and speeds up supported hardware. Each value is mapped by $q=\text{round}(x/s)+z$, with a scale $s$ and offset $z$.
+
+**Post-training quantisation** picks the scales from a few hundred representative images. **Quantisation-aware training** simulates the rounding during training and recovers accuracy where the first loses too much. A single extreme activation stretches the scale and leaves few levels for the rest: with a range of $\pm100$ and most values within $\pm1$, only about three levels are used. Per-channel scales and clipping help.
+
+<Quiz
+  question={"After quantisation, mAP falls from 0.50 to 0.31. What should you check first?"}
+  options={["Train a larger model", "Whether calibration images match real inputs, and which layers lose most", "The learning rate", "The number of classes"]}
+  answer={1}
+  explanation={"A large drop usually comes from poor ranges or a few sensitive layers, often the output heads. Keep those in 16-bit."}
+/>
+
+## Other levers
+
+Lower input resolution cuts cost roughly with the square, and hurts small objects. Distillation trains a small model to match a large one. Running the detector on every third frame and tracking between them cuts the load by two thirds, if motion is predictable.
+
+<Quiz
+  question={"Halving the input width and height changes the cost of a convolutional network by about how much?"}
+  options={["Half", "A quarter", "An eighth", "No change"]}
+  answer={1}
+  explanation={"The work is proportional to the number of positions, which falls by four."}
+/>

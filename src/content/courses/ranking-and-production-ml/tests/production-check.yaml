@@ -1,0 +1,55 @@
+title: 'Check: production'
+description: Six questions.
+order: 2
+duration_minutes: 12
+pass_mark: 70
+shuffle: true
+questions:
+- type: mcq
+  prompt: Offline accuracy is high and live accuracy is low from day one. First suspect?
+  options:
+  - Concept drift
+  - Training-serving skew
+  - Seasonality
+  - Too much data
+  answer: 1
+  explanation: Drift takes time. Day-one gaps come from differing inputs or leakage offline.
+- type: numeric
+  prompt: A bin holds 20% of training data and 40% of live data. What does it contribute to PSI?
+  answer: 0.1386294
+  tolerance: 0.002
+  display_answer: '0.139'
+  explanation: $(0.4-0.2)\ln2$.
+- type: mcq
+  prompt: What does shadow mode *not* tell you?
+  options:
+  - Latency
+  - Crash rate
+  - Whether users prefer the results
+  - Disagreement with the old model
+  answer: 2
+  explanation: Users never see its output.
+- type: numeric
+  prompt: Each of 5 parallel calls is slow 2% of the time, independently. What percentage of pages wait for a slow call?
+  answer: 9.6079203
+  tolerance: 0.1
+  display_answer: '9.6'
+  explanation: $1-0.98^5$.
+- type: mcq
+  prompt: The fraud rate doubles while the pattern for each case stays the same. What is this?
+  options:
+  - Covariate shift
+  - Label shift
+  - Concept drift
+  - Skew
+  answer: 1
+  explanation: The base rate moved, so probabilities need recalibrating.
+- type: mcq
+  prompt: Which step makes a rerun safe?
+  options:
+  - Appending rows
+  - Overwriting a dated partition
+  - Deleting logs
+  - Retrying faster
+  answer: 1
+  explanation: Repeating it gives the same final state.

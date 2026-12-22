@@ -1,0 +1,3 @@
+title: Attention and sequence models
+order: 2
+description: Derive attention, count its cost and choose between architectures.

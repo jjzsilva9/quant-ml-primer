@@ -1,0 +1,33 @@
+title: Expected wait for a run of heads
+difficulty: medium
+prompt: |-
+  A coin lands heads with probability `p`. Write `expected_run(k, p)`: the expected number of flips until `k` heads in a row.
+
+  `expected_run(2, 0.5)` returns `6.0`. Use a recursion on `k` in place of a simulation.
+starter: |
+  def expected_run(k, p):
+      pass
+
+  print(expected_run(2, 0.5))
+solution: |
+  def expected_run(k, p):
+      e = 0.0
+      for _ in range(k):
+          e = (e + 1) / p
+      return e
+tests:
+- name: two fair heads
+  code: |
+    got = expected_run(2, 0.5)
+    assert got is not None and abs(got - 6) < 1e-9, f"expected 6, got {got}"
+- name: one head is geometric
+  code: |
+    assert abs(expected_run(1, 0.25) - 4) < 1e-9
+- name: five in a row
+  hidden: true
+  code: |
+    assert abs(expected_run(5, 0.5) - 62) < 1e-9
+hints:
+- Let $E_{k}$ be the answer. To get $k$ in a row you first need $k-1$ in a row, then one more flip.
+- That last flip fails with probability $1-p$ and sends you back to the start.
+- '"Solve $E_k = E_{k-1} + 1 + (1-p)E_k$ for $E_k$."'

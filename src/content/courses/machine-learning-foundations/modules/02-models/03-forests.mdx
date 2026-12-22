@@ -1,0 +1,46 @@
+---
+title: Trees and random forests
+order: 3
+minutes: 14
+summary: Grow deep trees, make them disagree, then average.
+objectives:
+- Compute the gain of a split
+- Explain what bagging and feature sampling each do
+teaches:
+- trees-and-forests
+---
+
+A node holds 10 examples, 5 of each class. Split A gives children (5,0) and (0,5). Split B gives (4,1) and (1,4).
+
+<Quiz
+  question={"What is the Gini impurity of the parent and of each child under split B?"}
+  options={["0.5 and 0.32", "0.5 and 0.2", "1 and 0.8", "0.25 and 0.16"]}
+  answer={0}
+  explanation={"Gini is $1-\\sum p_k^2$. The parent has $1-0.5=0.5$; each child has $1-(0.64+0.04)=0.32$. The 0.2 is the error rate of the child."}
+/>
+
+## A tree is a greedy sequence of questions
+
+At each node the tree tries every feature and threshold, and keeps the split that lowers the size-weighted impurity most. Split A gains 0.5 and split B gains 0.18. Greedy search is fast and can miss a pair of splits that only help together, as in XOR.
+
+Trees need no feature scaling, since only the order of values matters. They cannot extrapolate: a leaf predicts an average of training targets, so predictions never leave the training range.
+
+<Quiz
+  question={"You take the logarithm of a positive feature before training a tree. What changes?"}
+  options={["Accuracy improves", "Nothing about how it can partition the training data", "The tree becomes deeper", "The tree extrapolates"]}
+  answer={1}
+  explanation={"A monotonic transform keeps the order, so the same partitions are available. Thresholds between points can shift slightly."}
+/>
+
+## Averaging only helps if the trees disagree
+
+A deep tree has low bias and high variance. **Bagging** trains each tree on a bootstrap sample and averages them. The variance of the average of $B$ trees with variance $\sigma^2$ and correlation $\rho$ is $\rho\sigma^2+\frac{1-\rho}{B}\sigma^2$. More trees remove the second term. The first remains, so a **random forest** also considers only a random subset of features at each split, which lowers $\rho$.
+
+Each bootstrap sample misses about $e^{-1}\approx37\%$ of the rows. Predicting those rows with the trees that never saw them gives the **out-of-bag** error, a validation estimate for free.
+
+<Quiz
+  question={"A forest has 200 trees. You grow 2,000. What do you expect?"}
+  options={["Overfitting", "Slightly lower variance, then a plateau", "Lower bias", "Higher correlation between trees"]}
+  answer={1}
+  explanation={"Extra trees shrink the second term, which is already small. The number of trees is not a source of overfitting in a forest."}
+/>

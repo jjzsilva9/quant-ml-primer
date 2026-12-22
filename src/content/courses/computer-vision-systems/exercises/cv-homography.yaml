@@ -1,0 +1,41 @@
+title: Estimate a homography
+difficulty: hard
+prompt: |-
+  Write `fit_homography(src, dst)` for `(n, 2)` arrays with `n >= 4`. For each pair $(x,y)\to(u,v)$, add the rows
+
+  $(-x,-y,-1,0,0,0,ux,uy,u)$ and $(0,0,0,-x,-y,-1,vx,vy,v)$.
+
+  Take the right singular vector for the smallest singular value, reshape it to `(3, 3)` and divide by the bottom-right entry.
+starter: |
+  import numpy as np
+
+  def fit_homography(src, dst):
+      return np.eye(3)
+
+  sq = np.array([[0, 0], [1, 0], [1, 1], [0, 1]], dtype=float)
+  print(fit_homography(sq, sq * 2 + 3))
+solution: |
+  import numpy as np
+
+  def fit_homography(src, dst):
+      rows = []
+      for (x, y), (u, v) in zip(src, dst):
+          rows.append([-x, -y, -1, 0, 0, 0, u * x, u * y, u])
+          rows.append([0, 0, 0, -x, -y, -1, v * x, v * y, v])
+      H = np.linalg.svd(np.array(rows, dtype=float))[2][-1].reshape(3, 3)
+      return H / H[2, 2]
+tests:
+- name: scale and shift
+  code: |
+    import numpy as np
+    sq = np.array([[0, 0], [1, 0], [1, 1], [0, 1]], dtype=float); H = fit_homography(sq, sq * 2 + 3)
+    assert np.allclose(H, [[2, 0, 3], [0, 2, 3], [0, 0, 1]], atol=1e-8), f"got {H}"
+- name: perspective from extra points
+  code: |
+    import numpy as np
+    T = np.array([[1.2, 0.1, 5], [-0.2, 0.9, 3], [0.01, 0.02, 1]]); P = np.random.default_rng(0).uniform(0, 10, (12, 2))
+    q = np.c_[P, np.ones(12)] @ T.T; H = fit_homography(P, q[:, :2] / q[:, 2:])
+    assert np.allclose(H, T, atol=1e-6), f"got {H}"
+hints:
+- '"`np.linalg.svd(A)[2][-1]` is the vector you need."'
+- Check with the unit square before trying perspective.

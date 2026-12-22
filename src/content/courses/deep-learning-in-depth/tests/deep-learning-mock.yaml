@@ -1,0 +1,117 @@
+title: 'Mock test: deep learning'
+description: Fourteen questions across the course and earlier material.
+order: 3
+duration_minutes: 26
+pass_mark: 65
+shuffle: true
+questions:
+- type: numeric
+  prompt: In a contrastive batch with 1,000 candidates, what loss does a collapsed encoder have?
+  answer: 6.9077553
+  tolerance: 0.02
+  display_answer: '6.91'
+  explanation: $\ln1000$.
+- type: numeric
+  prompt: In diffusion, $\bar\alpha_t=0.36$. What is the coefficient on the clean image?
+  answer: 0.6
+  tolerance: 0.002
+  display_answer: '0.6'
+  explanation: $\sqrt{0.36}$.
+- type: mcq
+  prompt: Raising classifier-free guidance usually has what effect?
+  options:
+  - More diverse samples
+  - Closer prompt match with less diversity
+  - Faster sampling
+  - Lower training loss
+  answer: 1
+  explanation: It extrapolates towards the conditional prediction.
+- type: mcq
+  prompt: Subtracting a state-dependent baseline in a policy gradient changes what?
+  options:
+  - The mean of the gradient
+  - The variance of its estimate
+  - The optimal policy
+  - The discount
+  answer: 1
+  explanation: The expected score is zero, so the mean is unaffected.
+- type: numeric
+  prompt: Q = 4, reward 1, next-state maximum 10, discount 0.9, learning rate 0.1. What is the new Q?
+  answer: 4.6
+  tolerance: 0.01
+  display_answer: '4.6'
+  explanation: Target 10; $4+0.1\times6$.
+- type: mcq
+  prompt: A model trained in 16-bit floats shows NaN in the loss after an exp. Which fix addresses the cause?
+  options:
+  - Larger batch
+  - Compute the loss from logits with a log-sum-exp
+  - More epochs
+  - Remove weight decay
+  answer: 1
+  explanation: It avoids forming huge exponentials.
+- type: mcq
+  prompt: Training loss falls smoothly, validation loss rises after epoch 5. What is the cheapest sensible action?
+  options:
+  - Train longer
+  - Keep the checkpoint from epoch 5
+  - Increase model width
+  - Remove dropout
+  answer: 1
+  explanation: Early stopping, then consider regularisation or data.
+- type: mcq
+  prompt: You freeze a pretrained encoder and train a linear head on 500 examples. Why might this beat fine-tuning everything?
+  options:
+  - Lower variance with few examples
+  - Lower bias
+  - Better hardware
+  - It always wins
+  answer: 0
+  explanation: Far fewer parameters are estimated from little data.
+- type: numeric
+  prompt: A transformer has width 512. About how many millions of parameters are in one block with 4× expansion?
+  answer: 3.145728
+  tolerance_pct: 3.0
+  display_answer: '3.15'
+  explanation: $12d^2$.
+- type: mcq
+  prompt: Why use a target network in DQN?
+  options:
+  - To explore more
+  - To hold the regression target still for a while
+  - To save memory
+  - To make it on-policy
+  answer: 1
+  explanation: Otherwise each update moves its own target.
+- type: mcq
+  prompt: Which objective can collapse to a constant without extra measures?
+  options:
+  - Masked reconstruction
+  - Matching two views with no negatives
+  - Next-token prediction
+  - Supervised classification
+  answer: 1
+  explanation: A constant matches itself perfectly.
+- type: mcq
+  prompt: Dropping L2 inside Adam in favour of AdamW changes which behaviour?
+  options:
+  - Decay becomes independent of gradient scale
+  - Momentum is removed
+  - Bias correction is removed
+  - The learning rate becomes adaptive
+  answer: 0
+  explanation: The decay is applied outside the adaptive scaling.
+- type: numeric
+  prompt: A network with 12 equal residual-free layers scales gradients by 0.5 per layer. What is the reduction factor over all layers, as a power of two (enter the exponent)?
+  answer: 12
+  display_answer: '12'
+  explanation: $2^{-12}$.
+- type: mcq
+  prompt: A classifier outputs 0.99 confidence on many wrong answers. Which post-hoc fix leaves accuracy unchanged?
+  options:
+  - Temperature scaling
+  - Retraining with dropout
+  - Label smoothing
+  - A new architecture
+  answer: 0
+  explanation: One temperature keeps the ranking of classes.

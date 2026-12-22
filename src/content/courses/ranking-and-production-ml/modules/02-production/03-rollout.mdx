@@ -1,0 +1,47 @@
+---
+title: Launch in small steps
+order: 3
+minutes: 13
+summary: Shadow, canary, experiment, and a way back.
+objectives:
+- Order the stages of a rollout
+- Define rollback conditions in advance
+teaches:
+- safe-rollout
+---
+
+Your new model wins offline by 2%. Marketing wants it live today.
+
+<Quiz
+  question={"What is the least risky next step?"}
+  options={["Release to everyone and watch", "Run it in shadow on live traffic without using its output", "Release to half the users", "Retest offline"]}
+  answer={1}
+  explanation={"Shadow mode reveals latency problems, skew and crashes at no cost to users. It cannot tell you whether people like the result."}
+/>
+
+## Four stages
+
+1. **Shadow.** The new model scores real requests and its answers are only logged. Compare latency, errors and disagreement with the current model.
+2. **Canary.** Send 1% of traffic to it. The aim is to catch serious failures, with automatic rollback on error rate or latency.
+3. **Experiment.** A randomised split, sized in advance, decides whether it is better.
+4. **Ramp and hold.** Raise to 100%, keeping a small group on the old model to measure long-term effects.
+
+Rolling back must be quick: keep the old model loaded and switch by configuration. A change that also alters a stored format cannot be undone by switching the model, so separate the two.
+
+<Quiz
+  question={"A canary at 1% shows engagement up 6% after two hours. What do you conclude?"}
+  options={["Ship", "Little: it is a safety check, too small and short to measure benefit", "The model is broken", "Run it at 2%"]}
+  answer={1}
+  explanation={"Two hours covers one time of day and a novelty period. The canary was sized to find breakage."}
+/>
+
+## Plan for failure
+
+Decide what happens when the model times out: a cached result, a simpler model or a popular-items list. Set the timeout inside the page's latency budget, because an answer that arrives late is a failure.
+
+<Quiz
+  question={"The ranker has a mean latency of 30 ms and a 99th percentile of 400 ms. A page makes 10 calls in parallel and waits for all. How often does it wait at least 400 ms?"}
+  options={["1%", "About 10%", "50%", "Never"]}
+  answer={1}
+  explanation={"$1-0.99^{10}=9.6\\%$. Fan-out turns a rare delay into a common one, so tail latency deserves its own target."}
+/>

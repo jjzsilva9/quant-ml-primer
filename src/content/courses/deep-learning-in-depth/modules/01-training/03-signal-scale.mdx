@@ -1,0 +1,50 @@
+---
+title: Keep the signal at a sensible size
+order: 3
+minutes: 15
+summary: Initialisation, normalisation and residual connections solve one shared problem.
+objectives:
+- Derive the variance-preserving initialisation
+- Compare batch and layer normalisation
+teaches:
+- normalisation-residuals
+---
+
+A linear layer has 256 inputs with variance 1 and independent weights with variance 1. No activation.
+
+<Quiz
+  question={"What is the standard deviation of each output?"}
+  options={["1", "4", "16", "256"]}
+  answer={2}
+  explanation={"Variances of independent terms add, giving 256, whose square root is 16. After ten such layers activations are of order $16^{10}\\approx10^{12}$."}
+/>
+
+## Initialisation: divide by the number of inputs
+
+For $y=\sum_{j=1}^{n}w_jx_j$ with zero-mean independent terms, $\operatorname{Var}(y)=n\operatorname{Var}(w)\,\mathbb{E}[x^2]$. To keep the scale, set $\operatorname{Var}(w)=1/n$. ReLU zeroes half of a symmetric input and halves $\mathbb{E}[x^2]$, so He initialisation uses $2/n$.
+
+## Normalisation: enforce the scale during training
+
+**Batch normalisation** standardises each feature using the mean and variance over the batch, then applies a learned scale and shift. **Layer normalisation** standardises each example over its own features.
+
+The difference shows at inference. Batch norm needs stored running averages, since a single example has no batch, and it breaks when training batches are tiny or test data has shifted. Layer norm behaves the same in both modes and suits sequences of varying length.
+
+<Quiz
+  question={"A model with batch norm has excellent training loss, but outputs change for the same image depending on what else is in the batch at test time. What is wrong?"}
+  options={["Too few layers", "The model is still in training mode", "Weight decay is too high", "The image is corrupt"]}
+  answer={1}
+  explanation={"In training mode, batch statistics come from the other images. Evaluation mode uses running averages."}
+/>
+
+## Residual connections: give gradients a direct route
+
+A block computes $x+f(x)$. Its Jacobian is $I+\partial f/\partial x$, so the backward signal contains a copy that passes through unchanged. A product over layers of $(I+J_i)$ expands into a sum over paths, many of them short, and the gradient no longer depends on every layer multiplying well.
+
+In a transformer, **pre-norm** blocks compute $x+f(\text{norm}(x))$, leaving that direct route untouched. The original post-norm order places a normalisation on it, which makes deep models need careful warm-up.
+
+<Quiz
+  question={"Why did very deep plain networks have higher *training* error than shallower ones before residual connections?"}
+  options={["Overfitting", "They were harder to optimise", "Too little data", "Fewer parameters"]}
+  answer={1}
+  explanation={"Overfitting would lower training error. The deeper network could represent the shallower one by setting extra layers to the identity, but the optimiser could not find that. With $x+f(x)$, the identity needs only $f=0$."}
+/>

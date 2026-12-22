@@ -1,0 +1,60 @@
+---
+title: Maximums, minimums and ranks
+order: 4
+minutes: 14
+summary: Use "all of them are below x" and symmetry between ranks.
+objectives:
+- Derive the distribution of a maximum
+- Use symmetry to answer rank questions without integrals
+teaches:
+- order-statistics
+---
+
+Pick three independent uniform numbers between 0 and 1.
+
+<Quiz
+  question={"What is the expected value of the largest?"}
+  options={["0.5", "2/3", "3/4", "0.9"]}
+  answer={2}
+  explanation={"Three points cut the interval into four gaps with equal means, $1/4$ each. The largest sits after three gaps, at $3/4$."}
+/>
+
+## The maximum is below x when everything is
+
+For independent draws with distribution function $F$,
+
+$$
+P(\max\le x)=F(x)^n,\qquad P(\min>x)=(1-F(x))^n .
+$$
+
+For three uniforms the maximum has distribution $x^3$ and density $3x^2$, so its mean is $\int_0^1x\cdot3x^2\,dx=3/4$. This matches the gap argument. In general the $k$-th smallest of $n$ uniforms has mean $k/(n+1)$.
+
+<Quiz
+  question={"You roll two dice and keep the higher. What is the probability that it is a 6?"}
+  options={["1/6", "1/3", "11/36", "25/36"]}
+  answer={2}
+  explanation={"$1-(5/6)^2=11/36$. The answer 1/3 adds the two chances and counts double six twice."}
+/>
+
+## Ranks need no distribution at all
+
+Draw ten independent values from any continuous distribution. The chance that the last is the largest is $1/10$, because each of the ten is equally likely to be. The chance that the $k$-th value sets a new record is $1/k$, so the expected number of records in $n$ draws is
+
+$$
+1+\tfrac12+\dots+\tfrac1n\approx\ln n+0.58 .
+$$
+
+In 1,000 daily values you expect about 7.5 records with no trend at all.
+
+## Extremes grow with the number of tries
+
+The largest of $n$ standard normals is roughly $\sqrt{2\ln n}$. For 1,000 tries that is 3.7, a slight overestimate of the true mean of 3.24. Test 1,000 useless ideas and the best will look three standard deviations good.
+
+<Quiz
+  question={"You test 100 strategies with no real edge and report the best z-score. What do you expect to see, roughly?"}
+  options={["0", "1", "2.5", "5"]}
+  answer={2}
+  explanation={"The mean of the largest of 100 standard normals is 2.51. A z-score of 2.5 is unremarkable once you count the tries. Expecting 0 confuses a typical strategy with the best one."}
+/>
+
+<Exercise id="pp-expected-max" />

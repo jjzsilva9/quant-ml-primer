@@ -1,0 +1,52 @@
+---
+title: The data watches itself
+order: 4
+minutes: 15
+summary: Position bias, exploration and feedback loops.
+objectives:
+- Correct clicks for position
+- Explain why a system needs exploration
+teaches:
+- feedback-bias
+---
+
+The same item gets a 10% click rate at position 1 and 2% at position 5.
+
+<Quiz
+  question={"What does this say about the item's relevance?"}
+  options={["It became less relevant", "Nothing by itself: fewer people looked at position 5", "Position 1 is better designed", "The item is bad"]}
+  answer={1}
+  explanation={"A click needs the user to look *and* like it. $P(\\text{click})=P(\\text{seen}\\mid\\text{position})\\times P(\\text{like}\\mid\\text{item})$."}
+/>
+
+## Undo the effect of position
+
+Treat raw clicks as relevance and the model learns to repeat the old ranking. Two corrections are common:
+
+**Inverse propensity weighting** divides each click by the probability that its position was seen. If position 5 is seen a fifth as often as position 1, one click there counts as five. The estimate is then unbiased, with high variance where the probability is small, so weights are capped.
+
+**Position as a feature** adds position in training and sets it to a constant when serving, so the model can assign the effect of position to position.
+
+The probabilities can be measured by swapping items between positions at random for a small share of traffic.
+
+<Quiz
+  question={"Position 1 is seen by everyone and position 3 by 40%. Item B gets 3 clicks in 100 displays at position 3, item A 6 in 100 at position 1. Which is more relevant?"}
+  options={["A", "B", "Equal", "Cannot say"]}
+  answer={1}
+  explanation={"$3/0.4=7.5$ against 6 per 100."}
+/>
+
+## Loops
+
+The system learns only from what it shows. An item that starts with a poor estimate is never shown, so its estimate is never corrected. Popular items gather more data and are shown even more.
+
+**Exploration** breaks the loop by spending a little traffic on uncertain items. $\epsilon$-greedy picks at random a small fraction of the time. **Thompson sampling** draws a plausible value for each item from its posterior and shows the highest, so uncertain items get tried and clearly bad ones fade away.
+
+<Quiz
+  question={"Item A has 500 successes in 1,000 tries and B has 5 in 10. Under Thompson sampling with uniform priors, which is shown more often over the next few rounds?"}
+  options={["Always A", "Always B", "About equally often, with B's draws spreading much wider", "Neither"]}
+  answer={2}
+  explanation={"Both posteriors centre on 0.5, so each wins about half the time. B's quickly narrows as it gets data. With a third, better item at 0.6, B would win far more often than A."}
+/>
+
+<Exercise id="rp-ips" />

@@ -1,0 +1,34 @@
+title: Decisions Under Uncertainty
+subtitle: Mental maths, betting, market making and options from scratch
+description: Fast arithmetic, sizing bets, quoting prices and the first ideas of option pricing. Finance terms are explained as they appear, and the examples are teaching games, not investment advice.
+level: intermediate
+estimated_hours: 6
+tags:
+- mental-maths
+- game-theory
+- options
+accent: '#a16207'
+order: 6
+prerequisites:
+- probability-problems
+assumes:
+- expectation
+- conditional-expectation
+- bayes-rule
+- normal-and-clt
+- random-walks
+- calculus
+- python-basics
+revisits:
+- order-statistics
+sources:
+- title: Topics in Mathematics with Applications in Finance (18.S096)
+  author: MIT OpenCourseWare
+  url: https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/
+  kind: course
+  note: Scope of the option pricing module.
+- title: Introduction to Probability
+  author: Charles M. Grinstead & J. Laurie Snell
+  url: https://math.dartmouth.edu/~prob/prob/prob.pdf
+  kind: textbook
+  note: Background for the betting material.

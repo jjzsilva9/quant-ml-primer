@@ -1,0 +1,73 @@
+---
+title: Restructure before you calculate
+order: 1
+minutes: 12
+summary: A handful of rewrites that cover most fast arithmetic.
+objectives:
+- Multiply two-digit numbers quickly
+- Convert fractions and percentages on sight
+teaches:
+- mental-arithmetic
+---
+
+Work out $48\times52$ in your head before reading on.
+
+<Quiz
+  question={"What is $48\\times52$?"}
+  options={["2,396", "2,496", "2,504", "2,596"]}
+  answer={1}
+  explanation={"Both are 2 away from 50, so it is $50^2-2^2=2{,}496$. The 2,504 adds the 4 instead of subtracting it."}
+/>
+
+## Five rewrites
+
+1. **Difference of squares.** $67\times73=70^2-3^2=4{,}891$.
+2. **Round and correct.** $39\times17=40\times17-17=663$.
+3. **Move factors across.** $35\times16=70\times8=560$. For $\times25$, divide by 4 and multiply by 100: $36\times25=900$.
+4. **Swap percentages.** $16\%$ of 25 is $25\%$ of 16, which is 4.
+5. **Split the smaller number.** $83\times12=830+166=996$.
+
+Check the last digit and the rough size of each answer. It takes a second and catches most slips.
+
+<Quiz
+  question={"$36\\times34=$"}
+  options={["1,214", "1,224", "1,226", "1,234"]}
+  answer={1}
+  explanation={"$35^2-1=1225-1$. A number ending in 5 squares quickly: $35^2$ is $3\\times4$ followed by 25."}
+/>
+
+## Fractions to know on sight
+
+| | | | |
+| --- | --- | --- | --- |
+| $1/6=0.1667$ | $1/7=0.1429$ | $1/8=0.125$ | $1/9=0.1111$ |
+| $1/11=0.0909$ | $1/12=0.0833$ | $1/13=0.0769$ | $1/16=0.0625$ |
+
+Then $5/7=5\times0.1429=0.714$ and $7/16=0.4375$.
+
+<Quiz
+  question={"Which is larger, $5/13$ or $8/21$?"}
+  options={["$5/13$", "$8/21$", "Equal", "Too close to tell"]}
+  answer={0}
+  explanation={"Cross-multiply: $5\\times21=105$ and $8\\times13=104$."}
+/>
+
+<Quiz
+  question={"$0.125\\times0.48=$"}
+  options={["0.006", "0.06", "0.6", "0.0384"]}
+  answer={1}
+  explanation={"$0.48/8=0.06$."}
+/>
+
+## Roots, logs and powers
+
+$\sqrt{x}$ near a square: $\sqrt{85}\approx9+\frac{4}{18}=9.22$. Keep $\ln2=0.693$, $\ln3=1.099$, $\ln10=2.303$ and $e^{-1}=0.368$. For small $x$, $(1+x)^n\approx e^{nx}$, so $1.02^{35}\approx e^{0.7}\approx2$: money at 2% doubles in 35 years.
+
+<Quiz
+  question={"About how long does money take to double at 6% a year?"}
+  options={["6 years", "12 years", "17 years", "20 years"]}
+  answer={1}
+  explanation={"$0.693/0.06\\approx11.6$, a little more when compounded annually."}
+/>
+
+Time yourself with the [mental maths sprint](/courses/decisions-under-uncertainty/tests/mental-maths-sprint/). Repeat it on different days, as speed comes from spaced practice.

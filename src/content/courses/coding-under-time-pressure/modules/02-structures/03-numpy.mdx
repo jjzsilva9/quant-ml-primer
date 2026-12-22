@@ -1,0 +1,63 @@
+---
+title: Think in whole arrays
+order: 3
+minutes: 15
+summary: Broadcasting, cumulative sums and a vectorised algorithm.
+objectives:
+- Predict the shape of a broadcast operation
+- Replace a loop with array operations
+teaches:
+- array-programming
+---
+
+You have 10,000 points and 50 centres in 3 dimensions and need every distance. A double loop takes seconds.
+
+<Quiz
+  question={"What is the shape of `P[:, None, :] - C[None, :, :]`, with `P` of shape (10000, 3) and `C` of shape (50, 3)?"}
+  options={["(10000, 3)", "(10000, 50, 3)", "(50, 3)", "An error"]}
+  answer={1}
+  explanation={"Shapes align from the right, and axes of length 1 stretch to match. The result holds one difference vector per pair."}
+/>
+
+## Broadcasting rules
+
+Line up the shapes from the right. Two axes match if they are equal or one of them is 1. Missing axes count as 1.
+
+So `X - X.mean(axis=0)` centres columns: $(n,d)$ with $(d)$. But `X - X.mean(axis=1)` fails, or silently does the wrong thing when $n=d$. Use `keepdims=True` to keep the shape $(n,1)$.
+
+<Quiz
+  question={"`a` has shape (5, 1) and `b` has shape (5,). What is the shape of `a - b`?"}
+  options={["(5,)", "(5, 1)", "(5, 5)", "An error"]}
+  answer={2}
+  explanation={"`b` counts as (1, 5) and both stretch. If you then take the mean of the square as a loss, you get a plausible and wrong number."}
+/>
+
+## Distances without the large array
+
+The difference array above holds 1.5 million numbers, which is fine; with 512 dimensions it would be 256 million. Expand the square instead:
+
+$$
+\|p-c\|^2=\|p\|^2+\|c\|^2-2\,p\cdot c .
+$$
+
+That is `(P**2).sum(1)[:, None] + (C**2).sum(1) - 2 * P @ C.T`, with nothing larger than the $(n,k)$ result. Rounding can leave tiny negatives, so clip at zero before taking a square root.
+
+## Rolling windows with cumulative sums
+
+A window sum is the difference of two cumulative sums, so all rolling means of length $w$ cost $O(n)$:
+
+```python
+c = np.concatenate([[0], np.cumsum(x)])
+means = (c[w:] - c[:-w]) / w
+```
+
+<Quiz
+  question={"With `x` of length 10 and `w = 3`, how many means does this give?"}
+  options={["7", "8", "10", "11"]}
+  answer={1}
+  explanation={"`c` has 11 entries, so the difference has $11-3=8$: one for each full window."}
+/>
+
+<Exercise id="co-rolling-z" />
+
+<Exercise id="co-kmeans" />

@@ -1,0 +1,52 @@
+---
+title: How much to bet
+order: 1
+minutes: 16
+summary: A good bet at the wrong size still loses money.
+objectives:
+- Compute the Kelly fraction
+- Explain why practitioners bet less than Kelly
+teaches:
+- betting-and-kelly
+---
+
+A coin lands heads 60% of the time. You may bet any fraction of your money on heads, at even odds, as often as you like.
+
+<Quiz
+  question={"You bet 100% each time to maximise expected wealth. What happens?"}
+  options={["You get rich slowly", "You lose everything almost surely", "You break even", "Expected wealth falls"]}
+  answer={1}
+  explanation={"Expected wealth grows by 20% a bet, carried by a vanishingly rare run of all heads. One tail ends the game."}
+/>
+
+## Maximise the growth rate
+
+Wealth multiplies, so its long-run growth is the average *log* return. Betting a fraction $f$ gives $g(f)=p\ln(1+f)+q\ln(1-f)$. Setting $g'(f)=0$ gives $f=p-q$ at even odds. With odds of $b$ to 1:
+
+$$
+f^*=\frac{bp-q}{b}=\frac{\text{edge}}{\text{odds}} .
+$$
+
+This is the **Kelly criterion**. For the coin, $f^*=0.2$ and $g=0.6\ln1.2+0.4\ln0.8=0.020$: wealth typically grows 2% per bet.
+
+<Quiz
+  question={"A bet pays 3 to 1 and wins 30% of the time. What fraction does Kelly stake?"}
+  options={["0; it loses more often than it wins", "6.7%", "20%", "30%"]}
+  answer={1}
+  explanation={"$(3\\times0.3-0.7)/3=0.067$. The edge is 0.2 per unit staked. Win frequency alone does not decide whether a bet is good."}
+/>
+
+## The curve is flat at the top and steep on the right
+
+At $f=0.4$, twice Kelly, growth for the coin is $0.6\ln1.4+0.4\ln0.6=-0.002$. Double the best stake removes all growth. Half the best stake keeps about three quarters of the growth with half the volatility.
+
+Since your estimate of $p$ is uncertain and overbetting costs more than underbetting, staking a half or a quarter of Kelly is common.
+
+<Quiz
+  question={"You estimate $p=0.55$ at even odds, but the truth is $0.52$. You bet full Kelly on your estimate. What happens to long-run growth?"}
+  options={["Slightly positive", "Zero", "Negative", "Maximal"]}
+  answer={2}
+  explanation={"You stake 0.10 when the best is 0.04. Beyond twice Kelly, growth is negative: $0.52\\ln1.1+0.48\\ln0.9=-0.001$."}
+/>
+
+<Exercise id="du-kelly" />

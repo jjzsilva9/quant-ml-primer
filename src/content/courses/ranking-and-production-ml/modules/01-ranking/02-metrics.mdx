@@ -1,0 +1,54 @@
+---
+title: Measure the order
+order: 2
+minutes: 14
+summary: Give more credit to good results near the top.
+objectives:
+- Compute NDCG by hand
+- Choose an offline ranking metric
+teaches:
+- ranking-metrics
+---
+
+Two systems each return five results with two relevant ones. System A has them at positions 1 and 2, system B at 4 and 5.
+
+<Quiz
+  question={"What are their precision@5 scores?"}
+  options={["A is higher", "Equal, at 0.4", "B is higher", "1.0 and 0.4"]}
+  answer={1}
+  explanation={"Precision@5 counts and ignores order. If people rarely look past the third result, it misses the difference that matters."}
+/>
+
+## Metrics with a sense of position
+
+**Mean reciprocal rank** averages $1/\text{rank}$ of the first relevant result. It suits tasks with one right answer.
+
+**NDCG** handles several results and graded relevance. Each result contributes its gain, discounted by position:
+
+$$
+\text{DCG@}k=\sum_{i=1}^{k}\frac{2^{\text{rel}_i}-1}{\log_2(i+1)},\qquad\text{NDCG}=\frac{\text{DCG}}{\text{DCG of the ideal order}} .
+$$
+
+The discounts for positions 1 to 3 are $1$, $0.631$ and $0.5$. For relevances $(0,1,1)$, DCG is $1.131$ and the ideal is $1.631$, so NDCG is 0.69.
+
+<Quiz
+  question={"One relevant item sits at position 3 and nothing else is relevant. What is NDCG?"}
+  options={["0.33", "0.5", "0.63", "1"]}
+  answer={1}
+  explanation={"$1/\\log_2 4=0.5$, and the ideal is 1. The 0.33 is the reciprocal rank."}
+/>
+
+## Offline gains may not appear online
+
+Offline labels come from what the old system chose to show. A new model that surfaces unseen items gets no credit for them, so offline metrics favour models that resemble the old one. Use them to reject bad candidates, and an online experiment to decide.
+
+Ranking metrics also ignore what the list is like as a whole. Five near-identical videos can each be relevant and still make a poor page, so track diversity and repetition separately.
+
+<Quiz
+  question={"Search returns one correct help article for each query. Which metric fits best?"}
+  options={["AUC", "Mean reciprocal rank", "Accuracy", "RMSE"]}
+  answer={1}
+  explanation={"There is one right answer and its position is what the user feels."}
+/>
+
+<Exercise id="rp-ndcg" />

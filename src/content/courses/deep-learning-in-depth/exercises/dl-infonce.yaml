@@ -1,0 +1,39 @@
+title: Contrastive loss over a batch
+difficulty: medium
+prompt: '`A` and `B` have shape `(n, d)`; row `i` of each is a matching pair. Normalise rows to unit length, compute similarities divided by `tau`, and return the mean cross-entropy for finding the partner of each row of `A` among all rows of `B`.'
+starter: |
+  import numpy as np
+
+  def info_nce(A, B, tau=0.1):
+      return 0.0
+
+  x = np.random.default_rng(0).normal(size=(8, 4))
+  print(info_nce(x, x))
+solution: |
+  import numpy as np
+
+  def info_nce(A, B, tau=0.1):
+      A = A / np.linalg.norm(A, axis=1, keepdims=True)
+      B = B / np.linalg.norm(B, axis=1, keepdims=True)
+      s = A @ B.T / tau
+      s = s - s.max(axis=1, keepdims=True)
+      logp = s - np.log(np.exp(s).sum(axis=1, keepdims=True))
+      return float(-np.mean(np.diag(logp)))
+tests:
+- name: collapsed encoder scores log n
+  code: |
+    import numpy as np
+    got = info_nce(np.ones((16, 4)), np.ones((16, 4)))
+    assert abs(got - np.log(16)) < 1e-9, f"expected {np.log(16)}, got {got}"
+- name: perfect separation is near zero
+  code: |
+    import numpy as np
+    assert info_nce(np.eye(6), 5 * np.eye(6), 0.05) < 1e-6
+- name: mismatched pairs are penalised
+  hidden: true
+  code: |
+    import numpy as np
+    assert info_nce(np.eye(4), np.eye(4)[[1, 0, 3, 2]], 0.1) > 5
+hints:
+- After normalising, `A @ B.T` holds every cosine similarity.
+- The correct answer for row `i` is column `i`, so take the diagonal of the row-wise log-softmax.

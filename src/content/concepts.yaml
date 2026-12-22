@@ -1,74 +1,284 @@
-# Concept registry — the shared vocabulary of the concept ledger.
-# Courses, modules and lessons declare `teaches:` / `assumes:` / `revisits:` using
-# these ids; pathways declare `entry_assumes:`. `npm run check:content` verifies
-# that within every pathway each concept is taught exactly once, and is taught
-# before any course assumes it. Add new concepts here before using them.
-#
-# Keep ids kebab-case and specific ("conditional-probability", not "probability-2").
+# Concept registry: the shared vocabulary of the concept ledger.
+# Every id used in teaches / assumes / revisits / entry_assumes is listed here.
 
-# ── Entry knowledge (not taught by any course here) ──────────────────────────
+# Entry knowledge and probability-problems
 - id: python-basics
-  name: Python basics
-  description: Variables, functions, lists, loops and printing in Python.
-- id: high-school-algebra
-  name: High-school algebra
-  description: Manipulating expressions, fractions, powers and simple equations.
-
-# ── example-probability ──────────────────────────────────────────────────────
-- id: sample-space
-  name: Sample spaces and events
-  description: The set of outcomes of an experiment and subsets of it.
-- id: probability-rules
-  name: Rules of probability
-  description: The axioms, plus the complement and inclusion–exclusion rules.
-- id: random-variable
-  name: Random variables
-  description: A numerical value attached to each outcome.
+  name: Python and NumPy basics
+  description: Functions, loops, dictionaries and NumPy arrays.
+- id: calculus
+  name: Calculus
+  description: Derivatives, the chain rule, integrals and partial derivatives.
+- id: matrix-algebra
+  name: Matrix algebra
+  description: Matrix products, transposes, inverses, rank and dot products.
+- id: ml-vocabulary
+  name: Machine learning vocabulary
+  description: Training and test sets, features, labels, loss functions and neural network layers.
+- id: counting-methods
+  name: Counting methods
+  description: Ordered and unordered selections, complements and inclusion-exclusion.
+- id: conditional-probability
+  name: Conditional probability
+  description: P(A given B), independence and the law of total probability.
+- id: bayes-rule
+  name: Bayes' rule
+  description: Updating a prior with a likelihood, in odds form.
 - id: expectation
   name: Expectation
-  description: The probability-weighted average of a random variable, and its linearity.
-- id: variance
-  name: Variance and standard deviation
-  description: How spread out a random variable is around its mean.
+  description: Averages of random variables, linearity and indicator variables.
+- id: conditional-expectation
+  name: Conditional expectation
+  description: Averaging within cases, then across them; the tower rule and total variance.
+- id: first-step-analysis
+  name: First-step analysis
+  description: Writing equations for each state by conditioning on the next step.
+- id: random-walks
+  name: Random walks
+  description: Gambler's ruin, hitting times and optional stopping.
+- id: common-distributions
+  name: Common distributions
+  description: Binomial, geometric, Poisson, exponential and uniform variables.
+- id: normal-and-clt
+  name: Normal distribution and the central limit theorem
+  description: Standardising, sums of normals and approximating large sums.
+- id: variance-covariance
+  name: Variance and covariance
+  description: Spread, co-movement and the variance of a sum.
+- id: bivariate-normal
+  name: Correlated normals
+  description: Building, conditioning and comparing jointly normal variables.
+- id: order-statistics
+  name: Order statistics
+  description: Distributions of the maximum, minimum and ranks of a sample.
 
-# ── example-monte-carlo ──────────────────────────────────────────────────────
-- id: numpy-vectorisation
-  name: Vectorised NumPy
-  description: Replacing Python loops with whole-array operations.
-- id: seeded-rng
-  name: Reproducible random numbers
-  description: Drawing samples from a seeded numpy.random.Generator.
-- id: monte-carlo
-  name: Monte Carlo estimation
-  description: Estimating a quantity by averaging many simulated samples.
-- id: standard-error
-  name: Monte Carlo error
-  description: The standard error of a Monte Carlo estimate and the 1/sqrt(n) law.
 
-# ── example-estimation ───────────────────────────────────────────────────────
-- id: ev-shortcuts
-  name: Expected-value shortcuts
-  description: Symmetry and linearity tricks for computing expectations in your head.
+# statistical-inference
+- id: estimators
+  name: Estimators and maximum likelihood
+  description: Bias, variance, mean squared error and maximum likelihood.
+- id: confidence-intervals
+  name: Confidence intervals and the bootstrap
+  description: Standard errors, coverage and resampling.
+- id: hypothesis-tests
+  name: Hypothesis tests
+  description: p-values, power, and errors of both kinds.
+- id: multiple-testing
+  name: Multiple testing
+  description: Family-wise error and the false discovery rate.
+- id: ols-regression
+  name: Ordinary least squares
+  description: Projection, coefficients and R squared.
+- id: regression-diagnostics
+  name: Regression problems
+  description: Collinearity, omitted variables, noisy features and dependent errors.
+- id: regularised-regression
+  name: Ridge and lasso
+  description: Shrinkage, sparsity and their Bayesian reading.
+- id: experiment-design
+  name: Experiment design
+  description: Randomisation, sample size and minimum detectable effect.
+- id: experiment-pitfalls
+  name: Experiment pitfalls
+  description: Peeking, ratio metrics, interference and variance reduction.
 
-# ── example-pandas ───────────────────────────────────────────────────────────
-- id: dataframes
-  name: DataFrames
-  description: Loading tabular data into pandas, selecting columns and summarising them.
 
-# ── example-regression ───────────────────────────────────────────────────────
-- id: regression-reading
-  name: Reading a regression
-  description: Interpreting a fitted line's slope, intercept and R².
+# machine-learning-foundations
+- id: eigenvalues-svd
+  name: Eigenvalues and SVD
+  description: Directions a matrix stretches, and the decomposition of any matrix.
+- id: pca
+  name: Principal component analysis
+  description: Directions of greatest variance and what they miss.
+- id: gradient-descent
+  name: Gradient descent and convexity
+  description: Step sizes, conditioning and stochastic gradients.
+- id: bias-variance
+  name: Bias, variance and generalisation
+  description: Why test error differs from training error.
+- id: logistic-regression
+  name: Logistic regression and cross-entropy
+  description: Probabilistic classification and its gradient.
+- id: trees-and-forests
+  name: Decision trees and random forests
+  description: Greedy splits, bagging and decorrelation.
+- id: gradient-boosting
+  name: Gradient boosting
+  description: Adding small trees that fit the current gradient.
+- id: validation-and-leakage
+  name: Validation and leakage
+  description: Splits that match deployment, and information that should not be there.
+- id: classification-metrics
+  name: Classification metrics
+  description: Precision, recall, ROC, PR curves and calibration.
 
-# ── example-times-tables / example-percentages ───────────────────────────────
-- id: mental-multiplication
-  name: Mental multiplication
-  description: Splitting products into easy parts (distribute, round and adjust).
-- id: mental-percentages
-  name: Percentages in your head
-  description: Swapping x% of y for y% of x, and building percentages from 10% and 1%.
 
-# ── example-big-o (standalone) ───────────────────────────────────────────────
-- id: big-o
-  name: Big-O notation
-  description: Describing how running time grows with input size.
+# deep-learning-in-depth
+- id: backpropagation
+  name: Backpropagation
+  description: Computing gradients backwards through a graph, and why they vanish or explode.
+- id: optimisers
+  name: Optimisers and schedules
+  description: Momentum, Adam, weight decay and warm-up.
+- id: normalisation-residuals
+  name: Normalisation and residual connections
+  description: Keeping signals and gradients at a usable scale.
+- id: attention
+  name: Attention
+  description: Queries, keys, values, scaling and masks.
+- id: transformers
+  name: Transformers
+  description: Blocks, positions, cost and caching.
+- id: sequence-models
+  name: Choosing a sequence model
+  description: Recurrent, convolutional, state-space and attention models compared.
+- id: self-supervised-learning
+  name: Self-supervised learning
+  description: Contrastive, masked and predictive objectives.
+- id: diffusion-models
+  name: Generative models and diffusion
+  description: VAEs, GANs and learning to remove noise.
+- id: reinforcement-learning
+  name: Reinforcement learning
+  description: Value functions, Q-learning and policy gradients.
+
+
+# noisy-market-data
+- id: returns-and-tails
+  name: Returns and fat tails
+  description: Simple and log returns, compounding and extreme moves.
+- id: stationarity
+  name: Stationarity and autocorrelation
+  description: Series whose behaviour is stable, and tests that fail when it isn't.
+- id: volatility-modelling
+  name: Volatility modelling
+  description: Clustering, rolling and exponentially weighted estimates.
+- id: information-coefficient
+  name: Information coefficient and Sharpe ratio
+  description: How a tiny correlation becomes a usable strategy.
+- id: signal-construction
+  name: Signal construction
+  description: Cross-sectional ranks, neutralisation and combining forecasts.
+- id: walk-forward-testing
+  name: Walk-forward testing
+  description: Time-ordered splits with purging and embargo.
+- id: transaction-costs
+  name: Transaction costs and turnover
+  description: Spread, impact and the value of trading less.
+- id: backtest-overfitting
+  name: Backtest overfitting
+  description: Expected best result under no skill, and how to correct for it.
+- id: portfolio-construction
+  name: Portfolio construction
+  description: Mean-variance weights and why covariance needs shrinking.
+
+
+# decisions-under-uncertainty
+- id: mental-arithmetic
+  name: Mental arithmetic
+  description: Fast, reliable calculation by restructuring the problem.
+- id: estimation
+  name: Estimation
+  description: Order-of-magnitude estimates with an honest range.
+- id: betting-and-kelly
+  name: Expected value and the Kelly criterion
+  description: Which bets to take and how much to stake.
+- id: market-making
+  name: Market making
+  description: Quoting two prices around an uncertain value and managing inventory.
+- id: adverse-selection
+  name: Adverse selection
+  description: Learning from who wants to trade with you.
+- id: mixed-strategies
+  name: Mixed strategies
+  description: Randomising to be unexploitable in simple games.
+- id: option-payoffs
+  name: Option payoffs and parity
+  description: Calls, puts and relations that hold without a model.
+- id: risk-neutral-pricing
+  name: Replication and risk-neutral pricing
+  description: Pricing by hedging in a one-step tree.
+- id: option-greeks
+  name: Option sensitivities
+  description: Delta, gamma, theta and vega, and quick approximations.
+
+
+# computer-vision-systems
+- id: box-overlap
+  name: Box overlap and suppression
+  description: Intersection over union and non-maximum suppression.
+- id: detection-metrics
+  name: Detection metrics
+  description: Matching, average precision and errors by type.
+- id: detector-design
+  name: Detector design
+  description: Anchors, focal loss, set prediction and segmentation.
+- id: camera-models
+  name: Camera models
+  description: Projection, intrinsics, distortion and calibration.
+- id: homographies
+  name: Homographies
+  description: Mapping one view of a plane to another.
+- id: state-estimation
+  name: Kalman filtering
+  description: Combining a motion model with noisy measurements.
+- id: multi-object-tracking
+  name: Multi-object tracking
+  description: Associating detections over time and measuring identity errors.
+- id: edge-deployment
+  name: Edge deployment
+  description: Latency, throughput, quantisation and pipelines.
+- id: vision-data
+  name: Vision data and domain shift
+  description: Labels, augmentation, sampling and changing conditions.
+
+
+# ranking-and-production-ml
+- id: embedding-retrieval
+  name: Embedding retrieval
+  description: Matrix factorisation, two-tower models and sampled negatives.
+- id: ranking-metrics
+  name: Ranking metrics
+  description: Precision at k, reciprocal rank and NDCG.
+- id: learning-to-rank
+  name: Learning to rank
+  description: Pointwise, pairwise and multi-objective ranking.
+- id: feedback-bias
+  name: Feedback bias
+  description: Position bias, exploration and loops.
+- id: ml-pipelines
+  name: Machine learning pipelines
+  description: Reproducible training, feature stores and training-serving skew.
+- id: drift-monitoring
+  name: Monitoring and drift
+  description: Detecting change with and without labels.
+- id: safe-rollout
+  name: Safe rollout
+  description: Shadow runs, canaries and rollback.
+- id: ml-system-design
+  name: ML system design
+  description: A repeatable structure for open-ended design problems.
+
+
+# coding-under-time-pressure
+- id: complexity-and-hashing
+  name: Complexity and hashing
+  description: Estimating cost and replacing search with lookup.
+- id: windows-and-pointers
+  name: Sliding windows and two pointers
+  description: Moving two ends through a sequence once.
+- id: binary-search
+  name: Binary search
+  description: Halving a sorted range, or a range of possible answers.
+- id: heaps
+  name: Heaps
+  description: Keeping the smallest or largest items as data arrives.
+- id: graph-search
+  name: Graph search
+  description: Breadth-first and depth-first search, and ordering by dependency.
+- id: dynamic-programming
+  name: Dynamic programming
+  description: Defining a state and reusing answers to smaller problems.
+- id: array-programming
+  name: Array programming
+  description: Replacing loops with broadcasting and cumulative sums.
+

@@ -1,0 +1,57 @@
+---
+title: Which box is which object?
+order: 2
+minutes: 15
+summary: Assign detections to tracks, survive gaps, and count identity errors.
+objectives:
+- Set up association as an assignment problem
+- Compare tracking metrics
+teaches:
+- multi-object-tracking
+---
+
+Track A overlaps detection 1 by 0.6 and detection 2 by 0.5. Track B overlaps detection 1 by 0.55 and detection 2 by 0.
+
+<Quiz
+  question={"How should you assign them?"}
+  options={["A–1, B unmatched", "A–2, B–1", "A–1, B–2", "Leave both unmatched"]}
+  answer={1}
+  explanation={"The total is $0.5+0.55=1.05$, against 0.6. Taking the best pair first leaves B with nothing."}
+/>
+
+## Tracking by detection
+
+For each frame:
+
+1. **Predict** where each track should be now, for example with a Kalman filter.
+2. **Score** each track against each detection, by IoU, distance or appearance.
+3. **Assign** one to one with the best total score, using the Hungarian algorithm (`linear_sum_assignment` in SciPy), and reject pairs that score too low.
+4. **Manage** the rest: start a tentative track for an unmatched detection, and keep an unmatched track alive for a few frames before deleting it.
+
+Requiring two or three consecutive hits before confirming a track removes most false detections, at the cost of a short delay.
+
+<Quiz
+  question={"Objects move 80 pixels per frame and are 60 pixels wide. IoU with the last known box is always zero. What helps most?"}
+  options={["A lower IoU threshold", "Predicting positions first, or a higher frame rate", "A better classifier", "Deleting tracks sooner"]}
+  answer={1}
+  explanation={"On a belt, the speed is known, so prediction is accurate and IoU becomes useful again."}
+/>
+
+## Use the uncertain detections
+
+A partly hidden object often gets a confidence of 0.3 and is thrown away, which breaks its track. **ByteTrack** first matches the confident detections and then tries to match the remaining tracks to low-confidence ones. A weak box where a track is expected is probably real; a weak box elsewhere is probably noise.
+
+Appearance embeddings help when objects cross or vanish for a while. They cost an extra network and do little for objects that look the same.
+
+## Measuring it
+
+**MOTA** adds misses, false positives and identity switches, and divides by the number of objects, so detection quality dominates it. **IDF1** measures how consistently identities are kept. **HOTA** balances the two. If you count items, a switch counts one object twice; if you only raise an alarm, it makes no difference.
+
+<Quiz
+  question={"Two trackers have equal MOTA. One has many more identity switches. How is that possible?"}
+  options={["It isn't", "Its other errors are lower, and switches are a small share of the total", "MOTA ignores switches", "The frame rates differ"]}
+  answer={1}
+  explanation={"Switches are rare relative to misses and false positives, so MOTA barely reflects them."}
+/>
+
+<Exercise id="cv-associate" />

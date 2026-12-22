@@ -1,0 +1,50 @@
+title: 'Check: distributions'
+description: Seven questions on named distributions, normals and extremes.
+order: 3
+duration_minutes: 12
+pass_mark: 70
+shuffle: true
+questions:
+- type: numeric
+  prompt: Calls arrive as a Poisson process at 3 per hour. What is the probability of none in 20 minutes?
+  answer: 0.3678794
+  tolerance: 0.005
+  display_answer: '0.368'
+  explanation: The mean count is 1 and $e^{-1}=0.368$.
+- type: numeric
+  prompt: X and Y are standard normals with correlation 0.6. What is the standard deviation of X − Y?
+  answer: 0.8944272
+  tolerance: 0.01
+  display_answer: '0.894'
+  explanation: $\sqrt{1+1-1.2}=\sqrt{0.8}$.
+- type: numeric
+  prompt: A sum of 48 independent uniform(0,1) variables has what standard deviation?
+  answer: 2
+  display_answer: '2'
+  explanation: Each variance is $1/12$, so the total is 4.
+- type: numeric
+  prompt: What is the expected minimum of four uniform(0,1) variables?
+  answer: 0.2
+  tolerance: 0.001
+  display_answer: 1/5
+  explanation: Four points make five equal gaps.
+- type: mcq
+  prompt: X is standard normal. Which is closest to $\mathbb{E}|X|$?
+  options:
+  - '0.4'
+  - '0.68'
+  - '0.8'
+  - '1'
+  answer: 2
+  explanation: $\sqrt{2/\pi}=0.798$.
+- type: numeric
+  prompt: Three machines fail independently after exponential times with mean 6 days. What is the expected time in days until all have failed?
+  answer: 11
+  display_answer: '11'
+  explanation: $6(\frac13+\frac12+1)=11$.
+- type: numeric
+  prompt: You toss 400 fair coins. Approximate the probability of at least 220 heads (without continuity correction).
+  answer: 0.0227501
+  tolerance: 0.006
+  display_answer: '0.023'
+  explanation: The standard deviation is 10, so $z=2$ and the tail is 0.023.

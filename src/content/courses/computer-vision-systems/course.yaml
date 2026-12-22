@@ -1,0 +1,47 @@
+title: Computer Vision Systems
+subtitle: Detection, geometry, tracking and running it on a device
+description: 'What it takes to turn a detector into a working system: measuring it properly, relating pixels to the world, following objects through time and meeting a latency budget.'
+level: intermediate
+estimated_hours: 6
+tags:
+- computer-vision
+- detection
+- tracking
+- deployment
+accent: '#047857'
+order: 7
+prerequisites:
+- machine-learning-foundations
+- deep-learning-in-depth
+assumes:
+- classification-metrics
+- validation-and-leakage
+- logistic-regression
+- matrix-algebra
+- bivariate-normal
+- attention
+- python-basics
+- ml-vocabulary
+revisits:
+- bias-variance
+sources:
+- title: 'Computer Vision: Algorithms and Applications'
+  author: Richard Szeliski
+  url: https://szeliski.org/Book/
+  kind: textbook
+  note: Scope of cameras, homographies and calibration.
+- title: CS231n course notes
+  author: Stanford University
+  url: https://cs231n.github.io
+  kind: lecture-notes
+  note: Background for detectors and training.
+- title: Simple Online and Realtime Tracking
+  author: Alex Bewley et al.
+  url: https://arxiv.org/abs/1602.00763
+  kind: paper
+  note: Tracking by detection with a Kalman filter.
+- title: ByteTrack
+  author: Yifu Zhang et al.
+  url: https://arxiv.org/abs/2110.06864
+  kind: paper
+  note: Using low-confidence detections in association.

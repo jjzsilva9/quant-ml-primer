@@ -1,0 +1,50 @@
+---
+title: When regression misleads
+order: 2
+minutes: 16
+summary: Omitted variables, collinearity, noisy features and dependent errors.
+objectives:
+- Predict the direction of omitted-variable bias
+- Diagnose collinearity and dependent errors
+teaches:
+- regression-diagnostics
+---
+
+Ice cream sales predict drownings with a large, highly significant coefficient. Temperature is not in the model.
+
+<Quiz
+  question={"You add temperature. What do you expect to happen to the ice cream coefficient?"}
+  options={["It grows", "It shrinks towards zero", "It stays the same, as more data columns don't change others", "It becomes exactly zero"]}
+  answer={1}
+  explanation={"Temperature drives both. Without it, ice cream takes the credit. The coefficient lands near zero, rarely exactly on it, because of sampling noise."}
+/>
+
+## The sign of omitted-variable bias
+
+Suppose the truth is $y=\beta x+\gamma z+\varepsilon$ and you leave out $z$. The coefficient on $x$ then estimates $\beta+\gamma\delta$, where $\delta$ is the slope from regressing $z$ on $x$. The bias is the effect of $z$ on $y$ times the association of $z$ with $x$. Two positives, or two negatives, push the estimate up.
+
+<Quiz
+  question={"Salary is regressed on years of training, leaving out ability. Ability raises salary and goes with *fewer* years of training. The training coefficient is..."}
+  options={["Too high", "Too low", "Unbiased", "Always negative"]}
+  answer={1}
+  explanation={"$\\gamma>0$ and $\\delta<0$, so the bias is negative."}
+/>
+
+## Collinearity inflates variance
+
+If two features have correlation $\rho$, the variance of each coefficient is multiplied by $\frac1{1-\rho^2}$, the **variance inflation factor**. At $\rho=0.99$ that is about 50. The fit and the predictions stay fine, but the split between the two coefficients is close to arbitrary: $+30$ and $-28$ fit about as well as $+1$ and $+1$. Prediction can tolerate this. Interpretation cannot.
+
+## Noise in a feature shrinks its slope
+
+You want the effect of $x$ but measure $x+u$, where $u$ is independent noise. The slope shrinks by $\frac{\sigma_x^2}{\sigma_x^2+\sigma_u^2}$, called **attenuation**. If half the variance of a measured feature is noise, the slope is halved. Noise in $y$ is harmless by comparison: it widens the standard errors and leaves the slope unbiased.
+
+## Errors that travel together
+
+If errors are correlated across time or within groups, OLS stays unbiased but its standard errors are wrong, usually too small. Use clustered or autocorrelation-robust errors. If errors have unequal variance, use robust errors, or weight each observation by the inverse of its variance.
+
+<Quiz
+  question={"You predict stock returns on 500 stocks for 100 days, and use the usual formula with 50,000 rows. What is the main danger?"}
+  options={["Biased coefficients", "Standard errors far too small", "$R^2$ too high", "Too little data"]}
+  answer={1}
+  explanation={"Stocks move together each day, so the errors within a day are correlated and the effective sample is closer to 100 days than to 50,000 independent rows."}
+/>

@@ -1,0 +1,89 @@
+title: 'Mock test: patterns'
+description: Ten questions. Name the method before you look at the options.
+order: 2
+duration_minutes: 16
+pass_mark: 65
+shuffle: true
+questions:
+- type: mcq
+  prompt: Fewest moves for a knight between two squares.
+  options:
+  - Depth-first search
+  - Breadth-first search
+  - Sorting
+  - Binary search
+  answer: 1
+  explanation: Unweighted shortest path.
+- type: mcq
+  prompt: Smallest fleet that delivers all orders on time, given a fast feasibility check.
+  options:
+  - Binary search on the answer
+  - Two heaps
+  - Prefix sums
+  - Topological order
+  answer: 0
+  explanation: Feasibility flips once as the fleet grows.
+- type: mcq
+  prompt: Merge 50 sorted files into one.
+  options:
+  - Concatenate and bubble sort
+  - A heap with the next item of each file
+  - A sliding window
+  - Depth-first search
+  answer: 1
+  explanation: Each step takes the smallest of 50 candidates.
+- type: mcq
+  prompt: Longest common subsequence of two strings.
+  options:
+  - Hashing
+  - Dynamic programming over two prefixes
+  - Two pointers
+  - Greedy
+  answer: 1
+  explanation: The state is a pair of positions.
+- type: numeric
+  prompt: Shapes (8, 1, 6) and (7, 1) are broadcast together. How many elements does the result have?
+  answer: 336
+  display_answer: '336'
+  explanation: The result is $(8,7,6)$.
+- type: mcq
+  prompt: Detect whether build steps contain a circular dependency.
+  options:
+  - Topological ordering
+  - Binary search
+  - Heaps
+  - Prefix sums
+  answer: 0
+  explanation: If some steps never become free, there is a cycle.
+- type: mcq
+  prompt: A recursion visits states $(i,j)$ with $i,j\le1000$ and does constant work in each. What is the cost with storage?
+  options:
+  - $O(1000)$
+  - $O(10^6)$
+  - $O(2^{1000})$
+  - $O(10^9)$
+  answer: 1
+  explanation: States times work per state.
+- type: mcq
+  prompt: The sum of `values[i:j]` is needed for a million different ranges.
+  options:
+  - Recompute each
+  - Prefix sums
+  - A heap
+  - Sort first
+  answer: 1
+  explanation: Each answer is one subtraction.
+- type: mcq
+  prompt: Pairs with a given sum in a *sorted* list, with constant extra memory.
+  options:
+  - A dictionary
+  - Two pointers from both ends
+  - A heap
+  - Breadth-first search
+  answer: 1
+  explanation: Each step discards one end.
+- type: numeric
+  prompt: Coins 1, 4 and 6. What is the fewest coins that make 8?
+  answer: 2
+  display_answer: '2'
+  explanation: $4+4$. Greedy gives $6+1+1$.

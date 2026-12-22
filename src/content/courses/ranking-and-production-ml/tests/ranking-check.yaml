@@ -1,0 +1,52 @@
+title: 'Check: ranking'
+description: Six questions.
+order: 1
+duration_minutes: 12
+pass_mark: 70
+shuffle: true
+questions:
+- type: numeric
+  prompt: 'Relevances in shown order: 1, 0, 1. What is NDCG@3 with gains $2^{rel}-1$?'
+  answer: 0.9197208
+  tolerance: 0.005
+  display_answer: '0.920'
+  explanation: $1.5/1.631$.
+- type: numeric
+  prompt: First relevant results appear at ranks 1, 4 and 2 for three queries. What is the mean reciprocal rank?
+  answer: 0.5833333
+  tolerance: 0.003
+  display_answer: '0.583'
+  explanation: $1.75/3$.
+- type: numeric
+  prompt: Position 4 is seen 25% of the time. An item there has a 3% click rate. What is its estimated relevance in percent?
+  answer: 12
+  tolerance: 0.1
+  display_answer: '12'
+  explanation: $3/0.25$.
+- type: mcq
+  prompt: Which stage should be judged mainly on recall?
+  options:
+  - Retrieval
+  - Ranking
+  - Re-ranking
+  - Logging
+  answer: 0
+  explanation: What it misses can't be recovered later.
+- type: mcq
+  prompt: Which model lets you store item vectors in a nearest-neighbour index?
+  options:
+  - Boosted trees on user-item features
+  - Two towers with a dot product
+  - A cross-attention ranker
+  - k-means on users
+  answer: 1
+  explanation: Item vectors don't depend on the user.
+- type: mcq
+  prompt: An item shown 20 times with no clicks is never shown again. What is missing?
+  options:
+  - Regularisation
+  - Exploration
+  - Calibration
+  - A larger model
+  answer: 1
+  explanation: Twenty displays at a 3% rate give no clicks more than half the time.

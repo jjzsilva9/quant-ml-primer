@@ -1,0 +1,63 @@
+---
+title: Too good to be true
+order: 1
+minutes: 15
+summary: Choose a split that copies deployment, and hunt for leaked information.
+objectives:
+- Pick a split for grouped or time-ordered data
+- Recognise common forms of leakage
+teaches:
+- validation-and-leakage
+---
+
+A model detects a disease from X-rays with 98% accuracy in cross-validation. At a new hospital it gets 71%.
+
+<Quiz
+  question={"Which explanation is the most likely?"}
+  options={["Bad luck", "Several X-rays per patient were spread across folds, and hospital markings gave clues", "Too little regularisation", "The wrong optimiser"]}
+  answer={1}
+  explanation={"The model could recognise patients and scanners. A random split rewards that; a new hospital does not."}
+/>
+
+## Copy the deployment situation
+
+The validation set should differ from the training set in the way that future data will differ.
+
+- **New patients, users or stocks:** split by group, so that nobody appears on both sides.
+- **The future:** train on the past and validate on what follows. Shuffling lets the model interpolate between neighbouring days.
+- **Rare classes:** keep the class proportions equal across folds.
+
+<Quiz
+  question={"You predict next week's demand per shop. New shops will not appear. Which split fits best?"}
+  options={["Random rows", "Split by shop", "Train on earlier weeks, validate on later ones", "Leave one row out"]}
+  answer={2}
+  explanation={"The shops will be the same and the weeks will be new. Splitting by shop would test an ability you don't need."}
+/>
+
+## Leakage: information you won't have at prediction time
+
+**Leakage** makes offline results better than real ones. Look for four forms:
+
+1. A feature recorded after the outcome, such as "account closed date" when predicting churn.
+2. Preprocessing fitted on all the data: scaling, imputing, selecting features.
+3. Duplicates or near-duplicates across the split.
+4. Repeated tuning on the same validation set until it stops being unseen.
+
+The second form can create a result from nothing. Take 50 rows of random labels and 5,000 random features. Pick the 20 features most correlated with the label on all the rows, then cross-validate a classifier. It will score far above chance. Select inside each fold instead and the score drops to 50%.
+
+<Quiz
+  question={"You try 300 configurations and report the best validation score. What should you expect on fresh data?"}
+  options={["The same", "Lower", "Higher", "Unrelated"]}
+  answer={1}
+  explanation={"The best of 300 is partly lucky, as with the maximum of many random draws. Keep a test set you use once, or tune inside an inner loop."}
+/>
+
+## Use the variation between folds with care
+
+Five fold scores of 0.81, 0.79, 0.84, 0.80 and 0.76 have mean 0.80 and standard deviation 0.029.
+
+<Recall course="statistical-inference" concept="confidence-intervals">
+Dividing by $\sqrt5$ would give a standard error of 0.013. That formula assumes independent scores, but the folds share most of their training data, so the true uncertainty is larger.
+</Recall>
+
+<Exercise id="ml-group-folds" />

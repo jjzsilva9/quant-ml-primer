@@ -1,0 +1,54 @@
+---
+title: Costs decide what is tradable
+order: 2
+minutes: 14
+summary: Turnover, spread and impact, and how to trade less without losing the signal.
+objectives:
+- Convert turnover into a cost per day
+- Explain market impact and capacity
+teaches:
+- transaction-costs
+---
+
+Strategy A earns 10 basis points a day before costs and replaces its whole portfolio daily. Strategy B earns 4 and replaces 20%. Trading costs 5 basis points of the amount traded; replacing a holding means selling one and buying another.
+
+<Quiz
+  question={"Which has the higher net return? (1 basis point = 0.01%)"}
+  options={["A, by 6", "B, by 2", "Equal", "A, by 2"]}
+  answer={1}
+  explanation={"A trades twice its capital, costing 10, and nets 0. B trades 0.4 of its capital, costing 2, and nets 2."}
+/>
+
+## Where costs come from
+
+Buyers pay the **ask** and sellers receive the **bid**; the gap is the **spread**. Trading immediately costs about half the spread each way. Larger orders also push the price: this **market impact** is often modelled as
+
+$$
+\text{impact}\approx c\,\sigma\sqrt{\frac{Q}{V}},
+$$
+
+where $\sigma$ is daily volatility, $Q$ the order size, $V$ the daily volume and $c$ a constant near 1. Trading 1% of the volume in a stock with 2% volatility costs around $0.02\times0.1=20$ basis points.
+
+<Quiz
+  question={"You double the size of every order. How does the total impact cost, in pounds, change?"}
+  options={["×1.41", "×2", "×2.83", "×4"]}
+  answer={2}
+  explanation={"Cost per pound rises by $\\sqrt2$ and you trade twice as many pounds. Expected profit only doubles, so each strategy has a **capacity** beyond which extra money earns nothing."}
+/>
+
+## Trade less
+
+A forecast that decays over 20 days doesn't need full rebalancing each day. Useful options:
+
+- Smooth the signal, giving up some freshness.
+- Move a fixed fraction of the way to the target position each day.
+- Leave positions alone until they are far enough from target to repay the cost.
+
+Better still, put the cost into the objective: maximise $w^\top\mu-\frac\gamma2w^\top\Sigma w-\text{cost}(w-w_{\text{old}})$. With a cost proportional to the amount traded, the penalty is an L1 norm on the *change* in positions, and like lasso it produces exact zeros: many positions are not touched.
+
+<Quiz
+  question={"A model's IC is highest at a horizon of one minute, but it is unprofitable. What is the likely reason?"}
+  options={["The IC is computed wrongly", "The predicted move is smaller than the cost of trading it", "One-minute returns are not random", "The Sharpe ratio is undefined"]}
+  answer={1}
+  explanation={"Volatility over a minute is tiny, so even a good correlation predicts a move of a fraction of the spread. Expected gain is about $\\text{IC}\\times\\sigma$ per standardised unit of signal."}
+/>

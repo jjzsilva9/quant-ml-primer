@@ -1,0 +1,57 @@
+---
+title: What an option is worth at the end
+order: 1
+minutes: 14
+summary: Calls, puts and a relation that needs no model.
+objectives:
+- Draw payoffs of simple option positions
+- Use put-call parity
+teaches:
+- option-payoffs
+---
+
+You own the right, with no obligation, to buy a share for £100 in one year. The share trades at £100 now. In a year it will be £80 or £120.
+
+<Quiz
+  question={"What is your right worth at the end in each case?"}
+  options={["−£20 or £20", "£0 or £20", "£0 or £120", "£20 or £20"]}
+  answer={1}
+  explanation={"At £80 you leave the right unused and lose nothing more. At £120 you buy for 100 something worth 120."}
+/>
+
+## Calls and puts
+
+A **call** is the right to buy at the **strike** $K$, and pays $\max(S_T-K,0)$ at expiry, where $S_T$ is the final share price. A **put** is the right to sell at $K$, and pays $\max(K-S_T,0)$. The buyer pays a premium up front.
+
+Because losses are cut off, more uncertainty raises the value: a wider spread of outcomes makes the good ones better and leaves the bad ones at zero. This holds for calls and puts alike.
+
+<Quiz
+  question={"The possible prices become £60 or £140, with the same average. What happens to the value of the call?"}
+  options={["Falls", "Unchanged", "Rises", "Becomes negative"]}
+  answer={2}
+  explanation={"Its payoff in the good case doubles to £40, and the bad case still pays zero."}
+/>
+
+## Put-call parity
+
+Buy a call and sell a put at the same strike. If the share ends above $K$, you use the call and gain $S_T-K$. If it ends below, the put holder sells to you at $K$ and you lose $K-S_T$. Either way you have $S_T-K$, the same as owning the share and owing $K$. Equal payoffs must have equal prices:
+
+$$
+C-P=S-Ke^{-rT} .
+$$
+
+Here $r$ is the interest rate, $T$ the time to expiry, and the share pays no dividend. No assumption was made about how the share moves.
+
+<Quiz
+  question={"$S=100$, $K=100$, $r=0$ and the call costs 8. What must the put cost?"}
+  options={["0", "8", "92", "108"]}
+  answer={1}
+  explanation={"With no interest, $C-P=0$. If the put cost 6, you could buy it, sell the call and buy the share, and lock in 2."}
+/>
+
+<Quiz
+  question={"You own a share and buy a put on it. Your payoff has the same shape as..."}
+  options={["a short put plus cash", "a call plus cash", "two shares", "a short call"]}
+  answer={1}
+  explanation={"Rearranged parity: $S+P=C+Ke^{-rT}$. Below $K$ you are protected, above it you gain."}
+/>

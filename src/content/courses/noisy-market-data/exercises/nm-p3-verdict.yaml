@@ -1,0 +1,30 @@
+title: Net Sharpe against the luck hurdle
+difficulty: medium
+prompt: Write `verdict(daily, n_trials)` returning `(sharpe, hurdle)`. `sharpe` is annualised with 252 days and `ddof=1`. `hurdle` is $\sqrt{2\ln N}/\sqrt T$ with $T$ in years.
+starter: |
+  import numpy as np
+
+  def verdict(daily, n_trials):
+      return 0.0, 0.0
+
+  print(verdict(np.random.default_rng(0).normal(0.0005, 0.01, 1008), 200))
+solution: |
+  import numpy as np
+
+  def verdict(daily, n_trials):
+      sharpe = daily.mean() / daily.std(ddof=1) * np.sqrt(252)
+      hurdle = np.sqrt(2 * np.log(n_trials)) / np.sqrt(len(daily) / 252)
+      return float(sharpe), float(hurdle)
+tests:
+- name: hurdle for 200 trials over four years
+  code: |
+    import numpy as np
+    s, h = verdict(np.random.default_rng(0).normal(0.0005, 0.01, 1008), 200)
+    assert abs(h - 1.6276) < 1e-3, f"expected a hurdle of 1.628, got {h}"
+- name: Sharpe
+  code: |
+    import numpy as np
+    x = np.array([0.01, -0.01, 0.02, 0.0]); s, h = verdict(x, 1)
+    assert abs(s - x.mean() / x.std(ddof=1) * 252 ** 0.5) < 1e-9 and h == 0
+hints:
+- There are `len(daily) / 252` years in the sample.

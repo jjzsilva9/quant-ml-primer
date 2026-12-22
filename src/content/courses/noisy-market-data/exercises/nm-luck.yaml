@@ -1,0 +1,35 @@
+title: Simulate the best useless strategy
+difficulty: medium
+prompt: Write `best_by_luck(n_trials, n_days, n_sims, seed)`. In each simulation, draw daily returns from a standard normal for `n_trials` strategies over `n_days`, compute each annualised Sharpe ratio (mean over `ddof=1` standard deviation, times the square root of 252) and keep the largest. Return the average of these maxima.
+starter: |
+  import numpy as np
+
+  def best_by_luck(n_trials, n_days, n_sims, seed=0):
+      return 0.0
+
+  print(best_by_luck(50, 252, 20))
+solution: |
+  import numpy as np
+
+  def best_by_luck(n_trials, n_days, n_sims, seed=0):
+      rng = np.random.default_rng(seed)
+      best = []
+      for _ in range(n_sims):
+          r = rng.normal(size=(n_days, n_trials))
+          best.append((r.mean(axis=0) / r.std(axis=0, ddof=1)).max() * np.sqrt(252))
+      return float(np.mean(best))
+tests:
+- name: one trial averages about zero
+  code: |
+    assert abs(best_by_luck(1, 252, 400, 0)) < 0.2
+- name: one hundred trials over a year
+  code: |
+    got = best_by_luck(100, 252, 60, 1)
+    assert 2.2 < got < 2.8, f"expected about 2.5, got {got}"
+- name: longer history lowers the hurdle
+  hidden: true
+  code: |
+    assert best_by_luck(50, 1008, 40, 2) < 0.65 * best_by_luck(50, 252, 40, 2)
+hints:
+- Draw an array of shape `(n_days, n_trials)` and take means and deviations along axis 0.
+- Take the maximum across strategies within each simulation, then average the maxima.

@@ -1,0 +1,37 @@
+title: Shortest stretch that reaches a total
+difficulty: medium
+prompt: |-
+  All `values` are positive. Write `shortest(values, target)`: the length of the shortest contiguous stretch with sum at least `target`, or `0` if none exists. Aim for linear time.
+
+  `shortest([2, 3, 1, 2, 4, 3], 7)` returns `2`.
+starter: |
+  def shortest(values, target):
+      return 0
+
+  print(shortest([2, 3, 1, 2, 4, 3], 7))
+solution: |
+  def shortest(values, target):
+      left = total = 0
+      best = len(values) + 1
+      for right, v in enumerate(values):
+          total += v
+          while total >= target:
+              best = min(best, right - left + 1)
+              total -= values[left]
+              left += 1
+      return best if best <= len(values) else 0
+tests:
+- name: example
+  code: |
+    got = shortest([2, 3, 1, 2, 4, 3], 7)
+    assert got == 2, f"expected 2, got {got}"
+- name: impossible and exact
+  code: |
+    assert shortest([1, 1], 5) == 0 and shortest([1, 1, 3], 5) == 3
+- name: large input
+  hidden: true
+  code: |
+    assert shortest([1] * 300000, 150000) == 150000
+hints:
+- Extend on the right until the sum is large enough, then shrink from the left while it stays so.
+- Record the length before removing the leftmost value.

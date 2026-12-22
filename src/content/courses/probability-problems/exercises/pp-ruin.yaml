@@ -1,0 +1,33 @@
+title: Gambler's ruin
+difficulty: medium
+prompt: |-
+  Write `reach_probability(i, n, p)`: the chance that a walk starting at `i` reaches `n` before 0, when each step is +1 with probability `p` and -1 otherwise.
+
+  `reach_probability(3, 10, 0.5)` returns `0.3`. Handle the fair case separately.
+starter: |
+  def reach_probability(i, n, p):
+      pass
+
+  print(reach_probability(3, 10, 0.5))
+solution: |
+  def reach_probability(i, n, p):
+      if abs(p - 0.5) < 1e-12:
+          return i / n
+      r = (1 - p) / p
+      return (1 - r ** i) / (1 - r ** n)
+tests:
+- name: fair walk
+  code: |
+    got = reach_probability(3, 10, 0.5)
+    assert got is not None and abs(got - 0.3) < 1e-12, f"expected 0.3, got {got}"
+- name: small edge against you
+  code: |
+    got = reach_probability(50, 100, 0.49)
+    assert abs(got - 0.11914) < 1e-4, f"expected about 0.119, got {got}"
+- name: certain at the target
+  hidden: true
+  code: |
+    assert abs(reach_probability(10, 10, 0.6) - 1) < 1e-12
+hints:
+- The fair case follows from the constant mean.
+- For the biased case use $r=(1-p)/p$ and the formula in the lesson.

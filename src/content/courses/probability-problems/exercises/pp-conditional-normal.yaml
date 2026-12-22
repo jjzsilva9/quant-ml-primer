@@ -1,0 +1,32 @@
+title: Condition one normal on another
+difficulty: medium
+prompt: |-
+  `X` and `Y` are jointly normal. Write `condition(mx, my, sx, sy, rho, x)` returning a tuple `(mean, sd)` of `Y` given `X = x`.
+
+  `condition(0, 0, 1, 1, 0.5, 2)` returns `(1.0, 0.866...)`.
+starter: |
+  def condition(mx, my, sx, sy, rho, x):
+      return (my, sy)
+
+  print(condition(0, 0, 1, 1, 0.5, 2))
+solution: |
+  def condition(mx, my, sx, sy, rho, x):
+      mean = my + rho * sy * (x - mx) / sx
+      sd = sy * (1 - rho ** 2) ** 0.5
+      return (mean, sd)
+tests:
+- name: standard normals
+  code: |
+    m, s = condition(0, 0, 1, 1, 0.5, 2)
+    assert abs(m - 1) < 1e-9 and abs(s - 0.8660254) < 1e-6, f"got {(m, s)}"
+- name: different scales
+  code: |
+    m, s = condition(10, 100, 2, 20, 0.8, 13)
+    assert abs(m - 124) < 1e-9 and abs(s - 12) < 1e-9, f"expected (124, 12), got {(m, s)}"
+- name: zero correlation teaches nothing
+  hidden: true
+  code: |
+    assert condition(1, 5, 2, 3, 0.0, 40) == (5.0, 3.0)
+hints:
+- Convert `x` to a z-score, multiply by `rho`, then convert back to the scale of `Y`.
+- The standard deviation shrinks by $\sqrt{1-\rho^2}$ whatever the value of `x`.

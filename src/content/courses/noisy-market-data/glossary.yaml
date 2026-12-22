@@ -1,0 +1,37 @@
+terms:
+- term: Basis point
+  definition: One hundredth of a percent, 0.01%.
+- term: Long and short
+  definition: Holding an asset to gain when it rises; having sold borrowed units to gain when it falls.
+- term: Sharpe ratio
+  definition: Average excess return divided by its standard deviation, usually annualised.
+  see_also:
+  - Information coefficient
+- term: Information coefficient
+  definition: The correlation between a forecast and the outcome it predicts.
+  see_also:
+  - Sharpe ratio
+- term: Stationary
+  definition: Having a mean, variance and autocovariance that do not change over time.
+- term: Cointegration
+  definition: Wandering series with a combination that is stationary.
+  see_also:
+  - Stationary
+- term: Purging
+  definition: Removing training rows whose labels overlap the test period.
+  see_also:
+  - Embargo
+- term: Embargo
+  definition: A gap left after a test block before training data resumes.
+  see_also:
+  - Purging
+- term: Turnover
+  definition: The amount traded in a period as a share of capital.
+- term: Market impact
+  definition: The price move caused by your own trading.
+  see_also:
+  - Capacity
+- term: Capacity
+  definition: The amount of money a strategy can use before its costs remove the profit.
+  see_also:
+  - Market impact

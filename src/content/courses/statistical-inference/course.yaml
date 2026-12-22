@@ -1,0 +1,38 @@
+title: Statistical Inference and Regression
+subtitle: Estimation, testing, linear models and experiments
+description: What a noisy sample can tell you, how linear regression behaves when its assumptions fail, and how to run an experiment whose result you can trust.
+level: intermediate
+estimated_hours: 6
+tags:
+- statistics
+- regression
+- experiments
+accent: '#1d4ed8'
+order: 2
+prerequisites:
+- probability-problems
+assumes:
+- expectation
+- variance-covariance
+- normal-and-clt
+- conditional-probability
+- matrix-algebra
+- python-basics
+revisits:
+- bayes-rule
+sources:
+- title: An Introduction to Statistical Learning
+  author: Gareth James, Daniela Witten, Trevor Hastie, Robert Tibshirani & Jonathan Taylor
+  url: https://www.statlearning.com
+  kind: textbook
+  note: Scope of the regression and regularisation module.
+- title: The Elements of Statistical Learning
+  author: Trevor Hastie, Robert Tibshirani & Jerome Friedman
+  url: https://hastie.su.domains/ElemStatLearn/
+  kind: textbook
+  note: Geometry of least squares, ridge and lasso.
+- title: Trustworthy Online Controlled Experiments
+  author: Ron Kohavi, Diane Tang & Ya Xu
+  url: https://experimentguide.com
+  kind: textbook
+  note: Scope of the experiments module.

@@ -1,0 +1,65 @@
+---
+title: Average within cases first
+order: 2
+minutes: 15
+summary: The tower rule, the law of total variance and the variance of a sum.
+objectives:
+- Compute a mean by conditioning
+- Split variance into within-case and between-case parts
+teaches:
+- conditional-expectation
+- variance-covariance
+---
+
+Roll a die. If it shows $N$, flip $N$ fair coins and count heads, $H$. The die is random and so are the coins.
+
+<Quiz
+  question={"What is the expected number of heads?"}
+  options={["1.5", "1.75", "2", "3"]}
+  answer={1}
+  explanation={"Given $N$, the mean is $N/2$. Averaging over the die gives $3.5/2=1.75$."}
+/>
+
+## The tower rule
+
+Solve the problem as if $N$ were known, then average over $N$:
+
+$$
+\mathbb{E}[H]=\mathbb{E}\big[\mathbb{E}[H\mid N]\big]=\mathbb{E}[N/2]=1.75 .
+$$
+
+$\mathbb{E}[H\mid N]$ is itself random, because it depends on the roll. This identity is the **tower rule**.
+
+## Variance has two sources
+
+The **variance** $\operatorname{Var}(X)=\mathbb{E}[X^2]-\mathbb{E}[X]^2$ measures spread in squared units. $H$ varies because the coins vary and because the number of coins varies:
+
+$$
+\operatorname{Var}(H)=\underbrace{\mathbb{E}[\operatorname{Var}(H\mid N)]}_{\text{coins}}+\underbrace{\operatorname{Var}(\mathbb{E}[H\mid N])}_{\text{die}} .
+$$
+
+A coin has variance $1/4$, so $\operatorname{Var}(H\mid N)=N/4$ with mean $0.875$. The die has variance $35/12$, so $\operatorname{Var}(N/2)=35/48\approx0.729$. The total is 1.604.
+
+<Quiz
+  question={"You replace the die with a fixed $N=3.5$ coins on average, alternating 3 and 4 in a known pattern. Roughly what happens to the variance of $H$ in a given round?"}
+  options={["It stays at 1.60", "It falls to about 0.875", "It falls to about 0.73", "It doubles"]}
+  answer={1}
+  explanation={"When $N$ is known in advance, the between-case part disappears and only the coins' $N/4$ remains."}
+/>
+
+## Sums need covariance
+
+**Covariance** is $\operatorname{Cov}(X,Y)=\mathbb{E}[XY]-\mathbb{E}[X]\mathbb{E}[Y]$, positive when the two tend to be high together. It enters whenever you add:
+
+$$
+\operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)+2\operatorname{Cov}(X,Y).
+$$
+
+With $n$ variables of variance $\sigma^2$ and common correlation $\rho$, the variance of their average is $\sigma^2\left(\frac1n+\frac{n-1}{n}\rho\right)$. As $n$ grows it falls to $\rho\sigma^2$ and no further. A hundred forecasts with pairwise correlation 0.2 are about as good as five independent ones.
+
+<Quiz
+  question={"$X$ is $-1$, 0 or 1 with equal probability and $Y=X^2$. Which statement is true?"}
+  options={["They are independent", "They are uncorrelated but dependent", "They are positively correlated", "They are negatively correlated"]}
+  answer={1}
+  explanation={"$\\mathbb{E}[XY]=\\mathbb{E}[X^3]=0$ and $\\mathbb{E}[X]=0$, so the covariance is zero. Yet $X$ determines $Y$ exactly. Covariance detects linear co-movement only."}
+/>

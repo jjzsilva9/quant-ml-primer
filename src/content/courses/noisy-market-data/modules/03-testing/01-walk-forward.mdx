@@ -1,0 +1,58 @@
+---
+title: Test in the order things happened
+order: 1
+minutes: 15
+summary: Walk-forward splits, overlapping labels, purging and embargo.
+objectives:
+- Design a walk-forward evaluation
+- Remove training rows whose labels overlap the test period
+teaches:
+- walk-forward-testing
+---
+
+Your target is the return over the *next 20 days*, sampled daily. You train on data up to 31 March and test from 1 April.
+
+<Quiz
+  question={"What is wrong?"}
+  options={["Nothing, since training comes first", "Labels from March include returns from April", "The test set is too short", "The features are stale"]}
+  answer={1}
+  explanation={"The label for 31 March covers the first 20 trading days of April. The model has been shown part of the test period."}
+/>
+
+## Walk forward
+
+Train on the past, test on the next block, move forward and repeat. An **expanding** window keeps all history; a **rolling** window drops the oldest data. Joining the test blocks gives one long out-of-sample record, produced as it would have been in real use.
+
+<Recall course="machine-learning-foundations" concept="validation-and-leakage">
+A validation set should differ from the training set in the way that future data will differ. Here, that means it comes later.
+</Recall>
+
+## Purge and embargo
+
+**Purging** removes training rows whose label period overlaps the test period. With a 20-day label, drop the last 20 rows before the test block. If training data also follows the test block, as in cross-validation with blocks, add an **embargo**: a gap after the block, because features such as moving averages carry test-period information forward.
+
+<Quiz
+  question={"Labels span 5 days and one row is sampled per day. The test block starts at row 1,000. What is the last safe training row, if row $t$'s label uses returns from $t+1$ to $t+5$ and the test block's first label uses return 1,001?"}
+  options={["999", "995", "994", "990"]}
+  answer={1}
+  explanation={"Row 995 uses returns 996 to 1,000, all before 1,001. Row 996 would use return 1,001."}
+/>
+
+## Overlap also inflates significance
+
+Daily samples of 20-day returns share 19 of 20 days with their neighbour. One thousand rows hold about 50 independent observations, so naive t-statistics are too large by up to $\sqrt{20}\approx4.5$.
+
+## Look-ahead that hides in the data itself
+
+- **Survivorship:** a list of today's index members excludes companies that failed.
+- **Revisions:** economic and accounting figures get corrected later. Use the value and the date of first publication.
+- **Execution:** a signal computed from today's close cannot trade at today's close without extra care.
+
+<Quiz
+  question={"You backtest on the companies in the index today, over 20 years. Which way is the result biased for a buy-and-hold strategy?"}
+  options={["Up", "Down", "Unbiased", "Depends on costs"]}
+  answer={0}
+  explanation={"You selected companies knowing that they had survived and grown."}
+/>
+
+<Exercise id="nm-purged-splits" />

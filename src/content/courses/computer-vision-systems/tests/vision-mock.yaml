@@ -1,0 +1,113 @@
+title: 'Mock test: computer vision systems'
+description: Fourteen mixed questions.
+order: 3
+duration_minutes: 24
+pass_mark: 65
+shuffle: true
+questions:
+- type: numeric
+  prompt: Decode takes 5 ms, inference 20 ms and tracking 5 ms, run as a parallel pipeline. What is the maximum frame rate?
+  answer: 50
+  tolerance: 0.5
+  display_answer: '50'
+  explanation: The slowest stage takes 20 ms.
+- type: numeric
+  prompt: In that pipeline, what is the minimum latency in ms?
+  answer: 30
+  display_answer: '30'
+  explanation: A frame still passes through every stage.
+- type: mcq
+  prompt: You must detect a new class with 40 labelled images. What is the most sensible plan?
+  options:
+  - Train from scratch
+  - Fine-tune a pretrained detector with augmentation
+  - Use NMS
+  - Raise the threshold
+  answer: 1
+  explanation: Pretrained features leave little to learn.
+- type: numeric
+  prompt: 25 positives in 1,000 images. The detector finds 20, with 30 false alarms. What is its precision?
+  answer: 0.4
+  tolerance: 0.002
+  display_answer: '0.4'
+  explanation: $20/50$.
+- type: mcq
+  prompt: The top of a tall object is mapped to the wrong place by your belt homography. Why?
+  options:
+  - Lens distortion
+  - The point is not on the plane
+  - Too few classes
+  - Rounding
+  answer: 1
+  explanation: A homography is only valid on its plane.
+- type: mcq
+  prompt: What does a one-to-one training match in a set-based detector remove?
+  options:
+  - The backbone
+  - The need for NMS
+  - Class labels
+  - The box loss
+  answer: 1
+  explanation: Duplicates are trained away.
+- type: numeric
+  prompt: An image is resized from 1920 to 640 pixels wide. The focal length was 1,500 px. What is it now?
+  answer: 500
+  display_answer: '500'
+  explanation: Divide by 3.
+- type: mcq
+  prompt: INT8 accuracy is poor and one layer has rare activations 50 times larger than the rest. What is the best first fix?
+  options:
+  - Clip the range or keep that layer in higher precision
+  - More epochs
+  - Larger batch
+  - Remove the layer
+  answer: 0
+  explanation: The outliers set the scale and waste the levels.
+- type: mcq
+  prompt: Your labels for a class are inconsistent between annotators. What does this do?
+  options:
+  - Limits measurable performance
+  - Raises mAP
+  - Affects only training speed
+  - Nothing
+  answer: 0
+  explanation: A model cannot agree with contradicting labels.
+- type: numeric
+  prompt: 60% of the matches are good. What is the probability that a RANSAC sample of 4 is all good?
+  answer: 0.1296
+  tolerance: 0.002
+  display_answer: '0.13'
+  explanation: $0.6^4$.
+- type: mcq
+  prompt: Why use precision-recall in place of ROC for rare defects?
+  options:
+  - It is faster
+  - ROC hides the number of false alarms per real defect
+  - ROC needs calibration
+  - They are identical
+  answer: 1
+  explanation: The large negative class makes the false positive rate look small.
+- type: mcq
+  prompt: A detector is 99% confident on images from a camera type it never saw, and often wrong. What does this show?
+  options:
+  - Confidence is not reliable under domain shift
+  - NMS failed
+  - Too many classes
+  - Underfitting
+  answer: 0
+  explanation: Softmax confidence measures similarity to learned classes, not familiarity with the input.
+- type: mcq
+  prompt: Which is the best evidence that a new model is better in production?
+  options:
+  - Higher training mAP
+  - A paired comparison on held-out sites at the working threshold, then a trial on one line
+  - A faster loss curve
+  - More parameters
+  answer: 1
+  explanation: It tests the real operating point on new conditions.
+- type: numeric
+  prompt: X and Y have correlation 0.6 and unit variances. What is the variance of Y once X is known?
+  answer: 0.64
+  tolerance: 0.002
+  display_answer: '0.64'
+  explanation: $1-0.36$.

@@ -1,0 +1,46 @@
+title: Rolling z-score without a loop
+difficulty: hard
+prompt: Write `rolling_z(x, w)`. Entry `t` is `(x[t] - m) / s`, where `m` and `s` are the mean and population standard deviation of the `w` values *before* `t`. The first `w` entries are `nan`. Where the window has no spread, return 0. Use cumulative sums, not a Python loop.
+starter: |
+  import numpy as np
+
+  def rolling_z(x, w):
+      return np.zeros(len(x))
+
+  print(rolling_z(np.array([1.0, 3.0, 4.0, 2.0]), 2))
+solution: |
+  import numpy as np
+
+  def rolling_z(x, w):
+      x = np.asarray(x, dtype=float)
+      c = np.concatenate([[0.0], np.cumsum(x)])
+      c2 = np.concatenate([[0.0], np.cumsum(x ** 2)])
+      out = np.full(len(x), np.nan)
+      m = (c[w:-1] - c[:-w - 1]) / w
+      var = np.maximum((c2[w:-1] - c2[:-w - 1]) / w - m ** 2, 0)
+      s = np.sqrt(var)
+      ok = s > 1e-9
+      z = np.zeros(len(m))
+      z[ok] = (x[w:][ok] - m[ok]) / s[ok]
+      out[w:] = z
+      return out
+tests:
+- name: small example
+  code: |
+    import numpy as np
+    got = rolling_z(np.array([1.0, 3.0, 4.0, 2.0]), 2)
+    assert np.isnan(got[:2]).all() and np.allclose(got[2:], [2.0, -3.0]), f"expected [nan, nan, 2, -3], got {got}"
+- name: matches a loop
+  code: |
+    import numpy as np
+    x = np.random.default_rng(0).normal(size=300); got = rolling_z(x, 20)
+    want = [(x[t] - x[t - 20:t].mean()) / x[t - 20:t].std() for t in range(20, 300)]
+    assert np.allclose(got[20:], want), "the window must end before t"
+- name: flat window
+  hidden: true
+  code: |
+    import numpy as np
+    assert rolling_z(np.array([2.0, 2.0, 2.0, 5.0]), 3)[3] == 0
+hints:
+- The window for entry `t` is `x[t-w:t]`, so its sum is `c[t] - c[t-w]`.
+- The variance is the mean of squares minus the square of the mean. Clip it at zero.

@@ -1,0 +1,60 @@
+---
+title: Ridge and lasso
+order: 3
+minutes: 16
+summary: Shrink coefficients to trade bias for variance, and see why one of them gives zeros.
+objectives:
+- Compare how ridge and lasso shrink a coefficient
+- Choose between them for a given dataset
+teaches:
+- regularised-regression
+---
+
+Two features are identical copies of each other. OLS has no unique solution.
+
+<Quiz
+  question={"Ridge gives weights $(a, a)$. What does lasso do?"}
+  options={["Gives $(a, a)$ too", "Any split of the total between the two is equally good", "Sets both to zero", "Fails"]}
+  answer={1}
+  explanation={"Ridge penalises squares, so an even split is cheapest. Lasso penalises absolute values, and $|a|+|b|$ is the same for any split with the same sign. Solvers often return one feature with everything and the other with zero."}
+/>
+
+## Two penalties
+
+$$
+\text{ridge: }\min_\beta\|y-X\beta\|^2+\lambda\|\beta\|_2^2\qquad\text{lasso: }\min_\beta\|y-X\beta\|^2+\lambda\|\beta\|_1
+$$
+
+Ridge has a closed form, $\hat\beta=(X^\top X+\lambda I)^{-1}X^\top y$. Adding $\lambda$ to the diagonal also makes the matrix invertible when features are collinear or outnumber the rows.
+
+## One feature shows the difference
+
+Take orthonormal features, where the OLS coefficient is $b$. Ridge gives $\frac{b}{1+\lambda}$. Lasso gives $\operatorname{sign}(b)\max(|b|-\lambda/2,0)$, known as soft thresholding. With $\lambda=1$:
+
+| OLS $b$ | Ridge | Lasso |
+| --- | --- | --- |
+| 4 | 2 | 3.5 |
+| 1 | 0.5 | 0.5 |
+| 0.3 | 0.15 | 0 |
+
+Ridge scales everything and never reaches zero. Lasso subtracts a constant and sets small coefficients to zero. At $b=0.3$, the pull of the absolute value has constant strength as $\beta$ approaches zero, while the pull of a square fades away.
+
+<Quiz
+  question={"You have 2,000 weak features that each carry a little signal. Which is likely to predict better?"}
+  options={["Ridge", "Lasso", "OLS", "They will match"]}
+  answer={0}
+  explanation={"When the signal is spread over many features, deleting most of them throws signal away. Lasso does better when a few features matter and the rest are useless."}
+/>
+
+## The Bayesian reading
+
+Ridge is the most probable $\beta$ under a normal prior centred on zero, with $\lambda=\sigma^2/\tau^2$ for noise variance $\sigma^2$ and prior variance $\tau^2$. Lasso is the same with a Laplace prior. More noise, or a firmer belief that effects are small, calls for a larger $\lambda$.
+
+<Quiz
+  question={"You forget to standardise the features before ridge. One feature is in metres and you convert it to millimetres. What happens to its influence?"}
+  options={["Nothing", "It is penalised less", "It is penalised more", "It is removed"]}
+  answer={1}
+  explanation={"Values become 1,000 times larger, so its coefficient becomes 1,000 times smaller and the penalty barely touches it. OLS is unaffected by units; penalised regressions are not."}
+/>
+
+<Exercise id="si-ridge" />

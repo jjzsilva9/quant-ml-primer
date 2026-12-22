@@ -1,0 +1,56 @@
+---
+title: Flat surfaces are special
+order: 2
+minutes: 15
+summary: Map a plane to an image and back with a 3×3 matrix.
+objectives:
+- Explain when a homography is exact
+- Estimate one from point pairs
+teaches:
+- homographies
+---
+
+A camera looks at a conveyor at an angle. You have the pixel position of an item and want its position on the belt in millimetres. You have one camera and no depth sensor.
+
+<Quiz
+  question={"Is one camera enough?"}
+  options={["No, since depth is always lost", "Yes, for points on the belt surface", "Yes, for any point", "Only if the camera looks straight down"]}
+  answer={1}
+  explanation={"A pixel gives a ray, and the ray meets the known plane at a single point. The plane supplies the missing depth."}
+/>
+
+## Eight numbers
+
+For points on a plane, projection reduces to a $3\times3$ matrix $H$ acting on $(x,y,1)$:
+
+$$
+\begin{pmatrix}u'\\v'\\w'\end{pmatrix}=H\begin{pmatrix}x\\y\\1\end{pmatrix},\qquad u=\frac{u'}{w'},\quad v=\frac{v'}{w'} .
+$$
+
+This is a **homography**. Multiplying $H$ by a constant changes nothing, so it has 8 degrees of freedom. Each point pair gives two equations, so four pairs are enough if no three lie on a line. With more pairs, stack two rows per pair into $Ah=0$ and take the right singular vector with the smallest singular value.
+
+$H$ keeps straight lines straight. It does not keep lengths, angles or parallels: the belt's edges may meet in the image.
+
+<Quiz
+  question={"Which situation is *not* described exactly by a homography between two images?"}
+  options={["Two views of a poster", "A camera that only rotates", "A camera moving sideways past a cluttered room", "Two views of a flat floor"]}
+  answer={2}
+  explanation={"Near objects shift more than far ones when the camera moves, and one matrix cannot represent that. Pure rotation has no such parallax, which is why panoramas work."}
+/>
+
+## Objects have height
+
+$H$ is right at the belt surface. The top of a 100 mm box is closer to the camera. With the camera 1,000 mm above the belt, a point at height 100 appears further from the point below the camera by a factor of $1000/900$. At 450 mm out, that is a 50 mm error. Correct it with a height estimate, or mount the camera higher.
+
+## Outliers
+
+One wrong pair can ruin a least-squares fit. **RANSAC** repeatedly fits $H$ to four random pairs, counts how many others agree, and refits on the largest agreeing set. If half of the pairs are good, a random four are all good with probability $1/16$, so about 71 tries give a 99% chance of at least one clean sample.
+
+<Quiz
+  question={"What happens to the number of tries if only 30% of pairs are good?"}
+  options={["About 71", "About 150", "About 570", "About 5,000"]}
+  answer={2}
+  explanation={"$0.3^4=0.0081$ and $\\ln0.01/\\ln(1-0.0081)\\approx566$. The fourth power makes the count climb quickly."}
+/>
+
+<Exercise id="cv-homography" />
