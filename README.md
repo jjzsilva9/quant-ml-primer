@@ -11,10 +11,9 @@ Start with **Foundations** (about 24 hours): probability, statistics, machine le
 Then pick a branch:
 
 - **Quantitative research** (13 hours): modelling noisy market data, and decisions under uncertainty.
-- **Machine learning research** (14 hours): deep learning from the gradients up, and weak signals.
-- **Applied ML and computer vision** (19 hours): deep learning, vision systems, ranking, and models in production.
+- **Applied ML and computer vision** (19 hours): deep learning from the gradients up, vision systems, ranking, and models in production.
 
-Two courses appear in two branches and count in both. Everything together is about 56 hours.
+Every course is in one pathway only, so the hours add up: about 56 in total.
 
 ## Run it locally
 

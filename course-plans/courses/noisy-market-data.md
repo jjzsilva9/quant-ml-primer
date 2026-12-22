@@ -1,6 +1,6 @@
 # Course plan: Modelling Noisy Market Data
 
-- **Slug:** `noisy-market-data` · **Pathways:** `quantitative-research`, `machine-learning-research`
+- **Slug:** `noisy-market-data` · **Pathways:** `quantitative-research`
 - **Level:** intermediate · **Time:** ~7 h · **Status:** verified
 - **Prerequisites:** `machine-learning-foundations`
 - **Assumes:** `estimators`, `confidence-intervals`, `multiple-testing`, `ols-regression`, `regression-diagnostics`, `regularised-regression`, `validation-and-leakage`, `bias-variance`, `eigenvalues-svd`, `variance-covariance`, `normal-and-clt`, `python-basics`

@@ -20,8 +20,7 @@ strands:
 steps:
 - course: noisy-market-data
   strand: markets
-  why: Applies the foundations where the signal is weak and the past keeps changing. Also in Machine learning
-    research.
+  why: Applies the foundations where the signal is weak and the past keeps changing.
 - course: decisions-under-uncertainty
   strand: markets
   why: 'From forecasts to decisions: stakes, quotes and prices.'

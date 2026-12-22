@@ -1,12 +1,13 @@
 title: Applied ML and computer vision
-description: Detectors, trackers and ranking systems, and keeping models healthy in production.
+description: Deep learning down to the gradients, then detectors, trackers, ranking systems and models
+  in production.
 level: intermediate
-goal: Build and evaluate vision and ranking systems, find out why one fails after launch, and lead an
-  open-ended ML design discussion.
+goal: Implement modern architectures, build and evaluate vision and ranking systems, find out why one
+  fails after launch, and lead an open-ended ML design discussion.
 depth: solid
 estimated_hours: 19
 accent: '#047857'
-order: 4
+order: 3
 entry_assumes:
 - python-basics
 - calculus
@@ -24,8 +25,7 @@ strands:
 steps:
 - course: deep-learning-in-depth
   strand: ml
-  why: Attention and embeddings are the parts that detectors and rankers are built from. Also in Machine
-    learning research.
+  why: Attention and embeddings are the parts that detectors and rankers are built from.
 - course: computer-vision-systems
   strand: systems
   why: 'Pixels to decisions: detection, geometry, tracking and a latency budget.'

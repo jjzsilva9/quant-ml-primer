@@ -1,7 +1,7 @@
 # Pathway plan: Applied ML and computer vision
 
 - **Slug:** `applied-ml-and-vision`
-- **Goal:** Build and evaluate vision and ranking systems, find out why one fails after launch, and lead an open-ended ML design discussion.
+- **Goal:** Implement modern architectures, build and evaluate vision and ranking systems, find out why one fails after launch, and lead an open-ended ML design discussion.
 - **Depth:** solid · **Level:** intermediate · **Time:** ~19 h
 - **Audience:** a computer science graduate who has trained models before and wants to solve problems quickly and explain the reasoning.
 - **Entry knowledge (`entry_assumes`):** `python-basics`, `calculus`, `matrix-algebra`, `ml-vocabulary`
@@ -15,14 +15,14 @@
 
 | Step | Course | Strand | Hours | Status | Shared with |
 | --- | --- | --- | --- | --- | --- |
-| 1 | `deep-learning-in-depth` | ml | 7 | verified | machine-learning-research |
+| 1 | `deep-learning-in-depth` | ml | 7 | verified | — |
 | 2 | `computer-vision-systems` | systems | 6 | verified | — |
 | 3 | `ranking-and-production-ml` | systems | 6 | verified | — |
 
 ## Courses
 
 ### 1. `deep-learning-in-depth`: Deep Learning in Depth
-- **Why here:** Attention and embeddings are the parts that detectors and rankers are built from. Also in Machine learning research.
+- **Why here:** Attention and embeddings are the parts that detectors and rankers are built from.
 - **Prerequisites:** `machine-learning-foundations`
 - **Teaches:** `backpropagation`, `optimisers`, `normalisation-residuals`, `attention`, `transformers`, `sequence-models`, `self-supervised-learning`, `diffusion-models`, `reinforcement-learning`
 - **Assumes:** `gradient-descent`, `logistic-regression`, `bias-variance`, `eigenvalues-svd`, `expectation`, `variance-covariance`, `matrix-algebra`, `calculus`, `python-basics`, `ml-vocabulary`

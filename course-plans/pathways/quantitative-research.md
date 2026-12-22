@@ -15,13 +15,13 @@
 
 | Step | Course | Strand | Hours | Status | Shared with |
 | --- | --- | --- | --- | --- | --- |
-| 1 | `noisy-market-data` | markets | 7 | verified | machine-learning-research |
+| 1 | `noisy-market-data` | markets | 7 | verified | — |
 | 2 | `decisions-under-uncertainty` | markets | 6 | verified | — |
 
 ## Courses
 
 ### 1. `noisy-market-data`: Modelling Noisy Market Data
-- **Why here:** Applies the foundations where the signal is weak and the past keeps changing. Also in Machine learning research.
+- **Why here:** Applies the foundations where the signal is weak and the past keeps changing.
 - **Prerequisites:** `machine-learning-foundations`
 - **Teaches:** `returns-and-tails`, `stationarity`, `volatility-modelling`, `information-coefficient`, `signal-construction`, `portfolio-construction`, `walk-forward-testing`, `transaction-costs`, `backtest-overfitting`
 - **Assumes:** `estimators`, `confidence-intervals`, `multiple-testing`, `ols-regression`, `regression-diagnostics`, `regularised-regression`, `validation-and-leakage`, `bias-variance`, `eigenvalues-svd`, `variance-covariance`, `normal-and-clt`, `python-basics`

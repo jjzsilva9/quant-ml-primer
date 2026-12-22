@@ -1,6 +1,6 @@
 # Course plan: Deep Learning in Depth
 
-- **Slug:** `deep-learning-in-depth` · **Pathways:** `machine-learning-research`, `applied-ml-and-vision`
+- **Slug:** `deep-learning-in-depth` · **Pathways:** `applied-ml-and-vision`
 - **Level:** advanced · **Time:** ~7 h · **Status:** verified
 - **Prerequisites:** `machine-learning-foundations`
 - **Assumes:** `gradient-descent`, `logistic-regression`, `bias-variance`, `eigenvalues-svd`, `expectation`, `variance-covariance`, `matrix-algebra`, `calculus`, `python-basics`, `ml-vocabulary`
